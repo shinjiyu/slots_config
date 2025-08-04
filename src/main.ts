@@ -3,6 +3,7 @@ import { PaylineEditor } from './components/PaylineEditor';
 import { SymbolEditor } from './components/SymbolEditor';
 import { ResultDisplay } from './components/ResultDisplay';
 import { StructureAnalysisDisplay } from './components/StructureAnalysisDisplay';
+import { ConstraintGenerator } from './components/ConstraintGenerator';
 import { PatternGenerator } from './utils/PatternGenerator';
 import { DEFAULT_GENERATION_CONFIG } from './config/default';
 
@@ -44,6 +45,17 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
       <div class="section-content" id="analysisContent">
         <div id="structureAnalysis"></div>
+      </div>
+    </div>
+
+    <!-- 约束生成部分 -->
+    <div class="section">
+      <div class="section-header" data-section="constraints">
+        <h2>约束生成</h2>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="section-content" id="constraintsContent">
+        <div id="constraintGenerator"></div>
       </div>
     </div>
 
@@ -90,6 +102,7 @@ const symbolEditor = SymbolEditor.initialize('symbolEditor');
 const paylineEditor = PaylineEditor.initialize('paylineEditor');
 const resultDisplay = ResultDisplay.initialize('results');
 const structureAnalysis = StructureAnalysisDisplay.initialize('structureAnalysis');
+const constraintGenerator = ConstraintGenerator.initialize('constraintGenerator', structureAnalysis.getAnalyzer());
 
 // 设置收起展开功能
 document.querySelectorAll('.section-header').forEach(header => {
@@ -125,29 +138,17 @@ document.querySelector<HTMLButtonElement>('#generateBtn')?.addEventListener('cli
     generateBtn.disabled = true;
     generateBtn.textContent = '生成中...';
 
-    // 获取当前配置
-    const config = {
-      ...DEFAULT_GENERATION_CONFIG,
-      symbols: symbolEditor.getSymbols(),
-      paylines: paylineEditor.getPaylines(),
-      targetPayout: Number(document.querySelector<HTMLInputElement>('#targetPayout')?.value || 100),
-      combinationsCount: Number(document.querySelector<HTMLInputElement>('#combinationsCount')?.value || 10),
-      errorMargin: Number(document.querySelector<HTMLInputElement>('#errorMargin')?.value || 5)
-    };
-
-    console.log('生成配置:', config);
-
     // 创建生成器实例
-    const generator = new PatternGenerator(config);
+    const generator = new PatternGenerator();
     console.log('生成器已创建');
 
     // 开始生成
     console.log('开始生成图案...');
-    const { results, stats } = await generator.generatePatterns();
-    console.log('生成完成:', { results, stats });
+    const { results, stats, constraints } = await generator.generatePatterns();
+    console.log('生成完成:', { results, stats, constraints });
 
     // 显示结果
-    resultDisplay.displayResults(results, stats);
+    resultDisplay.displayResults(results, stats, constraints);
     console.log('结果已显示');
 
   } catch (error) {
