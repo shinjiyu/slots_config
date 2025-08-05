@@ -19,6 +19,26 @@ export interface MergedStructure {
   baseStructures: BaseStructure[];
 }
 
+export interface PayoutPattern {
+  five: number;    // 5连数量
+  four: number;    // 4连数量  
+  three: number;   // 3连数量
+  totalPayout: number;  // 总赔率
+}
+
+export interface PatternInstance {
+  pattern: PayoutPattern;
+  selectedStructures: MergedStructure[];
+  isValid: boolean;
+  conflictDetails?: string[];
+}
+
+export interface PatternGenerationResult {
+  success: boolean;
+  patterns?: PayoutPattern[];
+  selectedInstance?: PatternInstance;
+}
+
 export interface InitialConstraints {
   fixedValues: Map<string, {
     position: Position;
@@ -32,6 +52,7 @@ export interface InitialConstraints {
   }>;
   symbolsUsed: Set<number>;
   totalPayout: number;
+  usedPattern?: PayoutPattern;  // 新增：使用的赔率模式
 }
 
 export class LineStructureAnalyzer {
@@ -150,87 +171,164 @@ export class LineStructureAnalyzer {
     }
   }
 
+  // 获取指定长度的标准赔率
+  private getPayoutByLength(length: number): number {
+    const sampleStructure = this.mergedStructures.find(s => s.length === length);
+    return sampleStructure?.payout || 0;
+  }
+
+  // 枚举所有可能的赔率组合模式
+  private enumeratePayoutPatterns(targetPayout: number): PayoutPattern[] {
+    const patterns: PayoutPattern[] = [];
+    const payout5 = this.getPayoutByLength(5);
+    const payout4 = this.getPayoutByLength(4);
+    const payout3 = this.getPayoutByLength(3);
+    
+    if (payout5 === 0 || payout4 === 0 || payout3 === 0) {
+      console.warn('无法获取所有长度的赔率信息');
+      return patterns;
+    }
+
+    const maxFive = Math.floor(targetPayout / payout5);
+    const maxFour = Math.floor(targetPayout / payout4);
+    const maxThree = Math.floor(targetPayout / payout3);
+    
+    // 三重循环枚举所有组合
+    for (let five = 0; five <= maxFive; five++) {
+      for (let four = 0; four <= maxFour; four++) {
+        for (let three = 0; three <= maxThree; three++) {
+          const totalPayout = 
+            five * payout5 + 
+            four * payout4 + 
+            three * payout3;
+          
+          if (totalPayout === targetPayout) {
+            patterns.push({ five, four, three, totalPayout });
+          }
+        }
+      }
+    }
+    
+    return patterns;
+  }
+
+  // 检查结构间位置冲突
+  private hasPositionConflict(structure: MergedStructure, others: MergedStructure[]): boolean {
+    for (const other of others) {
+      for (const pos1 of structure.positions) {
+        for (const pos2 of other.positions) {
+          if (pos1.row === pos2.row && pos1.col === pos2.col) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  // 随机选择无冲突的结构
+  private randomSelectNonConflicting(
+    candidates: MergedStructure[], 
+    count: number, 
+    alreadySelected: MergedStructure[]
+  ): MergedStructure[] {
+    const shuffled = [...candidates].sort(() => Math.random() - 0.5);
+    const result: MergedStructure[] = [];
+    
+    for (const candidate of shuffled) {
+      if (result.length >= count) break;
+      
+      if (!this.hasPositionConflict(candidate, [...alreadySelected, ...result])) {
+        result.push(candidate);
+      }
+    }
+    
+    return result;
+  }
+
+  // 为指定模式随机选择具体结构
+  private selectStructuresForPattern(pattern: PayoutPattern): PatternInstance {
+    const selectedStructures: MergedStructure[] = [];
+    const conflicts: string[] = [];
+    
+    // 选择指定数量的每种长度结构
+    const lengthCounts = [
+      [5, pattern.five],
+      [4, pattern.four],
+      [3, pattern.three]
+    ];
+
+    for (const [length, count] of lengthCounts) {
+      if (count > 0) {
+        const candidates = this.mergedStructures.filter(s => s.length === length);
+        const selected = this.randomSelectNonConflicting(candidates, count, selectedStructures);
+        
+        if (selected.length < count) {
+          conflicts.push(`无法为${length}连选择${count}个无冲突结构，只找到${selected.length}个`);
+        }
+        
+        selectedStructures.push(...selected);
+      }
+    }
+    
+    return {
+      pattern,
+      selectedStructures,
+      isValid: conflicts.length === 0,
+      conflictDetails: conflicts.length > 0 ? conflicts : undefined
+    };
+  }
+
   public selectStructuresForPayout(targetPayout: number): {
     success: boolean;
     structures?: MergedStructure[];
     actualPayout?: number;
+    pattern?: PayoutPattern;
   } {
-    const MAX_COMBINATIONS = 10;
-    const allPossibleCombinations: MergedStructure[][] = [];
-
-    const structuresByLength = new Map<number, MergedStructure[]>();
-    for (const struct of this.mergedStructures) {
-      const arr = structuresByLength.get(struct.length) || [];
-      arr.push(struct);
-      structuresByLength.set(struct.length, arr);
-    }
-
-    const tryAddStructures = (
-      remaining: number,
-      selected: MergedStructure[],
-      startLength: number
-    ): boolean => {
-      if (allPossibleCombinations.length >= MAX_COMBINATIONS) {
-        return false;
-      }
-
-      if (remaining === 0) {
-        allPossibleCombinations.push([...selected]);
-        return true;
-      }
-      if (remaining < 0) {
-        return true;
-      }
-
-      for (let len = startLength; len >= 3; len--) {
-        const candidates = structuresByLength.get(len) || [];
-        const shuffledCandidates = [...candidates]
-          .sort(() => Math.random() - 0.5);
-
-        for (const struct of shuffledCandidates) {
-          if (struct.payout <= remaining && !selected.includes(struct)) {
-            selected.push(struct);
-            if (!tryAddStructures(remaining - struct.payout, selected, len)) {
-              return false;
-            }
-            selected.pop();
-          }
-        }
-      }
-
-      return true;
-    };
-
-    const startLengths = [5, 4, 3];
-    for (const startLen of startLengths) {
-      if (!tryAddStructures(targetPayout, [], startLen)) {
-        break;
-      }
-    }
-
-    console.log(`找到 ${allPossibleCombinations.length} 种可能的组合`);
+    // 1. 枚举所有可能的赔率模式
+    const patterns = this.enumeratePayoutPatterns(targetPayout);
+    console.log(`找到 ${patterns.length} 种赔率组合模式:`, patterns);
     
-    if (allPossibleCombinations.length > 0) {
-      const randomIndex = Math.floor(Math.random() * allPossibleCombinations.length);
-      const selectedCombination = allPossibleCombinations[randomIndex];
-      const actualPayout = selectedCombination.reduce((sum, s) => sum + s.payout, 0);
-
-      console.log('选择的组合:', {
-        structures: selectedCombination.map(s => ({
-          id: s.id,
-          length: s.length,
-          payout: s.payout
-        })),
-        actualPayout
-      });
-
-      return {
-        success: true,
-        structures: selectedCombination,
-        actualPayout
-      };
+    if (patterns.length === 0) {
+      console.log('没有找到满足目标赔率的组合模式');
+      return { success: false };
     }
-
+    
+    // 2. 随机选择一种模式
+    const selectedPattern = patterns[Math.floor(Math.random() * patterns.length)];
+    console.log('选择的赔率模式:', selectedPattern);
+    
+    // 3. 为选中模式尝试选择具体结构（最多重试10次）
+    let attempts = 0;
+    const maxAttempts = 10;
+    
+    while (attempts < maxAttempts) {
+      const instance = this.selectStructuresForPattern(selectedPattern);
+      
+      if (instance.isValid) {
+        console.log('成功为模式选择具体结构:', {
+          pattern: selectedPattern,
+          structures: instance.selectedStructures.map(s => ({
+            id: s.id,
+            length: s.length,
+            payout: s.payout,
+            positions: s.positions
+          }))
+        });
+        
+        return {
+          success: true,
+          structures: instance.selectedStructures,
+          actualPayout: selectedPattern.totalPayout,
+          pattern: selectedPattern
+        };
+      }
+      
+      attempts++;
+      console.log(`第${attempts}次尝试失败:`, instance.conflictDetails);
+    }
+    
+    console.log('无法为选定模式找到无冲突的结构组合');
     return { success: false };
   }
 
@@ -248,7 +346,8 @@ export class LineStructureAnalyzer {
       fixedValues: new Map(),
       inequalities: new Map(),
       symbolsUsed: new Set(),
-      totalPayout: selection.actualPayout || 0
+      totalPayout: selection.actualPayout || 0,
+      usedPattern: selection.pattern
     };
 
     for (const structure of selection.structures) {
