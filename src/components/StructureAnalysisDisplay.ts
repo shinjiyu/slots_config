@@ -12,7 +12,7 @@ export class StructureAnalysisDisplay {
     const symbolPayouts = Object.fromEntries(
       DEFAULT_SYMBOLS.map(s => [
         s.id,
-        { three: s.payouts.three, four: s.payouts.four, five: s.payouts.five }
+        { two: s.payouts.two, three: s.payouts.three, four: s.payouts.four, five: s.payouts.five }
       ])
     );
     this.analyzer = new LineStructureAnalyzer(DEFAULT_PAYLINES, symbolPayouts);

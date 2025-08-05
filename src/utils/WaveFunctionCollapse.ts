@@ -139,7 +139,7 @@ export class WaveFunctionCollapse {
       const symbolConfig = this.symbols.find(s => s.name === symbol);
       if (!symbolConfig) return 0;
 
-      let weight = symbolConfig.weight;
+      let weight = symbolConfig.weight || 100;
       const affectedLines = this.getAffectedLines(position);
       
       // 根据赔率影响调整权重
@@ -154,12 +154,13 @@ export class WaveFunctionCollapse {
     });
 
     // 根据权重随机选择
-    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    const totalWeight = weights.reduce((a, b) => (a || 0) + (b || 0), 0);
     let random = Math.random() * totalWeight;
     let chosenIndex = 0;
 
     for (let i = 0; i < weights.length; i++) {
-      random -= weights[i];
+      const weight = weights[i] || 0;
+      random -= weight;
       if (random <= 0) {
         chosenIndex = i;
         break;
@@ -226,7 +227,7 @@ export class WaveFunctionCollapse {
     // 根据位置和已确定的符号更新可能性
     if (posIndex <= 2) {  // 前三个位置可能影响获胜
       const validSymbols = new Set(this.symbols
-        .filter(s => s.name === dominantSymbol || s.weight >= 50)
+        .filter(s => s.name === dominantSymbol || (s.weight || 0) >= 50)
         .map(s => s.name)
       );
       

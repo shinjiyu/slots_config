@@ -21,8 +21,11 @@ export class SymbolEditor {
           <div class="editor-buttons">
             <button id="addSymbol" class="primary-button">添加符号</button>
             <button id="saveSymbols">保存配置</button>
+            <button id="exportSymbols">导出配置</button>
+            <button id="importSymbols">导入配置</button>
             <button id="resetSymbols">重置</button>
           </div>
+          <input type="file" id="symbolFileInput" accept=".json" style="display: none;">
         </div>
         <div class="symbols-container">
           ${this.renderSymbols()}
@@ -54,6 +57,10 @@ export class SymbolEditor {
             <h5>赔率配置</h5>
             <div class="payout-inputs">
               <div class="input-group">
+                <label>2连:</label>
+                <input type="number" class="payout-two" value="${symbol.payouts.two}" data-index="${index}" min="0">
+              </div>
+              <div class="input-group">
                 <label>3连:</label>
                 <input type="number" class="payout-three" value="${symbol.payouts.three}" data-index="${index}" min="0">
               </div>
@@ -78,7 +85,8 @@ export class SymbolEditor {
       const newSymbol: Symbol = {
         id: `symbol${this.symbols.length + 1}`,
         name: `Symbol${this.symbols.length + 1}`,
-        payouts: { three: 2, four: 20, five: 40 }
+        weight: 100,
+        payouts: { two: 1, three: 2, four: 20, five: 40 }
       };
       this.symbols.push(newSymbol);
       this.updateDisplay();
@@ -87,6 +95,25 @@ export class SymbolEditor {
     // 保存按钮
     this.container.querySelector('#saveSymbols')?.addEventListener('click', () => {
       this.saveSymbols();
+    });
+
+    // 导出按钮
+    this.container.querySelector('#exportSymbols')?.addEventListener('click', () => {
+      this.exportSymbols();
+    });
+
+    // 导入按钮
+    this.container.querySelector('#importSymbols')?.addEventListener('click', () => {
+      const fileInput = this.container.querySelector('#symbolFileInput') as HTMLInputElement;
+      fileInput.click();
+    });
+
+    // 文件选择事件
+    this.container.querySelector('#symbolFileInput')?.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      if (target.files && target.files[0]) {
+        this.importSymbols(target.files[0]);
+      }
     });
 
     // 重置按钮
@@ -118,6 +145,8 @@ export class SymbolEditor {
         this.symbols[index].id = target.value;
       } else if (target.classList.contains('symbol-name')) {
         this.symbols[index].name = target.value;
+      } else if (target.classList.contains('payout-two')) {
+        this.symbols[index].payouts.two = parseInt(target.value);
       } else if (target.classList.contains('payout-three')) {
         this.symbols[index].payouts.three = parseInt(target.value);
       } else if (target.classList.contains('payout-four')) {
@@ -176,8 +205,11 @@ export class SymbolEditor {
       }
 
       // 检查赔率有效性
-      if (symbol.payouts.three < 0) {
-        errors.push(`符号 ${index + 1}: 3连赔率不能小于0`);
+      if (symbol.payouts.two < 0) {
+        errors.push(`符号 ${index + 1}: 2连赔率不能小于0`);
+      }
+      if (symbol.payouts.three < symbol.payouts.two) {
+        errors.push(`符号 ${index + 1}: 3连赔率不能小于2连赔率`);
       }
       if (symbol.payouts.four < symbol.payouts.three) {
         errors.push(`符号 ${index + 1}: 4连赔率不能小于3连赔率`);
@@ -212,6 +244,69 @@ export class SymbolEditor {
 
   public setOnSymbolChange(callback: (symbols: Symbol[]) => void): void {
     this.onSymbolChange = callback;
+  }
+
+  private exportSymbols(): void {
+    try {
+      // 验证符号配置
+      const errors = this.validateSymbols();
+      if (errors.length > 0) {
+        this.showNotification('导出前请先修复配置错误', 'error');
+        return;
+      }
+
+      const dataStr = JSON.stringify(this.symbols, null, 2);
+      const dataBlob = new Blob([dataStr], {type: 'application/json'});
+      
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(dataBlob);
+      link.download = `symbols_config_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      this.showNotification('符号配置已导出', 'success');
+    } catch (error) {
+      console.error('导出失败:', error);
+      this.showNotification('导出失败', 'error');
+    }
+  }
+
+  private async importSymbols(file: File): Promise<void> {
+    try {
+      const text = await file.text();
+      const importedSymbols = JSON.parse(text) as Symbol[];
+      
+      // 验证导入的数据结构
+      if (!Array.isArray(importedSymbols)) {
+        throw new Error('文件格式错误：需要符号数组');
+      }
+      
+      // 验证每个符号的结构
+      for (const symbol of importedSymbols) {
+        if (!symbol.id || !symbol.name || !symbol.payouts) {
+          throw new Error('文件格式错误：符号结构不完整');
+        }
+        if (typeof symbol.payouts.two !== 'number' || 
+            typeof symbol.payouts.three !== 'number' || 
+            typeof symbol.payouts.four !== 'number' || 
+            typeof symbol.payouts.five !== 'number') {
+          throw new Error('文件格式错误：赔率配置不完整');
+        }
+      }
+      
+      this.symbols = importedSymbols;
+      this.updateDisplay();
+      this.showNotification(`成功导入 ${importedSymbols.length} 个符号配置`, 'success');
+      
+    } catch (error) {
+      console.error('导入失败:', error);
+      this.showNotification(`导入失败: ${(error as Error).message}`, 'error');
+    }
+    
+    // 清除文件输入框的值，以便可以重复选择同一文件
+    const fileInput = this.container.querySelector('#symbolFileInput') as HTMLInputElement;
+    fileInput.value = '';
   }
 
   private static addStyles(): void {

@@ -66,4 +66,18 @@ export const PRESET_PAYLINES: Payline[] = ${JSON.stringify(paylines, null, 2)};`
   static getLastSavedTime(): string | null {
     return localStorage.getItem('lastSaved');
   }
+
+  // 导出连线配置
+  static exportPaylines(paylines: Payline[]): void {
+    const dataStr = JSON.stringify(paylines, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `paylines_config_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+  }
 }
