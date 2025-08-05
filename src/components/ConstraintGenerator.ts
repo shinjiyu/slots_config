@@ -212,7 +212,7 @@ export class ConstraintGenerator {
           <div class="stats-section">
             <p>总赔率: ${constraints.totalPayout}</p>
             ${constraints.usedPattern ? `
-              <p>赔率模式: ${constraints.usedPattern.five}×5连 + ${constraints.usedPattern.four}×4连 + ${constraints.usedPattern.three}×3连</p>
+              <p>赔率模式: ${constraints.usedPattern.five}×5连 + ${constraints.usedPattern.four}×4连 + ${constraints.usedPattern.three}×3连 + ${constraints.usedPattern.two}×2连</p>
             ` : ''}
             <p>使用符号数: ${constraints.symbolsUsed.size}</p>
             <p>确定值数量: ${constraints.fixedValues.size}</p>

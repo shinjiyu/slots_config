@@ -12,6 +12,7 @@ export interface Symbol {
   id: string;
   name: string;
   payouts: {
+    two: number;
     three: number;
     four: number;
     five: number;

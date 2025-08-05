@@ -23,6 +23,7 @@ export interface PayoutPattern {
   five: number;    // 5连数量
   four: number;    // 4连数量  
   three: number;   // 3连数量
+  two: number;     // 2连数量
   totalPayout: number;  // 总赔率
 }
 
@@ -63,7 +64,7 @@ export class LineStructureAnalyzer {
 
   constructor(
     paylines: Payline[],
-    symbolPayouts: { [key: string]: { three: number; four: number; five: number } }
+    symbolPayouts: { [key: string]: { two: number; three: number; four: number; five: number } }
   ) {
     this.generateBaseStructures(paylines, symbolPayouts);
     this.mergeStructures();
@@ -71,11 +72,24 @@ export class LineStructureAnalyzer {
 
   private generateBaseStructures(
     paylines: Payline[],
-    symbolPayouts: { [key: string]: { three: number; four: number; five: number } }
+    symbolPayouts: { [key: string]: { two: number; three: number; four: number; five: number } }
   ): void {
     const firstSymbol = Object.values(symbolPayouts)[0];
 
     for (const line of paylines) {
+      // 生成2连结构
+      if (line.positions.length >= 3) {
+        this.baseStructures.push({
+          id: this.nextStructureId++,
+          positions: line.positions.slice(0, 2),
+          nextPosition: line.positions[2],
+          length: 2,
+          lineId: line.id,
+          payout: firstSymbol.two
+        });
+      }
+
+      // 生成3连结构
       if (line.positions.length >= 4) {
         this.baseStructures.push({
           id: this.nextStructureId++,
@@ -87,6 +101,7 @@ export class LineStructureAnalyzer {
         });
       }
 
+      // 生成4连和5连结构
       if (line.positions.length >= 5) {
         this.baseStructures.push({
           id: this.nextStructureId++,
@@ -183,8 +198,9 @@ export class LineStructureAnalyzer {
     const payout5 = this.getPayoutByLength(5);
     const payout4 = this.getPayoutByLength(4);
     const payout3 = this.getPayoutByLength(3);
+    const payout2 = this.getPayoutByLength(2);
     
-    if (payout5 === 0 || payout4 === 0 || payout3 === 0) {
+    if (payout5 === 0 || payout4 === 0 || payout3 === 0 || payout2 === 0) {
       console.warn('无法获取所有长度的赔率信息');
       return patterns;
     }
@@ -192,18 +208,22 @@ export class LineStructureAnalyzer {
     const maxFive = Math.floor(targetPayout / payout5);
     const maxFour = Math.floor(targetPayout / payout4);
     const maxThree = Math.floor(targetPayout / payout3);
+    const maxTwo = Math.floor(targetPayout / payout2);
     
-    // 三重循环枚举所有组合
+    // 四重循环枚举所有组合
     for (let five = 0; five <= maxFive; five++) {
       for (let four = 0; four <= maxFour; four++) {
         for (let three = 0; three <= maxThree; three++) {
-          const totalPayout = 
-            five * payout5 + 
-            four * payout4 + 
-            three * payout3;
-          
-          if (totalPayout === targetPayout) {
-            patterns.push({ five, four, three, totalPayout });
+          for (let two = 0; two <= maxTwo; two++) {
+            const totalPayout = 
+              five * payout5 + 
+              four * payout4 + 
+              three * payout3 + 
+              two * payout2;
+            
+            if (totalPayout === targetPayout) {
+              patterns.push({ five, four, three, two, totalPayout });
+            }
           }
         }
       }
@@ -255,7 +275,8 @@ export class LineStructureAnalyzer {
     const lengthCounts = [
       [5, pattern.five],
       [4, pattern.four],
-      [3, pattern.three]
+      [3, pattern.three],
+      [2, pattern.two]
     ];
 
     for (const [length, count] of lengthCounts) {

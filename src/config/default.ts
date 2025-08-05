@@ -1,14 +1,14 @@
 import { Symbol, Payline, GenerationConfig } from '../types';
 
 export const DEFAULT_SYMBOLS: Symbol[] = [
-  { id: 'symbol1', name: 'Symbol 1', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol2', name: 'Symbol 2', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol3', name: 'Symbol 3', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol4', name: 'Symbol 4', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol5', name: 'Symbol 5', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol6', name: 'Symbol 6', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol7', name: 'Symbol 7', payouts: { three: 2, four: 20, five: 40 } },
-  { id: 'symbol8', name: 'Symbol 8', payouts: { three: 2, four: 20, five: 40 } },
+  { id: 'symbol1', name: 'Symbol 1', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol2', name: 'Symbol 2', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol3', name: 'Symbol 3', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol4', name: 'Symbol 4', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol5', name: 'Symbol 5', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol6', name: 'Symbol 6', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol7', name: 'Symbol 7', payouts: { two: 1, three: 2, four: 20, five: 40 } },
+  { id: 'symbol8', name: 'Symbol 8', payouts: { two: 1, three: 2, four: 20, five: 40 } },
 ];
 
 export const DEFAULT_PAYLINES: Payline[] = [
