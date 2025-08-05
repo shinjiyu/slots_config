@@ -6,10 +6,19 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate-data": "tsx src/generatePrecomputedData.ts",
+    "analyze-connections": "tsx src/analyzeConnections.ts",
+    "validate-examples": "tsx src/validateExamples.ts",
+    "generate-paylines": "tsx src/generatePaylineConnections.ts",
+    "debug-paylines": "tsx src/debugPaylineConnections.ts",
+    "analyze-compatibility": "tsx src/analyzeCompatibility.ts",
+    "debug-shared-column": "tsx src/debugSharedColumn.ts",
+    "fix-interface-logic": "tsx src/fixInterfaceLogic.ts"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",
+    "tsx": "^4.20.3",
     "typescript": "^5.3.3",
     "vite": "^5.1.4"
   }
