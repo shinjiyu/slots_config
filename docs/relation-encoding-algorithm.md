@@ -57,12 +57,38 @@
 
 ### 线性倍率系数
 
-由于符号等价性，任意图案的倍率可以表示为：
+由于符号等价性，任意图案的倍率可以表示为二维线性组合：
 ```
-Payout(pattern) = Σ(i=1 to 8) coeff_i × payout_i
+Payout(pattern) = Σ(i=1 to 8) Σ(j=2 to 5) f_ij × P_ij
 ```
 
-其中 `coeff_i` 是符号i的出现权重，`payout_i` 是符号i的基础倍率。
+其中：
+- `P_ij` 是符号i的j连倍率（j=2,3,4,5）
+- `f_ij` 是布尔系数，表示该图案中是否存在符号i的j连
+- `f_ij ∈ {0,1}`：存在为1，不存在为0
+
+#### 倍率计算示例
+
+**符号配置表**：
+```
+符号    2连    3连    4连    5连
+A(野)   0     10     50    500
+B(高)   0      5     25    100  
+C(中)   0      3     15     50
+D(低)   2      2     10     25
+```
+
+**图案示例**：`A-A-A-B-B`
+- 符号A的3连：f_A3 = 1, P_A3 = 10
+- 符号B的2连：f_B2 = 1, P_B2 = 0
+- 其他所有 f_ij = 0
+
+**总倍率**：
+```
+Payout = f_A3 × P_A3 + f_B2 × P_B2 + (其他项都为0)
+       = 1 × 10 + 1 × 0 
+       = 10
+```
 
 ### 搜索空间压缩
 
@@ -381,90 +407,410 @@ if (relationEncoding[4] && relationEncoding[13] &&
 - 连续必须是相邻列的相同符号
 - 连续长度决定倍率：2连、3连、4连、5连
 
-#### 连续长度推断算法
+### 连续符号检测算法
+
+**核心思想**：36位关系编码本身就是一个"五连模板"，通过逐步截断右侧位来生成更短的模板。
+
+#### 模板截断方法
 
 ```typescript
-function analyzeConsecutiveLengthFromEncoding(
-  relationEncoding: boolean[36],
-  payline: Payline
-): number {
-  let consecutiveGroups = 0;
+// 36位关系编码的截断策略
+原始编码: [36位] = 五连模板 (L1+L2+L3+L4)
+四连模板: [前27位] + [后9位置0]  (L1+L2+L3)
+三连模板: [前18位] + [后18位置0] (L1+L2)  
+二连模板: [前9位]  + [后27位置0] (L1)
+```
+
+#### 检测算法流程
+
+```typescript
+function detectConsecutiveLength(relationEncoding: boolean[36], payline: Payline): number {
+  const paylineBitPattern = generatePaylineBitPattern(payline);
   
-  // 检查4个连接组的连续性
-  for (let groupIndex = 0; groupIndex < 4; groupIndex++) {
-    const fromPos = payline.positions[groupIndex];
-    const toPos = payline.positions[groupIndex + 1];
+  // 从五连开始向下检测，一旦匹配就停止
+  for (let length = 5; length >= 2; length--) {
+    const template = generateLengthTemplate(relationEncoding, length);
     
-    // 计算该连接在9位编码中的位置
-    const bitIndex = fromPos.row * 3 + toPos.row;
-    const globalBitIndex = groupIndex * 9 + bitIndex;
-    
-    // 如果该连接存在，说明相邻列相同
-    if (relationEncoding[globalBitIndex]) {
-      consecutiveGroups++;
-    } else {
-      break; // 连续中断
+    if (matchesRelationEncoding(template, paylineBitPattern)) {
+      return length; // 找到最长匹配，立即返回
     }
   }
   
-  // 连续组数+1 = 连续符号数
-  return consecutiveGroups + 1;
+  return 0; // 无匹配
+}
+
+function generateLengthTemplate(relationEncoding: boolean[36], length: number): boolean[36] {
+  const template = new Array(36).fill(false);
+  const activeBits = (length - 1) * 9; // 连续长度-1 = 连接组数
+  
+  // 复制前activeBits位，其余位置0
+  for (let i = 0; i < activeBits; i++) {
+    template[i] = relationEncoding[i];
+  }
+  
+  return template;
 }
 ```
 
 #### 连续匹配示例
 
-**示例：3连匹配**
-```
-列0  列1  列2  列3  列4
-[A]  [A]  [A]  [B]  [C]   ← 连线1
+**关系编码**: `111111111|110000000|100000000|000000000`
+- L1=all connections, L2=partial, L3=minimal, L4=none
+
+**连线A**: 位置序列 `[(0,0), (1,0), (1,1), (1,2), (1,3)]`
+
+**检测过程**:
+1. **五连检测**: 完整36位 vs 连线A → ❌ 不匹配 (L4组无连接)
+2. **四连检测**: 前27位 vs 连线A → ❌ 不匹配 (L3组连接不足)  
+3. **三连检测**: 前18位 vs 连线A → ✅ 匹配!
+4. **结果**: 该连线最长连续 = **3连**
+
+**关键优势**:
+- ✅ 从最长开始检测，保证找到最大连续长度
+- ✅ 一旦匹配立即停止，避免冗余计算
+- ✅ 模板截断清晰直观，易于理解和实现
+
+### 连通域染色算法
+
+**核心问题**：连续检测算法只能识别"线A有3连"，但无法确定这个3连使用的具体符号，也无法判断不同连线的连续是否为同一符号。
+
+**解决方案**：在关系编码基础上，对3×5格子空间进行连通域染色，为每个连通区域分配唯一标识符。
+
+#### 算法原理
+
+```typescript
+// 连通域染色：基于关系编码构建连通图
+interface ConnectedComponent {
+  id: number;                    // 连通域ID
+  positions: Position[];         // 该连通域包含的格子位置
+  symbolId?: string;             // 该连通域对应的符号(在实际图案中确定)
+}
+
+interface EnhancedConsecutiveMatch {
+  paylineId: number;
+  symbolId: string;              // 符号标识 i
+  length: number;                // 连续长度 j
+  startPosition: number;
+  positions: Position[];
+  payout: number;                // P_ij
+  componentId: number;           // 连通域ID - 新增！
+}
 ```
 
-关系编码分析：
-- L1: (1,0)→(1,1) = A→A ✅ 连接存在
-- L2: (1,1)→(1,2) = A→A ✅ 连接存在  
-- L3: (1,2)→(1,3) = A→B ❌ 连接不存在
-- L4: (1,3)→(1,4) = B→C ❌ 连接不存在
+#### 染色算法实现
 
-连续长度 = 2个连续组 + 1 = 3连
+```typescript
+function performConnectedComponentAnalysis(
+  relationEncoding: boolean[36]
+): ConnectedComponent[] {
+  const visited = Array(3).fill(null).map(() => Array(5).fill(false));
+  const components: ConnectedComponent[] = [];
+  let componentId = 0;
+  
+  // 遍历每个格子作为连通域的起点
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 5; col++) {
+      if (!visited[row][col]) {
+        const component = exploreConnectedComponent(
+          row, col, relationEncoding, visited, componentId++
+        );
+        components.push(component);
+      }
+    }
+  }
+  
+  return components;
+}
+
+function exploreConnectedComponent(
+  startRow: number,
+  startCol: number,
+  relationEncoding: boolean[36],
+  visited: boolean[][],
+  componentId: number
+): ConnectedComponent {
+  const positions: Position[] = [];
+  const stack: Position[] = [{ row: startRow, col: startCol }];
+  
+  while (stack.length > 0) {
+    const current = stack.pop()!;
+    const { row, col } = current;
+    
+    if (visited[row][col]) continue;
+    visited[row][col] = true;
+    positions.push({ row, col });
+    
+    // 检查相邻格子的连通性
+    const neighbors = getConnectedNeighbors(current, relationEncoding);
+    for (const neighbor of neighbors) {
+      if (!visited[neighbor.row][neighbor.col]) {
+        stack.push(neighbor);
+      }
+    }
+  }
+  
+  return {
+    id: componentId,
+    positions
+  };
+}
+
+function getConnectedNeighbors(
+  position: Position,
+  relationEncoding: boolean[36]
+): Position[] {
+  const neighbors: Position[] = [];
+  const { row, col } = position;
+  
+  // 检查左邻居
+  if (col > 0) {
+    const leftConnection = checkConnection(
+      { row, col: col - 1 }, position, relationEncoding
+    );
+    if (leftConnection) {
+      neighbors.push({ row, col: col - 1 });
+    }
+  }
+  
+  // 检查右邻居  
+  if (col < 4) {
+    const rightConnection = checkConnection(
+      position, { row, col: col + 1 }, relationEncoding
+    );
+    if (rightConnection) {
+      neighbors.push({ row, col: col + 1 });
+    }
+  }
+  
+  return neighbors;
+}
+
+function checkConnection(
+  fromPos: Position,
+  toPos: Position,
+  relationEncoding: boolean[36]
+): boolean {
+  if (Math.abs(fromPos.col - toPos.col) !== 1) return false;
+  
+  const groupIndex = Math.min(fromPos.col, toPos.col);
+  const bitIndex = fromPos.row * 3 + toPos.row;
+  const globalBitIndex = groupIndex * 9 + bitIndex;
+  
+  return relationEncoding[globalBitIndex];
+}
+```
+
+#### 增强的连续检测
+
+```typescript
+function detectConsecutiveWithComponents(
+  relationEncoding: boolean[36],
+  paylines: Payline[],
+  symbols: Symbol[]
+): {
+  matches: EnhancedConsecutiveMatch[];
+  components: ConnectedComponent[];
+  payoutMatrix: PayoutMatrix;
+} {
+  // 1. 执行连通域分析
+  const components = performConnectedComponentAnalysis(relationEncoding);
+  
+  // 2. 为每条连线检测连续并关联连通域
+  const matches: EnhancedConsecutiveMatch[] = [];
+  
+  for (const payline of paylines) {
+    const paylineBitPattern = generatePaylineBitPattern(payline);
+    
+    if (matchesRelationEncoding(relationEncoding, paylineBitPattern)) {
+      const length = analyzeConsecutiveLengthFromEncoding(
+        relationEncoding, payline
+      );
+      
+      // 找到该连续序列对应的连通域
+      const consecutivePositions = payline.positions.slice(0, length);
+      const componentId = findComponentForPositions(
+        consecutivePositions, components
+      );
+      
+      // 为每种可能的符号创建匹配记录
+      for (const symbol of symbols) {
+        const payout = getPayoutForLength(symbol, length);
+        if (payout > 0) {
+          matches.push({
+            paylineId: payline.id,
+            symbolId: symbol.id,
+            length,
+            startPosition: 0,
+            positions: consecutivePositions,
+            payout,
+            componentId // 关键：连通域标识
+          });
+        }
+      }
+    }
+  }
+  
+  // 3. 计算二维倍率矩阵
+  const payoutMatrix = calculateEnhancedPayoutMatrix(matches, symbols);
+  
+  return { matches, components, payoutMatrix };
+}
+
+function findComponentForPositions(
+  positions: Position[],
+  components: ConnectedComponent[]
+): number {
+  for (const component of components) {
+    // 检查所有位置是否都在同一连通域内
+    if (positions.every(pos => 
+      component.positions.some(cPos => 
+        cPos.row === pos.row && cPos.col === pos.col
+      )
+    )) {
+      return component.id;
+    }
+  }
+  return -1; // 未找到对应连通域
+}
+```
+
+#### 连通域分析示例
+
+**示例：复杂连通情况**
+```
+格子布局：        连通域分析：
+[A] [A] [B] [B] [C]    [0] [0] [1] [1] [2]
+[A] [B] [B] [A] [C] -> [0] [1] [1] [3] [2]  
+[D] [D] [B] [A] [E]    [4] [4] [1] [3] [5]
+```
+
+**关系编码分析**：
+- 连通域0: {(0,0), (0,1), (1,0)} - 符号A区域
+- 连通域1: {(0,2), (0,3), (1,1), (1,2), (2,2)} - 符号B区域  
+- 连通域2: {(0,4), (1,4)} - 符号C区域
+- 连通域3: {(1,3), (2,3)} - 符号A区域
+- 连通域4: {(2,0), (2,1)} - 符号D区域
+- 连通域5: {(2,4)} - 符号E区域
+
+**连线匹配结果**：
+```
+连线1 (第一行): A-A-B-B-C
+- 检测到2连 (A-A): 使用连通域0
+- 检测到2连 (B-B): 使用连通域1
+
+连线2 (第二行): A-B-B-A-C  
+- 检测到2连 (B-B): 使用连通域1
+- 注意：虽然有两个A，但不连续，不形成连续
+
+连线3 (第三行): D-D-B-A-E
+- 检测到2连 (D-D): 使用连通域4
+```
+
+#### 增强的二维倍率计算
+
+```typescript
+function calculateEnhancedPayoutMatrix(
+  matches: EnhancedConsecutiveMatch[],
+  symbols: Symbol[]
+): EnhancedPayoutMatrix {
+  // 按连通域分组匹配
+  const componentMatches = new Map<number, EnhancedConsecutiveMatch[]>();
+  
+  for (const match of matches) {
+    if (!componentMatches.has(match.componentId)) {
+      componentMatches.set(match.componentId, []);
+    }
+    componentMatches.get(match.componentId)!.push(match);
+  }
+  
+  // 为每个连通域选择最优符号配置
+  const resolvedMatches: EnhancedConsecutiveMatch[] = [];
+  let totalPayout = 0;
+  
+  for (const [componentId, compMatches] of componentMatches) {
+    // 对每个连通域，选择倍率最高的符号配置
+    const bestMatch = compMatches.reduce((best, current) => 
+      current.payout > best.payout ? current : best
+    );
+    
+    resolvedMatches.push(bestMatch);
+    totalPayout += bestMatch.payout;
+  }
+  
+  return {
+    resolvedMatches,
+    totalPayout,
+    componentAnalysis: Array.from(componentMatches.entries()).map(([id, matches]) => ({
+      componentId: id,
+      possibleMatches: matches,
+      selectedMatch: matches.reduce((best, current) => 
+        current.payout > best.payout ? current : best
+      )
+    }))
+  };
+}
+
+interface EnhancedPayoutMatrix {
+  resolvedMatches: EnhancedConsecutiveMatch[];
+  totalPayout: number;
+  componentAnalysis: {
+    componentId: number;
+    possibleMatches: EnhancedConsecutiveMatch[];
+    selectedMatch: EnhancedConsecutiveMatch;
+  }[];
+}
+```
 
 ### 倍率计算
 
 ```typescript
 interface ConsecutiveMatch {
   paylineId: number;
-  symbol: string;
-  length: number;        // 2, 3, 4, 或 5
-  startPosition: number; // 连续开始的位置
-  positions: Position[]; // 连续位置序列
-  payout: number;        // 该连续的倍率
+  symbolId: string;       // 符号标识 i
+  length: number;         // 连续长度 j (2, 3, 4, 或 5)
+  startPosition: number;  // 连续开始的位置
+  positions: Position[];  // 连续位置序列
+  payout: number;         // P_ij - 该符号该长度的倍率
 }
 
-function calculatePayout(
+// 二维倍率矩阵计算
+function calculatePayoutMatrix(
   relationEncoding: boolean[36], 
   paylines: Payline[], 
   symbols: Symbol[]
 ): number {
-  let totalPayout = 0;
+  // 初始化二维系数矩阵 f_ij
+  const coeffMatrix: boolean[][] = Array(symbols.length).fill(null)
+    .map(() => Array(4).fill(false)); // j=2,3,4,5 对应索引0,1,2,3
   
+  // 遍历所有连线，检测连续符号
   for (const payline of paylines) {
     const paylineBitPattern = generatePaylineBitPattern(payline);
     
-    // 检查连线是否匹配
     if (matchesRelationEncoding(relationEncoding, paylineBitPattern)) {
-      // 分析连续长度
-      const consecutiveLength = analyzeConsecutiveLengthFromEncoding(
+      // 分析该连线的最大连续长度
+      const maxLength = analyzeConsecutiveLengthFromEncoding(
         relationEncoding, payline
       );
       
-      // 为每种符号计算可能的倍率
-      for (const symbol of symbols) {
-        if (consecutiveLength >= 2) {
-          const payout = getPayoutForLength(symbol, 
-            Math.min(consecutiveLength, 5)
-          );
-          totalPayout += payout;
+      // 为每种可能的符号和长度组合设置系数
+      for (let symbolIdx = 0; symbolIdx < symbols.length; symbolIdx++) {
+        for (let length = 2; length <= Math.min(maxLength, 5); length++) {
+          const lengthIdx = length - 2; // 转换为数组索引
+          coeffMatrix[symbolIdx][lengthIdx] = true; // f_ij = 1
         }
+      }
+    }
+  }
+  
+  // 计算总倍率：Σ(i=1 to 8) Σ(j=2 to 5) f_ij × P_ij
+  let totalPayout = 0;
+  for (let i = 0; i < symbols.length; i++) {
+    for (let j = 0; j < 4; j++) {
+      if (coeffMatrix[i][j]) { // f_ij = 1
+        const length = j + 2; // 转换回实际长度
+        const payout = getPayoutForLength(symbols[i], length);
+        totalPayout += payout; // f_ij × P_ij
       }
     }
   }
@@ -474,12 +820,24 @@ function calculatePayout(
 
 function getPayoutForLength(symbol: Symbol, length: number): number {
   switch (length) {
-    case 2: return symbol.payouts.two;
-    case 3: return symbol.payouts.three;
-    case 4: return symbol.payouts.four;
-    case 5: return symbol.payouts.five;
+    case 2: return symbol.payouts.two;   // P_i2
+    case 3: return symbol.payouts.three; // P_i3
+    case 4: return symbol.payouts.four;  // P_i4
+    case 5: return symbol.payouts.five;  // P_i5
     default: return 0;
   }
+}
+
+// 系数矩阵分析
+interface PayoutCoefficients {
+  symbolId: string;
+  coefficients: {
+    two: boolean;    // f_i2
+    three: boolean;  // f_i3
+    four: boolean;   // f_i4
+    five: boolean;   // f_i5
+  };
+  totalContribution: number; // Σ(j=2 to 5) f_ij × P_ij
 }
 ```
 
@@ -725,12 +1083,12 @@ const payoutDistribution = analyzePayoutDistribution(results);
 console.log('倍率分布:', payoutDistribution);
 ```
 
-### 连续符号分析
+### 二维倍率矩阵分析
 
 ```typescript
 import { ConsecutiveDetector } from './utils/ConsecutiveDetector';
 
-// 分析关系编码中的连续符号
+// 分析关系编码中的连续符号 - 使用二维倍率矩阵
 const relationEncoding = generator.generateRandomEncoding();
 const consecutiveAnalysis = ConsecutiveDetector.detectConsecutiveFromRelationEncoding(
   relationEncoding,
@@ -738,7 +1096,7 @@ const consecutiveAnalysis = ConsecutiveDetector.detectConsecutiveFromRelationEnc
   defaultSymbols
 );
 
-console.log('连续分析结果:');
+console.log('二维倍率矩阵分析结果:');
 console.log(`- 总匹配数: ${consecutiveAnalysis.matches.length}`);
 console.log(`- 总倍率: ${consecutiveAnalysis.totalPayout}`);
 console.log(`- 最长连续: ${consecutiveAnalysis.maxConsecutive}连`);
@@ -747,8 +1105,440 @@ console.log(`- 最长连续: ${consecutiveAnalysis.maxConsecutive}连`);
 for (const [paylineId, matches] of consecutiveAnalysis.paylineResults) {
   console.log(`连线${paylineId}:`);
   for (const match of matches) {
-    console.log(`  ${match.symbol} ${match.length}连 = ${match.payout}倍`);
+    console.log(`  符号${match.symbolId} ${match.length}连 = ${match.payout}倍 (P_${match.symbolId}${match.length})`);
   }
+}
+
+// 分析系数矩阵
+const payoutMatrix = ConsecutiveDetector.calculatePayoutMatrix(
+  relationEncoding,
+  defaultPaylines, 
+  defaultSymbols
+);
+
+console.log('\n系数矩阵 f_ij:');
+console.log('符号\\长度\t2连\t3连\t4连\t5连');
+for (let i = 0; i < defaultSymbols.length; i++) {
+  const row = `符号${defaultSymbols[i].id}\t`;
+  const coeffs = payoutMatrix.coefficients[i].map(f => f ? '1' : '0').join('\t');
+  console.log(row + coeffs);
+}
+
+console.log('\n倍率矩阵 P_ij:');
+console.log('符号\\长度\t2连\t3连\t4连\t5连');
+for (let i = 0; i < defaultSymbols.length; i++) {
+  const row = `符号${defaultSymbols[i].id}\t`;
+  const payouts = payoutMatrix.payoutTable[i].join('\t');
+  console.log(row + payouts);
+}
+
+console.log(`\n总倍率 = Σ(i,j) f_ij × P_ij = ${payoutMatrix.totalPayout}`);
+```
+
+### 连通域增强分析
+
+```typescript
+import { ConsecutiveDetector } from './utils/ConsecutiveDetector';
+import { ConnectedComponentAnalyzer } from './utils/ConnectedComponentAnalyzer';
+
+// 增强的连续检测 - 包含连通域分析
+const relationEncoding = generator.generateRandomEncoding();
+const enhancedAnalysis = ConsecutiveDetector.detectConsecutiveWithComponents(
+  relationEncoding,
+  defaultPaylines,
+  defaultSymbols
+);
+
+console.log('🔬 连通域增强分析结果:');
+console.log(`- 连通域数量: ${enhancedAnalysis.components.length}`);
+console.log(`- 增强匹配数: ${enhancedAnalysis.matches.length}`);
+console.log(`- 优化后总倍率: ${enhancedAnalysis.payoutMatrix.totalPayout}`);
+
+// 可视化连通域
+const visualization = ConnectedComponentAnalyzer.visualizeComponents(
+  enhancedAnalysis.components
+);
+console.log('\n🎨 连通域可视化:');
+console.log(visualization);
+
+// 分析每个连通域的倍率贡献
+console.log('\n💰 连通域倍率分析:');
+for (const analysis of enhancedAnalysis.payoutMatrix.componentAnalysis) {
+  const { componentId, selectedMatch, possibleMatches } = analysis;
+  
+  console.log(`连通域${componentId}:`);
+  console.log(`  选择方案: 符号${selectedMatch.symbolId} ${selectedMatch.length}连 = ${selectedMatch.payout}倍`);
+  console.log(`  可选方案: ${possibleMatches.length}种`);
+  
+  if (possibleMatches.length > 1) {
+    const alternatives = possibleMatches
+      .filter(m => m.symbolId !== selectedMatch.symbolId)
+      .slice(0, 2); // 显示前2个备选方案
+    
+    for (const alt of alternatives) {
+      console.log(`    备选: 符号${alt.symbolId} ${alt.length}连 = ${alt.payout}倍`);
+    }
+  }
+}
+
+// 连通域统计分析
+const stats = ConnectedComponentAnalyzer.analyzeComponentStatistics(
+  enhancedAnalysis.components
+);
+
+console.log('\n📊 连通域统计:');
+console.log(`- 总连通域: ${stats.totalComponents}`);
+console.log(`- 单格连通域: ${stats.singleCellComponents}`);
+console.log(`- 多格连通域: ${stats.multiCellComponents}`);
+console.log(`- 最大连通域: ${stats.largestComponentSize}格`);
+console.log(`- 平均连通域: ${stats.averageComponentSize}格`);
+```
+
+### 实际应用示例
+
+```typescript
+// 实际应用：生成满足特定条件的图案
+interface PatternRequirement {
+  minPayout: number;           // 最小总倍率
+  maxComponents: number;       // 最大连通域数量
+  preferredSymbols: string[];  // 偏好符号列表
+}
+
+function generatePatternWithRequirements(
+  requirements: PatternRequirement,
+  generator: RelationEncodingGenerator,
+  paylines: Payline[],
+  symbols: Symbol[]
+): EnhancedConsecutiveMatch[] | null {
+  
+  for (let attempt = 0; attempt < 1000; attempt++) {
+    const encoding = generator.generateRandomEncoding();
+    const analysis = ConsecutiveDetector.detectConsecutiveWithComponents(
+      encoding, paylines, symbols
+    );
+    
+    // 检查是否满足要求
+    if (analysis.payoutMatrix.totalPayout >= requirements.minPayout &&
+        analysis.components.length <= requirements.maxComponents) {
+      
+      // 检查偏好符号
+      const hasPreferredSymbol = analysis.payoutMatrix.resolvedMatches.some(
+        match => requirements.preferredSymbols.includes(match.symbolId)
+      );
+      
+      if (hasPreferredSymbol) {
+        return analysis.payoutMatrix.resolvedMatches;
+      }
+    }
+  }
+  
+  return null; // 未找到满足条件的图案
+}
+
+// 使用示例
+const requirements: PatternRequirement = {
+  minPayout: 100,
+  maxComponents: 8,
+  preferredSymbols: ['WILD', 'SCATTER']
+};
+
+const satisfyingPattern = generatePatternWithRequirements(
+  requirements,
+  generator,
+  defaultPaylines,
+  defaultSymbols
+);
+
+if (satisfyingPattern) {
+  console.log('🎯 找到满足条件的图案:');
+  for (const match of satisfyingPattern) {
+    console.log(`连通域${match.componentId}: 符号${match.symbolId} ${match.length}连 = ${match.payout}倍`);
+  }
+} else {
+  console.log('❌ 未找到满足条件的图案');
+}
+```
+
+## 算法空间层次分析
+
+我们的关系编码算法涉及三个不同的抽象空间：
+
+### 空间1：符号样式空间
+**定义**：3×5格子中所有可能的符号排列
+```
+空间大小：8^15 ≈ 3.2×10^13 个图案
+示例：[A,B,A,C,B]
+      [B,A,C,A,A] 
+      [C,C,B,B,A]
+```
+
+### 空间2：关系编码空间  
+**定义**：通过关系编码压缩后的抽象表示
+```
+空间大小：约 390,000 个有效编码 (压缩比 1.75万:1)
+示例：36位boolean数组 [true,false,true,...]
+```
+
+### 空间3：连线检测结果空间
+**定义**：关系编码进行连线检测后的结果空间
+```
+特征：包含连通域信息的连续匹配结果
+示例：[{componentId:1, length:3}, {componentId:2, length:2}]
+```
+
+### 连通域标准化问题
+
+**核心问题**：在空间3中，连通域染色会产生ID依赖的问题：
+- **Case A**: 两个2号染色域的3连
+- **Case B**: 两个1号染色域的3连  
+- **Case C**: 一个1号染色域3连 + 一个2号染色域3连
+
+在符号可以自由组合的设定下，**Case A 和 Case B 本质相同**（都是"两个相同符号的3连"），但与 **Case C**（"两个不同符号的3连"）不同。
+
+**解决方案**：对**染色结果**进行标准化，而不是对连线检测结果标准化。
+
+## 连线检测结果标准化算法
+
+### 核心思想
+
+标准化的正确目标是**连线检测结果**，而不是染色结果本身：
+
+```typescript
+// ✅ 正确：标准化连线检测结果
+enhancedMatches: EnhancedConsecutiveMatch[] // 这是空间3的结果，需要标准化
+
+// 不需要标准化：染色结果  
+components: ConnectedComponent[]           // 这个不需要标准化
+```
+
+**为什么要标准化连线检测结果？**
+- 染色结果本身没有等价性问题，每个连通域都有其独特的位置和形状
+- 但连线检测结果会产生"连通域ID依赖"的问题
+- **Case A**: `[{componentId:2, length:3}, {componentId:2, length:3}]` 
+- **Case B**: `[{componentId:1, length:3}, {componentId:1, length:3}]`
+- 虽然连通域ID不同，但本质都是"两个相同符号的3连"
+
+### 算法实现
+
+```typescript
+// 连通域特征描述 (基于连线检测结果，抽象ID，无payout)
+interface ComponentFeature {
+  length: number;              // 连续长度
+  paylineCount: number;        // 该连通域参与的连线数
+  originalComponentId: number; // 原始连通域ID (仅用于追踪)
+}
+
+// 标准化的连通域模式
+interface ComponentPattern {
+  patternId: string;                    // 标准化模式ID (就是等价类标识符)
+  componentFeatures: ComponentFeature[]; // 连通域特征列表
+}
+
+// 正确的标准化算法 - 输入连线检测结果
+function normalizeComponentPattern(
+  enhancedMatches: EnhancedConsecutiveMatch[]  // ✅ 连线检测结果
+): ComponentPattern {
+  // 1. 按连通域分组
+  const componentGroups = new Map<number, EnhancedConsecutiveMatch[]>();
+  
+  for (const match of enhancedMatches) {
+    if (!componentGroups.has(match.componentId)) {
+      componentGroups.set(match.componentId, []);
+    }
+    componentGroups.get(match.componentId)!.push(match);
+  }
+
+  // 2. 为每个连通域选择最优匹配并创建特征描述
+  const componentFeatures: ComponentFeature[] = [];
+  
+  for (const [componentId, matches] of componentGroups) {
+    // 选择最长连续作为该连通域的代表特征
+    const bestMatch = matches.reduce((best, current) => 
+      current.length > best.length ? current : best
+    );
+    
+    componentFeatures.push({
+      length: bestMatch.length,
+      paylineCount: matches.length,
+      originalComponentId: componentId  // 仅用于追踪，不影响标准化
+    });
+  }
+
+  // 3. 标准化排序(按长度、连线数降序)
+  componentFeatures.sort((a, b) => {
+    if (a.length !== b.length) return b.length - a.length;
+    return b.paylineCount - a.paylineCount;
+  });
+
+  // 4. 生成标准化ID (这就是等价类标识符)
+  const patternId = generatePatternId(componentFeatures);
+  
+  return { patternId, componentFeatures };
+}
+
+// 生成模式ID："3c2l_2c1l" (无payout字段)
+function generatePatternId(features: ComponentFeature[]): string {
+  return features
+    .map(f => `${f.length}c${f.paylineCount}l`)
+    .join('_');
+}
+
+// 等价性判断：直接比较patternId
+function arePatternEquivalent(pattern1: ComponentPattern, pattern2: ComponentPattern): boolean {
+  return pattern1.patternId === pattern2.patternId;
+}
+```
+
+### 标准化ID生成规则
+
+标准化的核心是**将具体的连通域ID转换为抽象的特征描述**：
+
+#### 规则1：特征提取
+```typescript
+// 原始连线检测结果 (带有具体连通域ID)
+enhancedMatches = [
+  { componentId: 2, length: 3, paylineId: 1 },  // 连通域2的3连
+  { componentId: 2, length: 3, paylineId: 5 },  // 连通域2的3连  
+  { componentId: 7, length: 2, paylineId: 3 }   // 连通域7的2连
+];
+
+// 提取特征 (忽略具体ID)
+componentFeatures = [
+  { length: 3, paylineCount: 2, originalComponentId: 2 },  // 一个3连域(2条线)
+  { length: 2, paylineCount: 1, originalComponentId: 7 }   // 一个2连域(1条线)
+];
+```
+
+#### 规则2：标准化排序
+```typescript
+// 按 length(降序) → paylineCount(降序) 排序
+// 确保相同特征的连通域产生相同的排列顺序
+componentFeatures.sort((a, b) => {
+  if (a.length !== b.length) return b.length - a.length;    // 长连续优先
+  return b.paylineCount - a.paylineCount;                   // 多线优先
+});
+
+// 排序后: [{ length: 3, paylineCount: 2 }, { length: 2, paylineCount: 1 }]
+```
+
+#### 规则3：ID编码格式
+```typescript
+// 格式: "长度c连线数l_长度c连线数l_..."
+// c = consecutive (连续), l = lines (连线数)
+
+patternId = "3c2l_2c1l"
+//           ^^^^ ^^^^
+//           3连  2连  
+//           2线  1线
+```
+
+#### 规则4：等价性判断
+```typescript
+// 等价性判断：直接比较patternId
+// 相同的patternId = 相同的连通域结构 = 等价
+
+pattern1.patternId === pattern2.patternId  // 等价
+pattern1.patternId !== pattern2.patternId  // 不等价
+```
+
+### 标准化示例
+
+#### Case A 和 Case B 的标准化
+
+```typescript
+// Case A: 两个2号域的3连
+enhancedMatches = [
+  { componentId: 2, length: 3, paylineId: 1 },  // 连通域2的3连
+  { componentId: 2, length: 3, paylineId: 5 }   // 连通域2的3连
+];
+
+// Case B: 两个1号域的3连  
+enhancedMatches = [
+  { componentId: 1, length: 3, paylineId: 1 },  // 连通域1的3连
+  { componentId: 1, length: 3, paylineId: 5 }   // 连通域1的3连
+];
+
+// 标准化后两者产生相同结果：
+pattern = {
+  patternId: "3c2l",              // ✅ 相同ID = 等价：一个3连域(2条线)
+  componentFeatures: [
+    { length: 3, paylineCount: 2, originalComponentId: 2/1 }  // ID不同但特征相同
+  ]
+};
+```
+
+#### Case C 的标准化
+```typescript  
+// Case C: 一个1号域3连 + 一个2号域3连 (不同域)
+enhancedMatches = [
+  { componentId: 1, length: 3, paylineId: 1 },  // 连通域1的3连
+  { componentId: 2, length: 3, paylineId: 5 }   // 连通域2的3连 (不同域！)
+];
+
+// 标准化结果：
+pattern = {
+  patternId: "3c1l_3c1l",         // ❌ 不同ID = 不等价：两个3连域(各1条线)
+  componentFeatures: [
+    { length: 3, paylineCount: 1, originalComponentId: 1 },
+    { length: 3, paylineCount: 1, originalComponentId: 2 }
+  ]
+};
+```
+
+#### 关键区别
+
+**Case A/B**: `"3c2l"` - 一个连通域有两条3连线  
+**Case C**: `"3c1l_3c1l"` - 两个连通域各有一条3连线
+
+**patternId完全体现了连通域结构的差异，无需额外的等价类概念**。
+
+#### 使用标准化分析
+
+```typescript
+import { ConsecutiveDetector } from './utils/ConsecutiveDetector';
+
+// 标准化连续检测
+const normalizedAnalysis = ConsecutiveDetector.detectConsecutiveWithNormalizedPattern(
+  relationEncoding,
+  defaultPaylines,
+  defaultSymbols
+);
+
+console.log('🔄 标准化模式分析:');
+console.log(`- 模式ID: ${normalizedAnalysis.pattern.patternId}`);
+console.log(`- 等价类: ${normalizedAnalysis.pattern.equivalenceClass}`);
+console.log(`- 连通域特征数: ${normalizedAnalysis.pattern.componentFeatures.length}`);
+
+// 分析连通域特征
+for (const [index, feature] of normalizedAnalysis.pattern.componentFeatures.entries()) {
+  console.log(`连通域${index + 1}: ${feature.length}连×${feature.paylineCount}线 = ${feature.payout}倍`);
+}
+
+// 等价性检测
+function arePatternEquivalent(pattern1: ComponentPattern, pattern2: ComponentPattern): boolean {
+  return pattern1.patternId === pattern2.patternId;
+}
+
+// 批量模式分析
+const patterns: ComponentPattern[] = [];
+for (let i = 0; i < 100; i++) {
+  const encoding = generator.generateRandomEncoding();
+  const analysis = ConsecutiveDetector.detectConsecutiveWithNormalizedPattern(
+    encoding, defaultPaylines, defaultSymbols
+  );
+  patterns.push(analysis.pattern);
+}
+
+// 统计模式分布
+const patternCounts = new Map<string, number>();
+for (const pattern of patterns) {
+  const count = patternCounts.get(pattern.patternId) || 0;
+  patternCounts.set(pattern.patternId, count + 1);
+}
+
+console.log('\n📊 模式分布统计:');
+for (const [patternId, count] of Array.from(patternCounts.entries()).sort((a, b) => b[1] - a[1])) {
+  console.log(`${patternId}: ${count}次 (${(count/patterns.length*100).toFixed(1)}%)`);
 }
 ```
 
