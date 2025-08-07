@@ -5,6 +5,7 @@ import { ResultDisplay } from './components/ResultDisplay';
 import { StructureAnalysisDisplay } from './components/StructureAnalysisDisplay';
 import { ConstraintGenerator } from './components/ConstraintGenerator';
 import { PatternGenerator } from './utils/PatternGenerator';
+import { RelationEncodingTraversal } from './utils/RelationEncodingTraversal';
 import { DEFAULT_GENERATION_CONFIG } from './config/default';
 
 // 创建应用容器
@@ -79,7 +80,16 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             <label>误差范围(%):</label>
             <input type="number" id="errorMargin" value="5" min="0" max="100">
           </div>
+          <div class="input-group">
+            <label>算法选择:</label>
+            <select id="algorithmSelect">
+              <option value="relation">关系编码算法 (推荐)</option>
+              <option value="pattern">图案生成器 (旧版)</option>
+            </select>
+          </div>
           <button id="generateBtn">生成图案</button>
+          <button id="traverseBtn">遍历所有组合</button>
+          <button id="countBtn">测试编码计数</button>
         </div>
       </div>
     </div>
@@ -126,8 +136,82 @@ document.querySelectorAll('.section-header').forEach(header => {
       `${section}Collapsed`,
       content?.classList.contains('collapsed').toString() || 'false'
     );
-  });
 });
+
+// 添加编码计数测试按钮事件监听器
+document.querySelector<HTMLButtonElement>('#countBtn')?.addEventListener('click', async () => {
+  console.log('编码计数测试按钮被点击');
+  
+  try {
+    const generateBtn = document.querySelector<HTMLButtonButton>('#generateBtn')!;
+    const traverseBtn = document.querySelector<HTMLButtonElement>('#traverseBtn')!;
+    const countBtn = document.querySelector<HTMLButtonElement>('#countBtn')!;
+    
+    generateBtn.disabled = true;
+    traverseBtn.disabled = true;
+    countBtn.disabled = true;
+    countBtn.textContent = '计算中...';
+
+    console.log('开始计算不同编码结果的数量...');
+    
+    const result = await relationTraversal.countUniqueEncodings(
+      (current, total) => {
+        countBtn.textContent = `计算中... ${(current / total * 100).toFixed(1)}%`;
+      }
+    );
+
+    console.log('编码计数完成:', result);
+
+    // 显示计数结果
+    let resultHtml = `
+      <div class="count-results">
+        <h3>🧮 编码计数测试结果</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <label>总序列数:</label>
+            <span>${result.totalSequences.toLocaleString()}</span>
+          </div>
+          <div class="stat-item">
+            <label>不同编码数:</label>
+            <span>${result.uniqueEncodings.toLocaleString()}</span>
+          </div>
+          <div class="stat-item">
+            <label>重复率:</label>
+            <span>${((1 - result.uniqueEncodings / result.totalSequences) * 100).toFixed(2)}%</span>
+          </div>
+          <div class="stat-item">
+            <label>耗时:</label>
+            <span>${(result.timeSpent / 1000).toFixed(2)}秒</span>
+          </div>
+        </div>
+        <div class="count-summary">
+          <p>✅ 测试完成！在关系编码算法下，共遍历了 <strong>${result.totalSequences.toLocaleString()}</strong> 个序列组合，</p>
+          <p>产生了 <strong>${result.uniqueEncodings.toLocaleString()}</strong> 个不同的36位编码结果。</p>
+        </div>
+      </div>
+    `;
+
+    document.querySelector<HTMLDivElement>('#results')!.innerHTML = resultHtml;
+
+  } catch (error) {
+    console.error('编码计数失败:', error);
+    document.querySelector<HTMLDivElement>('#results')!.innerHTML = 
+      `<div style="color: red;">计数错误: ${(error as Error).message}</div>`;
+  } finally {
+    const generateBtn = document.querySelector<HTMLButtonElement>('#generateBtn')!;
+    const traverseBtn = document.querySelector<HTMLButtonElement>('#traverseBtn')!;
+    const countBtn = document.querySelector<HTMLButtonElement>('#countBtn')!;
+    
+    generateBtn.disabled = false;
+    traverseBtn.disabled = false;
+    countBtn.disabled = false;
+    countBtn.textContent = '测试编码计数';
+  }
+});
+
+
+// 初始化关系编码遍历器
+const relationTraversal = new RelationEncodingTraversal();
 
 // 添加生成按钮事件监听器
 document.querySelector<HTMLButtonElement>('#generateBtn')?.addEventListener('click', async () => {
@@ -135,30 +219,173 @@ document.querySelector<HTMLButtonElement>('#generateBtn')?.addEventListener('cli
   
   try {
     const generateBtn = document.querySelector<HTMLButtonElement>('#generateBtn')!;
+    const traverseBtn = document.querySelector<HTMLButtonElement>('#traverseBtn')!;
     generateBtn.disabled = true;
+    traverseBtn.disabled = true;
     generateBtn.textContent = '生成中...';
 
-    // 创建生成器实例
-    const generator = new PatternGenerator();
-    console.log('生成器已创建');
+    // 获取用户输入
+    const targetPayout = parseInt((document.querySelector('#targetPayout') as HTMLInputElement).value);
+    const combinationsCount = parseInt((document.querySelector('#combinationsCount') as HTMLInputElement).value);
+    const errorMargin = parseInt((document.querySelector('#errorMargin') as HTMLInputElement).value);
+    const algorithm = (document.querySelector('#algorithmSelect') as HTMLSelectElement).value;
 
-    // 开始生成
-    console.log('开始生成图案...');
-    const { results, stats, constraints } = await generator.generatePatterns();
-    console.log('生成完成:', { results, stats, constraints });
+    if (algorithm === 'relation') {
+      // 使用关系编码算法
+      console.log('使用关系编码算法生成...');
+      
+      const results = await relationTraversal.searchByTargetPayout(
+        paylineEditor.getPaylines(),
+        symbolEditor.getSymbols(),
+        targetPayout,
+        errorMargin,
+        combinationsCount
+      );
 
-    // 显示结果
-    resultDisplay.displayResults(results, stats, constraints);
-    console.log('结果已显示');
+      console.log('关系编码算法生成完成:', results);
+
+      // 转换结果格式以适配现有的显示组件
+      const convertedResults = results.map(result => ({
+        pattern: [['', '', '', '', ''], ['', '', '', '', ''], ['', '', '', '', '']], // 占位符
+        payout: result.totalPayout,
+        winningLines: result.matchingPaylines.map(id => ({
+          lineId: id,
+          length: result.consecutiveAnalysis.maxConsecutive,
+          payout: result.totalPayout / result.matchingPaylines.length
+        }))
+      }));
+
+      const stats = {
+        totalGenerated: results.length,
+        totalValid: results.length,
+        averagePayout: results.reduce((sum, r) => sum + r.totalPayout, 0) / results.length,
+        minPayout: Math.min(...results.map(r => r.totalPayout)),
+        maxPayout: Math.max(...results.map(r => r.totalPayout)),
+        timeSpent: 0
+      };
+
+      resultDisplay.displayResults(convertedResults, stats, null);
+      
+    } else {
+      // 使用旧的图案生成器
+      console.log('使用图案生成器...');
+      const generator = new PatternGenerator();
+      const { results, stats, constraints } = await generator.generatePatterns();
+      resultDisplay.displayResults(results, stats, constraints);
+    }
 
   } catch (error) {
     console.error('生成失败:', error);
     document.querySelector<HTMLDivElement>('#results')!.innerHTML = 
-      `错误: ${(error as Error).message}`;
+      `<div style="color: red;">错误: ${(error as Error).message}</div>`;
   } finally {
     const generateBtn = document.querySelector<HTMLButtonElement>('#generateBtn')!;
+    const traverseBtn = document.querySelector<HTMLButtonElement>('#traverseBtn')!;
     generateBtn.disabled = false;
+    traverseBtn.disabled = false;
     generateBtn.textContent = '生成图案';
-    console.log('生成过程结束');
+  }
+});
+
+// 添加遍历按钮事件监听器
+document.querySelector<HTMLButtonElement>('#traverseBtn')?.addEventListener('click', async () => {
+  console.log('遍历按钮被点击');
+  
+  try {
+    const generateBtn = document.querySelector<HTMLButtonElement>('#generateBtn')!;
+    const traverseBtn = document.querySelector<HTMLButtonElement>('#traverseBtn')!;
+    generateBtn.disabled = true;
+    traverseBtn.disabled = true;
+    traverseBtn.textContent = '遍历中...';
+
+    // 获取用户输入
+    const targetPayout = parseInt((document.querySelector('#targetPayout') as HTMLInputElement).value);
+    const errorMargin = parseInt((document.querySelector('#errorMargin') as HTMLInputElement).value);
+
+    console.log('开始遍历所有有效组合...');
+    
+    const { results, statistics } = await relationTraversal.traverseAllCombinations(
+      paylineEditor.getPaylines(),
+      symbolEditor.getSymbols(),
+      {
+        targetPayout,
+        payoutTolerance: errorMargin,
+        maxResults: 1000,
+        onProgress: (current, total, found) => {
+          traverseBtn.textContent = `遍历中... ${(current / total * 100).toFixed(1)}% (找到${found}个)`;
+        }
+      }
+    );
+
+    console.log('遍历完成:', { results: results.length, statistics });
+
+    // 显示统计信息
+    const analysisResults = relationTraversal.analyzeResults(results);
+    
+    let resultHtml = `
+      <div class="traversal-results">
+        <h3>🔍 遍历统计结果</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <label>总组合数:</label>
+            <span>${statistics.totalCombinations.toLocaleString()}</span>
+          </div>
+          <div class="stat-item">
+            <label>已处理:</label>
+            <span>${statistics.processedCombinations.toLocaleString()}</span>
+          </div>
+          <div class="stat-item">
+            <label>有效结果:</label>
+            <span>${statistics.validResults}</span>
+          </div>
+          <div class="stat-item">
+            <label>平均倍率:</label>
+            <span>${statistics.averagePayout.toFixed(2)}</span>
+          </div>
+          <div class="stat-item">
+            <label>倍率范围:</label>
+            <span>${statistics.minPayout} - ${statistics.maxPayout}</span>
+          </div>
+          <div class="stat-item">
+            <label>耗时:</label>
+            <span>${(statistics.timeSpent / 1000).toFixed(2)}秒</span>
+          </div>
+        </div>
+
+        <h4>📊 倍率分布</h4>
+        <div class="distribution-list">
+          ${analysisResults.payoutDistribution.map(item => 
+            `<div class="distribution-item">
+              <span>${item.range}:</span>
+              <span>${item.count}个 (${item.percentage.toFixed(1)}%)</span>
+            </div>`
+          ).join('')}
+        </div>
+
+        <h4>🎯 最高倍率结果 (前5个)</h4>
+        <div class="top-results">
+          ${analysisResults.topPayouts.slice(0, 5).map((result, index) => 
+            `<div class="result-item">
+              <span>第${index + 1}名:</span>
+              <span>倍率 ${result.totalPayout}, 最长连续 ${result.consecutiveAnalysis.maxConsecutive}连</span>
+              <span>匹配连线: ${result.matchingPaylines.join(', ')}</span>
+            </div>`
+          ).join('')}
+        </div>
+      </div>
+    `;
+
+    document.querySelector<HTMLDivElement>('#results')!.innerHTML = resultHtml;
+
+  } catch (error) {
+    console.error('遍历失败:', error);
+    document.querySelector<HTMLDivElement>('#results')!.innerHTML = 
+      `<div style="color: red;">遍历错误: ${(error as Error).message}</div>`;
+  } finally {
+    const generateBtn = document.querySelector<HTMLButtonElement>('#generateBtn')!;
+    const traverseBtn = document.querySelector<HTMLButtonElement>('#traverseBtn')!;
+    generateBtn.disabled = false;
+    traverseBtn.disabled = false;
+    traverseBtn.textContent = '遍历所有组合';
   }
 });
