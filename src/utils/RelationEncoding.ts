@@ -118,8 +118,7 @@ export class RelationEncodingGenerator {
         const exitCode = this.bitsToNumber(exitBits);
 
     // 计算相等模式
-          const entryPattern = this.computeEqualityPattern(entryBits, bits, false);
-          const exitPattern = this.computeEqualityPattern(exitBits, bits, true);
+          const{entryPattern,exitPattern}  = this.computeEqualityPattern( bits);
 
           this.validConnectionGroups.push({
             id: groupId++,
@@ -214,7 +213,7 @@ export class RelationEncodingGenerator {
     for (let exitCode = 0; exitCode < 8; exitCode++) {
       for (let entryCode = 0; entryCode < 8; entryCode++) {
       const hasIntersection = (exitCode & entryCode) !== 0;
-      const isSubset = (entryCode & exitCode) === entryCode;
+      const isSubset = (exitCode | entryCode) === exitCode;
       const isCompatible = hasIntersection && isSubset;
         
         for (let exitPattern = 0; exitPattern < 5; exitPattern++) {
@@ -265,85 +264,51 @@ export class RelationEncodingGenerator {
   /**
    * 计算相等模式：从9位连接编码推导位置间的相等关系
    */
-  private computeEqualityPattern(interfaceBits: boolean[], encoding: boolean[], isExit: boolean): EqualityPattern {
+  private computeEqualityPattern(encoding: boolean[]):
+  {entryPattern:EqualityPattern,exitPattern:EqualityPattern}  {
     // 使用并查集分析等价关系
-    const unionFind = new UnionFind(3);
+    const unionFind = new UnionFind(6);
+
+    // 根据连接编码建立等价关系
+    for (let fromRow = 0; fromRow < 3; fromRow++) {
+      for (let toRow = 0; toRow < 3; toRow++) {
+        const bitIndex = fromRow * 3 + toRow;
+        if (encoding[bitIndex]) {
+          unionFind.union(fromRow, toRow + 3); // 左列位置 连接 右列位置
+        }
+      }
+    }
+
+     let entryPattern = EqualityPattern.ALL_DIFFERENT;
+    if(unionFind.isConnected(0,2) && unionFind.isConnected(0,1) && unionFind.isConnected(2,1)){ 
+      entryPattern = EqualityPattern.ALL_SAME;
+    } 
+    else if(unionFind.isConnected(0,1))
+    {
+      entryPattern = EqualityPattern.FIRST_TWO;
+    }else if(unionFind.isConnected(1,2)){
+      entryPattern = EqualityPattern.LAST_TWO;
+    }
+    else if(unionFind.isConnected(0,2))  {
+      entryPattern = EqualityPattern.FIRST_LAST;
+    }
+
+    let exitPattern = EqualityPattern.ALL_DIFFERENT;
+    if(unionFind.isConnected(3,5) && unionFind.isConnected(3,4) && unionFind.isConnected(5,4)){
+      exitPattern = EqualityPattern.ALL_SAME;
+    }
+    else if(unionFind.isConnected(3,4)) {
+      exitPattern =EqualityPattern.FIRST_TWO;
+    }
+    else if(unionFind.isConnected(4,5)){
+      exitPattern =EqualityPattern.LAST_TWO;
+    }
+    else if(unionFind.isConnected(5,3)){ 
+      exitPattern = EqualityPattern.FIRST_LAST;
+    }
+
+    return {entryPattern,exitPattern}
     
-    if (isExit) {
-      // 出口状态：分析左列3个位置的连接模式
-      // 如果两个位置连接到右列的相同位置，它们就等价
-      for (let fromRow1 = 0; fromRow1 < 3; fromRow1++) {
-        for (let fromRow2 = fromRow1 + 1; fromRow2 < 3; fromRow2++) {
-          // 检查fromRow1和fromRow2是否有相同的连接模式
-          let hasSamePattern = true;
-          for (let toRow = 0; toRow < 3; toRow++) {
-            const bit1 = encoding[fromRow1 * 3 + toRow];
-            const bit2 = encoding[fromRow2 * 3 + toRow];
-            if (bit1 !== bit2) {
-              hasSamePattern = false;
-              break;
-            }
-          }
-          if (hasSamePattern && interfaceBits[fromRow1] && interfaceBits[fromRow2]) {
-            unionFind.union(fromRow1, fromRow2);
-          }
-        }
-      }
-    } else {
-      // 入口状态：分析右列3个位置的连接模式
-      // 如果两个位置接收来自左列的相同位置，它们就等价
-      for (let toRow1 = 0; toRow1 < 3; toRow1++) {
-        for (let toRow2 = toRow1 + 1; toRow2 < 3; toRow2++) {
-          // 检查toRow1和toRow2是否有相同的连接模式
-          let hasSamePattern = true;
-          for (let fromRow = 0; fromRow < 3; fromRow++) {
-            const bit1 = encoding[fromRow * 3 + toRow1];
-            const bit2 = encoding[fromRow * 3 + toRow2];
-            if (bit1 !== bit2) {
-              hasSamePattern = false;
-              break;
-            }
-          }
-          if (hasSamePattern && interfaceBits[toRow1] && interfaceBits[toRow2]) {
-            unionFind.union(toRow1, toRow2);
-          }
-        }
-      }
-    }
-
-    // 分析等价类结构
-    const activePositions = interfaceBits
-      .map((active, index) => active ? index : -1)
-      .filter(index => index >= 0);
-
-    if (activePositions.length === 0) {
-      return EqualityPattern.ALL_DIFFERENT;
-    }
-
-    if (activePositions.length === 1) {
-      return EqualityPattern.ALL_DIFFERENT;
-    }
-
-    // 检查等价关系
-    const equiv01 = activePositions.includes(0) && activePositions.includes(1) && 
-                   unionFind.isConnected(0, 1);
-    const equiv12 = activePositions.includes(1) && activePositions.includes(2) && 
-                   unionFind.isConnected(1, 2);
-    const equiv02 = activePositions.includes(0) && activePositions.includes(2) && 
-                   unionFind.isConnected(0, 2);
-
-    // 根据等价关系确定模式
-    if (equiv01 && equiv12) {
-      return EqualityPattern.ALL_SAME;       // 0=1=2
-    } else if (equiv01 && !equiv12) {
-      return EqualityPattern.FIRST_TWO;      // 0=1≠2
-    } else if (!equiv01 && equiv12) {
-      return EqualityPattern.LAST_TWO;       // 0≠1=2
-    } else if (!equiv01 && !equiv12 && equiv02) {
-      return EqualityPattern.FIRST_LAST;     // 0=2≠1
-    } else {
-      return EqualityPattern.ALL_DIFFERENT; // 0≠1≠2
-    }
   }
 
   /**

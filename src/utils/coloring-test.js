@@ -1,11 +1,15 @@
 /**
  * 连通域染色算法测试
  * 从真实数据中读取少量案例进行测试
+ * 支持使用load-combinations.js加载器
  */
 
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 import { performColoring, visualizeComponents } from './coloring-algorithm.js';
+
+const require = createRequire(import.meta.url);
 
 class ColoringTest {
   constructor() {
@@ -56,6 +60,186 @@ class ColoringTest {
   }
 
   /**
+   * 使用新数据集运行染色测试
+   * @param {Object} dataset - 新数据集
+   * @param {number} testCount - 测试案例数量
+   */
+  async runTestWithNewDataset(dataset, testCount = 10) {
+    console.log('🧪 连通域染色算法测试 (新数据集)');
+    console.log('=' .repeat(50));
+    console.log(`测试案例数: ${testCount}\n`);
+
+    try {
+      // 从新数据集中提取测试案例
+      const testCases = this.extractTestCasesFromNewDataset(dataset, testCount);
+      
+      if (testCases.length === 0) {
+        console.log('❌ 未找到有效的测试案例');
+        return;
+      }
+
+      console.log(`✅ 成功加载 ${testCases.length} 个测试案例\n`);
+
+      // 执行测试
+      const results = [];
+      for (let i = 0; i < testCases.length; i++) {
+        const testCase = testCases[i];
+        console.log(`🔬 测试案例 ${i + 1}:`);
+        console.log('-'.repeat(30));
+        
+        const result = this.testSingleCase(testCase, i);
+        results.push(result);
+        
+        console.log();
+      }
+
+      // 汇总结果
+      this.summarizeResults(results);
+
+    } catch (error) {
+      console.error('❌ 测试执行失败:', error.message);
+      throw error;
+    }
+  }
+  
+  /**
+   * 使用组合加载器运行染色测试
+   * @param {Object} loaderAnalysis - 加载器分析结果
+   * @param {number} testCount - 测试案例数量
+   */
+  async runTestWithLoader(loaderAnalysis, testCount = 10) {
+    console.log('🧪 连通域染色算法测试 (组合加载器)');
+    console.log('=' .repeat(50));
+    console.log(`测试案例数: ${testCount}\n`);
+
+    try {
+      // 从加载器分析结果中提取测试案例
+      const testCases = this.extractTestCasesFromLoader(loaderAnalysis, testCount);
+      
+      if (testCases.length === 0) {
+        console.log('❌ 未找到有效的测试案例');
+        return;
+      }
+
+      console.log(`✅ 成功加载 ${testCases.length} 个测试案例\n`);
+
+      // 执行测试
+      const results = [];
+      for (let i = 0; i < testCases.length; i++) {
+        const testCase = testCases[i];
+        console.log(`🔬 测试案例 ${i + 1}:`);
+        console.log('-'.repeat(30));
+        
+        const result = this.testSingleCase(testCase, i);
+        results.push(result);
+        
+        console.log();
+      }
+
+      // 汇总结果
+      this.summarizeResults(results);
+
+    } catch (error) {
+      console.error('❌ 测试执行失败:', error.message);
+      throw error;
+    }
+  }
+  
+  /**
+   * 从加载器分析结果中提取测试案例
+   * @param {Object} loaderAnalysis - 加载器分析结果
+   * @param {number} count - 测试案例数量
+   * @returns {Array} 测试案例数组
+   */
+  extractTestCasesFromLoader(loaderAnalysis, count) {
+    console.log('📖 从组合加载器提取测试案例...');
+    
+    if (!loaderAnalysis || !loaderAnalysis.combinations || !Array.isArray(loaderAnalysis.combinations)) {
+      console.log('⚠️ 加载器分析结果格式不正确，使用模拟数据');
+      return this.generateMockTestCases(count);
+    }
+    
+    const combinations = loaderAnalysis.combinations;
+    console.log(`📊 加载器提供了 ${combinations.length} 个组合`);
+    
+    // 提取有效的测试案例
+    const testCases = [];
+    const step = Math.floor(combinations.length / count);
+    
+    for (let i = 0; i < count && i * step < combinations.length; i++) {
+      const combination = combinations[i * step];
+      
+      // 从组合中构建关系编码
+      const relationEncoding = this.buildEncodingFromCombinationWithLoader(
+        combination, 
+        loaderAnalysis.connectionGroups
+      );
+      
+      if (relationEncoding) {
+        testCases.push({
+          index: i * step,
+          relationEncoding,
+          originalData: combination,
+          groups: combination.groups,
+          hasZeroGroups: combination.hasZeroGroups
+        });
+      }
+    }
+    
+    if (testCases.length === 0) {
+      console.log('⚠️ 未能从加载器提取有效测试案例，使用模拟数据');
+      return this.generateMockTestCases(count);
+    }
+    
+    return testCases;
+  }
+  
+  /**
+   * 使用加载器的连接组信息构建关系编码
+   * @param {Object} combination - 组合数据
+   * @param {Array} connectionGroups - 连接组数据
+   * @returns {boolean[]} 关系编码
+   */
+  buildEncodingFromCombinationWithLoader(combination, connectionGroups) {
+    try {
+      // 检查是否已有编码
+      console.log('检查组合编码:', combination);
+      if (combination.encoding && Array.isArray(combination.encoding)) {
+        console.log('使用现有编码:', combination.encoding);
+        return combination.encoding.map(bit => Boolean(bit));
+      }
+      // 检查是否有组ID
+      if (!combination.groups || !Array.isArray(combination.groups) || combination.groups.length === 0) {
+        console.log('组合缺少有效的组ID');
+        return null;
+      }
+      console.log('从组ID构建编码:', combination.groups);
+      // 从组ID构建编码
+      const encoding = new Array(36).fill(false);
+      // 映射组ID到编码
+      for (let i = 0; i < Math.min(4, combination.groups.length); i++) {
+        const groupId = combination.groups[i];
+        const group = connectionGroups.find(g =>g && g.id === groupId);
+        if (group && group.encoding) {
+          const startBit = i * 9;
+          console.log(`处理组 ${groupId}, 起始位: ${startBit}`);
+          // 复制编码
+          for (let j = 0; j < 9; j++) {
+            encoding[startBit + j] = Boolean(group.encoding[j]);
+          }
+        } else {
+          console.log(`找不到组 ${groupId} 或缺少编码`);
+        }
+      }
+      console.log('生成的编码:', encoding);
+      return encoding;
+    } catch (error) {
+      console.warn('构建编码失败:', error.message);
+      return null;
+    }
+  }
+
+  /**
    * 加载测试案例
    * @param {number} count - 案例数量
    * @returns {Promise<Array>} 测试案例数组
@@ -67,6 +251,13 @@ class ColoringTest {
       const data = await fs.promises.readFile(this.dataPath, 'utf8');
       const jsonData = JSON.parse(data);
       
+      // 检查是否为新格式数据
+      if (jsonData && jsonData.combinations && Array.isArray(jsonData.combinations)) {
+        console.log('📊 检测到新格式数据结构');
+        return this.extractTestCasesFromNewDataset(jsonData, count);
+      }
+      
+      // 旧格式数据处理
       if (!Array.isArray(jsonData)) {
         throw new Error('数据格式错误：期望数组格式');
       }
@@ -98,6 +289,101 @@ class ColoringTest {
         return this.generateMockTestCases(count);
       }
       throw error;
+    }
+  }
+  
+  /**
+   * 从新数据集中提取测试案例
+   * @param {Object} dataset - 新数据集
+   * @param {number} count - 测试案例数量
+   * @returns {Array} 测试案例数组
+   */
+  extractTestCasesFromNewDataset(dataset, count) {
+    console.log('📖 从新数据集提取测试案例...');
+    
+    if (!dataset || !dataset.combinations || !Array.isArray(dataset.combinations)) {
+      console.log('⚠️ 数据集格式不正确，使用模拟数据');
+      return this.generateMockTestCases(count);
+    }
+    
+    const combinations = dataset.combinations;
+    console.log(`📊 数据集包含 ${combinations.length} 个组合`);
+    
+    // 提取有效的测试案例
+    const testCases = [];
+    const step = Math.floor(combinations.length / count);
+    
+    for (let i = 0; i < count && i * step < combinations.length; i++) {
+      const combination = combinations[i * step];
+      
+      // 从组合中构建关系编码
+      const relationEncoding = this.buildEncodingFromCombination(combination);
+      
+      if (relationEncoding) {
+        testCases.push({
+          index: i * step,
+          relationEncoding,
+          originalData: combination,
+          groups: combination.groups,
+          hasZeroGroups: combination.hasZeroGroups
+        });
+      }
+    }
+    
+    if (testCases.length === 0) {
+      console.log('⚠️ 未能从数据集提取有效测试案例，使用模拟数据');
+      return this.generateMockTestCases(count);
+    }
+    
+    return testCases;
+  }
+  
+  /**
+   * 从组合构建关系编码
+   * @param {Object} combination - 组合数据
+   * @returns {boolean[]} 关系编码
+   */
+  buildEncodingFromCombination(combination) {
+    try {
+      // 检查是否已有编码
+      if (combination.encoding && Array.isArray(combination.encoding)) {
+        return combination.encoding.map(bit => Boolean(bit));
+      }
+      
+      // 检查是否有组ID
+      if (!combination.groups || !Array.isArray(combination.groups) || combination.groups.length === 0) {
+        return null;
+      }
+      
+      // 从组ID构建编码
+      const encoding = new Array(36).fill(false);
+      const { validGroups } = JSON.parse(fs.readFileSync(
+        path.join(process.cwd(), 'src', 'config', 'precomputed-relation-data.json'), 
+        'utf8'
+      ));
+      
+      // 映射组ID到编码
+      for (let i = 0; i < Math.min(4, combination.groups.length); i++) {
+        const groupId = combination.groups[i];
+        const groupIndex = validGroups.findIndex(g => g.id === groupId);
+        
+        if (groupIndex >= 0) {
+          const group = validGroups[groupIndex];
+          const startBit = i * 9;
+          
+          // 复制编码
+          if (group.encoding && Array.isArray(group.encoding)) {
+            for (let j = 0; j < 9; j++) {
+              encoding[startBit + j] = Boolean(group.encoding[j]);
+            }
+          }
+        }
+      }
+      
+      return encoding;
+    } catch (error) {
+      console.warn('构建编码失败:', error.message);
+      return null;
     }
   }
 
@@ -204,6 +490,13 @@ class ColoringTest {
 
       // 打印结果
       console.log(`数据索引: ${testCase.index}`);
+      
+      // 如果是新数据集格式，显示组ID
+      if (testCase.groups) {
+        console.log(`组ID: [${testCase.groups.join(', ')}]`);
+        console.log(`是否有零组: ${testCase.hasZeroGroups ? '是' : '否'}`);
+      }
+      
       // 按9位一组显示关系编码
       const encodingStr = testCase.relationEncoding.map(b => b ? '1' : '0');
       const groupedEncoding = [];
@@ -223,11 +516,8 @@ class ColoringTest {
         console.log(`最大域大小: ${stats.largestComponentSize}格`);
         console.log(`平均域大小: ${stats.averageComponentSize}格`);
         
-        // 显示可视化（仅对前3个案例）
-        if (index < 3) {
-          console.log('\n可视化:');
-          console.log(visualizeComponents(result.components));
-        }
+        console.log('\n可视化:');
+        console.log(visualizeComponents(result.components));
       } else {
         console.log(`错误: ${result.error}`);
       }
@@ -237,7 +527,9 @@ class ColoringTest {
         valid: result.valid,
         duration,
         statistics: result.statistics,
-        error: result.error
+        error: result.error,
+        groups: testCase.groups,
+        hasZeroGroups: testCase.hasZeroGroups
       };
 
     } catch (error) {
@@ -252,7 +544,9 @@ class ColoringTest {
         valid: false,
         duration,
         statistics: null,
-        error: error.message
+        error: error.message,
+        groups: testCase.groups,
+        hasZeroGroups: testCase.hasZeroGroups
       };
     }
   }

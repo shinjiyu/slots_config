@@ -82,7 +82,7 @@
         false
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 2
     },
     {
       "id": 3,
@@ -138,7 +138,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 4
     },
     {
       "id": 5,
@@ -194,7 +194,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 3
+      "exitPattern": 1
     },
     {
       "id": 7,
@@ -249,7 +249,7 @@
         false,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 2,
       "exitPattern": 0
     },
     {
@@ -334,7 +334,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 3
     },
     {
       "id": 12,
@@ -417,7 +417,7 @@
         true,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 2,
       "exitPattern": 0
     },
     {
@@ -474,7 +474,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 4
     },
     {
       "id": 17,
@@ -502,7 +502,7 @@
         false
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 2
     },
     {
       "id": 18,
@@ -557,8 +557,8 @@
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 0
+      "entryPattern": 0,
+      "exitPattern": 2
     },
     {
       "id": 20,
@@ -669,8 +669,8 @@
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 0
+      "entryPattern": 0,
+      "exitPattern": 2
     },
     {
       "id": 24,
@@ -754,7 +754,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 4
     },
     {
       "id": 27,
@@ -781,8 +781,8 @@
         false,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 0
+      "entryPattern": 2,
+      "exitPattern": 4
     },
     {
       "id": 28,
@@ -810,7 +810,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 3
     },
     {
       "id": 29,
@@ -838,7 +838,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 3
     },
     {
       "id": 30,
@@ -865,8 +865,8 @@
         true,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 0
+      "entryPattern": 2,
+      "exitPattern": 3
     },
     {
       "id": 31,
@@ -894,7 +894,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 4
+      "exitPattern": 1
     },
     {
       "id": 32,
@@ -922,7 +922,7 @@
         true
       ],
       "entryPattern": 2,
-      "exitPattern": 2
+      "exitPattern": 1
     },
     {
       "id": 33,
@@ -977,7 +977,7 @@
         false,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 4,
       "exitPattern": 0
     },
     {
@@ -1062,7 +1062,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 3
     },
     {
       "id": 38,
@@ -1117,7 +1117,7 @@
         false,
         false
       ],
-      "entryPattern": 3,
+      "entryPattern": 1,
       "exitPattern": 0
     },
     {
@@ -1145,7 +1145,7 @@
         true,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 3,
       "exitPattern": 0
     },
     {
@@ -1173,7 +1173,7 @@
         false,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 3,
       "exitPattern": 0
     },
     {
@@ -1257,7 +1257,7 @@
         true,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 4,
       "exitPattern": 0
     },
     {
@@ -1285,8 +1285,8 @@
         true,
         false
       ],
-      "entryPattern": 0,
-      "exitPattern": 2
+      "entryPattern": 2,
+      "exitPattern": 0
     },
     {
       "id": 46,
@@ -1369,8 +1369,8 @@
         false,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 4
+      "entryPattern": 4,
+      "exitPattern": 0
     },
     {
       "id": 49,
@@ -1425,7 +1425,7 @@
         false,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 2,
       "exitPattern": 0
     },
     {
@@ -1453,8 +1453,8 @@
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 0
+      "entryPattern": 0,
+      "exitPattern": 3
     },
     {
       "id": 52,
@@ -1481,8 +1481,8 @@
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 4
+      "entryPattern": 4,
+      "exitPattern": 3
     },
     {
       "id": 53,
@@ -1509,8 +1509,8 @@
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 2
+      "entryPattern": 2,
+      "exitPattern": 3
     },
     {
       "id": 54,
@@ -1649,8 +1649,8 @@
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 0
+      "entryPattern": 0,
+      "exitPattern": 4
     },
     {
       "id": 59,
@@ -1705,8 +1705,8 @@
         true,
         false
       ],
-      "entryPattern": 0,
-      "exitPattern": 2
+      "entryPattern": 2,
+      "exitPattern": 0
     },
     {
       "id": 61,
@@ -1733,7 +1733,7 @@
         true,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 4,
       "exitPattern": 0
     },
     {
@@ -1789,7 +1789,7 @@
         true,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 3,
       "exitPattern": 0
     },
     {
@@ -1817,7 +1817,7 @@
         true,
         false
       ],
-      "entryPattern": 0,
+      "entryPattern": 3,
       "exitPattern": 0
     },
     {
@@ -1845,7 +1845,7 @@
         true,
         false
       ],
-      "entryPattern": 4,
+      "entryPattern": 1,
       "exitPattern": 0
     },
     {
@@ -1873,8 +1873,8 @@
         true,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 3
+      "entryPattern": 3,
+      "exitPattern": 0
     },
     {
       "id": 67,
@@ -1901,8 +1901,8 @@
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 3
+      "entryPattern": 3,
+      "exitPattern": 4
     },
     {
       "id": 68,
@@ -1985,7 +1985,7 @@
         true,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 4,
       "exitPattern": 0
     },
     {
@@ -2013,7 +2013,7 @@
         true,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 2,
       "exitPattern": 0
     },
     {
@@ -2042,7 +2042,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 4
     },
     {
       "id": 73,
@@ -2097,8 +2097,8 @@
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 2
+      "entryPattern": 2,
+      "exitPattern": 4
     },
     {
       "id": 75,
@@ -2153,8 +2153,8 @@
         true,
         false
       ],
-      "entryPattern": 0,
-      "exitPattern": 0
+      "entryPattern": 4,
+      "exitPattern": 2
     },
     {
       "id": 77,
@@ -2182,7 +2182,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 2
     },
     {
       "id": 78,
@@ -2209,8 +2209,8 @@
         true,
         false
       ],
-      "entryPattern": 0,
-      "exitPattern": 0
+      "entryPattern": 3,
+      "exitPattern": 2
     },
     {
       "id": 79,
@@ -2237,7 +2237,7 @@
         true,
         false
       ],
-      "entryPattern": 2,
+      "entryPattern": 1,
       "exitPattern": 2
     },
     {
@@ -2265,8 +2265,8 @@
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 3
+      "entryPattern": 3,
+      "exitPattern": 2
     },
     {
       "id": 81,
@@ -2294,7 +2294,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 2
     },
     {
       "id": 82,
@@ -2321,8 +2321,8 @@
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 4
+      "entryPattern": 4,
+      "exitPattern": 2
     },
     {
       "id": 83,
@@ -2462,7 +2462,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 2
     },
     {
       "id": 88,
@@ -2489,7 +2489,7 @@
         false,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 4,
       "exitPattern": 0
     },
     {
@@ -2545,7 +2545,7 @@
         false,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 2,
       "exitPattern": 0
     },
     {
@@ -2601,8 +2601,8 @@
         false,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 4
+      "entryPattern": 4,
+      "exitPattern": 0
     },
     {
       "id": 93,
@@ -2685,7 +2685,7 @@
         true,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 2,
       "exitPattern": 0
     },
     {
@@ -2713,7 +2713,7 @@
         true,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 4,
       "exitPattern": 0
     },
     {
@@ -2742,7 +2742,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 2
     },
     {
       "id": 98,
@@ -2797,8 +2797,8 @@
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 4
+      "entryPattern": 4,
+      "exitPattern": 2
     },
     {
       "id": 100,
@@ -2825,7 +2825,7 @@
         false,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 3,
       "exitPattern": 0
     },
     {
@@ -2853,7 +2853,7 @@
         false,
         true
       ],
-      "entryPattern": 0,
+      "entryPattern": 3,
       "exitPattern": 0
     },
     {
@@ -2881,8 +2881,8 @@
         true,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 3
+      "entryPattern": 3,
+      "exitPattern": 0
     },
     {
       "id": 103,
@@ -2909,8 +2909,8 @@
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 3
+      "entryPattern": 3,
+      "exitPattern": 2
     },
     {
       "id": 104,
@@ -2937,7 +2937,7 @@
         false,
         true
       ],
-      "entryPattern": 2,
+      "entryPattern": 1,
       "exitPattern": 0
     },
     {
@@ -2966,7 +2966,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 4
     },
     {
       "id": 106,
@@ -2993,8 +2993,8 @@
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 0
+      "entryPattern": 0,
+      "exitPattern": 4
     },
     {
       "id": 107,
@@ -3050,7 +3050,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 4
     },
     {
       "id": 109,
@@ -3077,8 +3077,8 @@
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 2
+      "entryPattern": 2,
+      "exitPattern": 4
     },
     {
       "id": 110,
@@ -3133,8 +3133,8 @@
         false,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 0
+      "entryPattern": 3,
+      "exitPattern": 4
     },
     {
       "id": 112,
@@ -3161,8 +3161,8 @@
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 3
+      "entryPattern": 3,
+      "exitPattern": 4
     },
     {
       "id": 113,
@@ -3189,7 +3189,7 @@
         false,
         true
       ],
-      "entryPattern": 4,
+      "entryPattern": 1,
       "exitPattern": 4
     },
     {
@@ -3218,7 +3218,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 3
     },
     {
       "id": 115,
@@ -3246,7 +3246,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
+      "exitPattern": 3
     },
     {
       "id": 116,
@@ -3273,8 +3273,8 @@
         true,
         true
       ],
-      "entryPattern": 0,
-      "exitPattern": 0
+      "entryPattern": 4,
+      "exitPattern": 3
     },
     {
       "id": 117,
@@ -3301,8 +3301,8 @@
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 0
+      "entryPattern": 0,
+      "exitPattern": 3
     },
     {
       "id": 118,
@@ -3329,8 +3329,8 @@
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 2
+      "entryPattern": 2,
+      "exitPattern": 3
     },
     {
       "id": 119,
@@ -3357,8 +3357,8 @@
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 4
+      "entryPattern": 4,
+      "exitPattern": 3
     },
     {
       "id": 120,
@@ -3441,7 +3441,7 @@
         true,
         true
       ],
-      "entryPattern": 3,
+      "entryPattern": 1,
       "exitPattern": 3
     },
     {
@@ -3470,7 +3470,7 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 2
+      "exitPattern": 1
     },
     {
       "id": 124,
@@ -3498,7 +3498,7 @@
         true
       ],
       "entryPattern": 4,
-      "exitPattern": 4
+      "exitPattern": 1
     },
     {
       "id": 125,
@@ -3526,7 +3526,7 @@
         true
       ],
       "entryPattern": 3,
-      "exitPattern": 3
+      "exitPattern": 1
     },
     {
       "id": 126,
@@ -6246,5 +6246,5 @@
       "fiveConnectPattern": "34368135170"
     }
   ],
-  "timestamp": "2025-08-07T13:48:12.132Z"
+  "timestamp": "2025-08-07T16:01:21.909Z"
 }

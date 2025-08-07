@@ -467,6 +467,31 @@ class CombinationsJSONGenerator {
     const traverse = (currentSequence, level) => {
       // 支持1-4个连接组的序列，后面可以用0连接组填充
       if (level === 4) {
+        let pass = true;
+        for(let i = 0; i < 3; i++) {
+          {
+            if(currentSequence[i].exitPattern !== currentSequence[i+1].entryPattern &&  currentSequence[i+1].id!=-1) 
+            {
+              pass = false
+
+              const c = currentSequence[i];
+              const n = currentSequence[i+1];
+
+              const mask = this.generator.compatibilityTable[c.exitCode][n.entryCode][c.exitPattern][n.entryPattern]
+
+              console.log(`不满足c.id:${c.id} n.id:${n.id} mask:${mask}`);
+
+              
+            }
+          }
+        }
+
+         if(!pass)
+          {
+            console.log('不满足要求')
+
+            return;
+          }
         totalCount++;
       }
 

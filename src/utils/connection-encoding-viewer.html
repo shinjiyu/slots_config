@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>连接编码查看器</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .search-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .results-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .metadata-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: monospace;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result-item {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+        }
+        .result-item h3 {
+            margin-top: 0;
+            color: #3498db;
+        }
+        .encoding-display {
+            font-family: monospace;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .group-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .group-item {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #d1e0e5;
+        }
+        .highlight {
+            background-color: #ffe066;
+            font-weight: bold;
+        }
+        .grid-visualization {
+            font-family: monospace;
+            margin: 15px 0;
+            white-space: pre;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: #777;
+        }
+        .error {
+            color: #e74c3c;
+            padding: 10px;
+            background-color: #fadbd8;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .stat-item {
+            background-color: #eaf2f8;
+            padding: 10px;
+            border-radius: 4px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .encoding-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 2px;
+            margin: 10px 0;
+        }
+        .encoding-bit {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            font-family: monospace;
+        }
+        .bit-1 {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .bit-0 {
+            background-color: #f8f9fa;
+        }
+        .group-separator {
+            margin: 0 5px;
+            color: #7f8c8d;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            margin-right: 5px;
+            border-radius: 4px 4px 0 0;
+        }
+        .tab.active {
+            background-color: #fff;
+            border-color: #ddd;
+            border-bottom: 1px solid #fff;
+            margin-bottom: -1px;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Coloring visualization styles */
+        .grid-container {
+            margin: 15px 0;
+        }
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 50px);
+            grid-template-rows: repeat(3, 50px);
+            gap: 2px;
+        }
+        .slot-cell {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+        .connection-line {
+            position: absolute;
+            background-color: rgba(46, 204, 113, 0.5);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>连接编码查看器</h1>
+        
+        <div class="search-section">
+            <h2>搜索编码</h2>
+            <div class="input-group">
+                <label for="encoding-search">输入9位编码模式 (例如: 001001010)</label>
+                <input type="text" id="encoding-search" placeholder="输入9位二进制编码，如: 001001010">
+            </div>
+            <div class="input-group">
+                <label for="full-encoding">或输入36位完整编码:</label>
+                <input type="text" id="full-encoding" placeholder="输入36位二进制编码或使用格式 L1|L2|L3|L4">
+            </div>
+            <div class="input-group">
+                <label for="search-position">搜索位置:</label>
+                <select id="search-position">
+                    <option value="any">任意位置</option>
+                    <option value="L1">L1 (第1组)</option>
+                    <option value="L2">L2 (第2组)</option>
+                    <option value="L3">L3 (第3组)</option>
+                    <option value="L4">L4 (第4组)</option>
+                </select>
+            </div>
+            <button id="search-btn">搜索</button>
+            <button id="visualize-btn" style="margin-left: 10px; background-color: #27ae60;">可视化连通域</button>
+            <button id="generate-random-btn" style="margin-left: 10px; background-color: #f39c12;">生成随机有效编码</button>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="results">搜索结果</div>
+            <div class="tab" data-tab="visualization">连通域可视化</div>
+            <div class="tab" data-tab="analysis">编码分析</div>
+            <div class="tab" data-tab="metadata">元数据</div>
+            <div class="tab" data-tab="groups">连接组</div>
+        </div>
+
+        <div class="tab-content active" id="results-tab">
+            <div class="results-section">
+                <h2>搜索结果</h2>
+                <div id="results-stats" class="stats"></div>
+                <div id="search-results">
+                    <p>请输入编码模式并点击搜索按钮</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="analysis-tab">
+            <div class="results-section">
+                <h2>编码分析工具</h2>
+                <div class="input-group">
+                    <label for="analysis-encoding">输入36位完整编码:</label>
+                    <input type="text" id="analysis-encoding" placeholder="输入36位二进制编码或使用格式 L1|L2|L3|L4">
+                </div>
+                <button id="analyze-btn" style="background-color: #9b59b6;">分析编码</button>
+                <div id="analysis-content">
+                    <p>请输入编码并点击"分析编码"按钮</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="visualization-tab">
+            <div class="results-section">
+                <h2>连通域可视化</h2>
+                <div id="visualization-content">
+                    <p>请输入编码并点击"可视化连通域"按钮</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="metadata-tab">
+            <div class="metadata-section">
+                <h2>数据集元数据</h2>
+                <div id="metadata-content">
+                    <p class="loading">加载中...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="groups-tab">
+            <div class="metadata-section">
+                <h2>连接组信息</h2>
+                <div class="input-group">
+                    <label for="group-search">搜索连接组:</label>
+                    <input type="text" id="group-search" placeholder="输入组ID或编码模式">
+                </div>
+                <div id="groups-content">
+                    <p class="loading">加载中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let metadata = null;
+        let connectionGroups = null;
+        let combinationsIndex = null;
+        let loadedChunks = {};
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // 加载元数据
+                await loadMetadata();
+                
+                // 设置事件监听器
+                document.getElementById('search-btn').addEventListener('click', handleSearch);
+                document.getElementById('encoding-search').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') handleSearch();
+                });
+                document.getElementById('full-encoding').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') visualizeEncoding();
+                });
+                document.getElementById('visualize-btn').addEventListener('click', visualizeEncoding);
+                document.getElementById('analyze-btn').addEventListener('click', analyzeEncoding);
+                document.getElementById('generate-random-btn').addEventListener('click', generateRandomEncoding);
+                
+                document.getElementById('group-search').addEventListener('input', filterConnectionGroups);
+                
+                // 设置标签页切换
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                        
+                        tab.classList.add('active');
+                        document.getElementById(`${tab.dataset.tab}-tab`).classList.add('active');
+                    });
+                });
+            } catch (error) {
+                showError(`初始化失败: ${error.message}`);
+            }
+        });
+        
+        // 加载元数据和连接组
+        async function loadMetadata() {
+            try {
+                const response = await fetch('../config/slot-combinations-metadata.json');
+                const data = await response.json();
+                
+                metadata = data.metadata;
+                connectionGroups = data.connectionGroups;
+                
+                // 显示元数据
+                displayMetadata();
+                
+                // 显示连接组
+                displayConnectionGroups();
+                
+                // 加载索引
+                await loadIndex();
+                
+                return true;
+            } catch (error) {
+                showError(`加载元数据失败: ${error.message}`);
+                return false;
+            }
+        }
+        
+        // 加载索引文件
+        async function loadIndex() {
+            try {
+                const response = await fetch('../config/slot-combinations-index.json');
+                combinationsIndex = await response.json();
+                return true;
+            } catch (error) {
+                showError(`加载索引失败: ${error.message}`);
+                return false;
+            }
+        }
+        
+        // 加载分块数据
+        async function loadChunk(chunkIndex) {
+            if (loadedChunks[chunkIndex]) {
+                return loadedChunks[chunkIndex];
+            }
+            
+            try {
+                const chunkInfo = combinationsIndex.chunkFiles[chunkIndex];
+                const response = await fetch(`../config/slot-combinations-chunks/${chunkInfo.fileName}`);
+                const chunk = await response.json();
+                
+                loadedChunks[chunkIndex] = chunk;
+                return chunk;
+            } catch (error) {
+                showError(`加载分块${chunkIndex}失败: ${error.message}`);
+                throw error;
+            }
+        }
+        
+        // 显示元数据
+        function displayMetadata() {
+            const container = document.getElementById('metadata-content');
+            
+            if (!metadata) {
+                container.innerHTML = '<p class="error">元数据加载失败</p>';
+                return;
+            }
+            
+            const html = `
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">${formatNumber(metadata.totalCombinations)}</div>
+                        <div>总组合数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${formatNumber(metadata.nonZeroCombinations)}</div>
+                        <div>非零组合数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${formatNumber(metadata.zeroGroupCombinations)}</div>
+                        <div>零组组合数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${metadata.generationTimeSeconds.toFixed(3)}秒</div>
+                        <div>生成时间</div>
+                    </div>
+                </div>
+                
+                <h3>数据集信息</h3>
+                <ul>
+                    <li><strong>描述:</strong> ${metadata.description}</li>
+                    <li><strong>算法:</strong> ${metadata.algorithm}</li>
+                    <li><strong>生成工具:</strong> ${metadata.generatedBy}</li>
+                    <li><strong>生成速度:</strong> ${formatNumber(metadata.combinationsPerSecond)} 组合/秒</li>
+                    <li><strong>生成时间:</strong> ${new Date(metadata.generatedAt).toLocaleString()}</li>
+                </ul>
+                
+                <h3>索引信息</h3>
+                <ul>
+                    <li><strong>总分块数:</strong> ${combinationsIndex ? combinationsIndex.totalChunks : '未加载'}</li>
+                    <li><strong>分块大小:</strong> ${combinationsIndex ? formatNumber(combinationsIndex.chunkSize) : '未加载'}</li>
+                </ul>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // 显示连接组
+        function displayConnectionGroups() {
+            const container = document.getElementById('groups-content');
+            
+            if (!connectionGroups) {
+                container.innerHTML = '<p class="error">连接组数据加载失败</p>';
+                return;
+            }
+            
+            // 过滤掉null值
+            const validGroups = connectionGroups.filter(group => group !== null);
+            
+            const html = `
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">${validGroups.length}</div>
+                        <div>有效连接组数</div>
+                    </div>
+                </div>
+                
+                <div id="groups-list" class="group-display">
+                    ${validGroups.map(group => createGroupItemHTML(group)).join('')}
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // 创建连接组项HTML
+        function createGroupItemHTML(group) {
+            const encodingBits = group.encoding.map(bit => bit ? '1' : '0').join('');
+            
+            return `
+                <div class="group-item" data-group-id="${group.id}" data-encoding="${encodingBits}">
+                    <h3>组 ${group.id}</h3>
+                    <div class="encoding-display">${encodingBits}</div>
+                    <div class="encoding-grid">
+                        ${group.encoding.map(bit => `<div class="encoding-bit bit-${bit ? '1' : '0'}">${bit ? '1' : '0'}</div>`).join('')}
+                    </div>
+                    <p><strong>入口码:</strong> ${group.entryCode} (${getBinaryString(group.entryCode, 3)})</p>
+                    <p><strong>出口码:</strong> ${group.exitCode} (${getBinaryString(group.exitCode, 3)})</p>
+                    <p><strong>入口模式:</strong> ${group.entryPattern} (${getPatternName(group.entryPattern)})</p>
+                    <p><strong>出口模式:</strong> ${group.exitPattern} (${getPatternName(group.exitPattern)})</p>
+                </div>
+            `;
+        }
+        
+        // 过滤连接组
+        function filterConnectionGroups() {
+            const searchTerm = document.getElementById('group-search').value.trim().toLowerCase();
+            const groupsList = document.getElementById('groups-list');
+            
+            if (!groupsList) return;
+            
+            const groupItems = groupsList.querySelectorAll('.group-item');
+            
+            groupItems.forEach(item => {
+                const groupId = item.dataset.groupId;
+                const encoding = item.dataset.encoding;
+                
+                if (
+                    searchTerm === '' || 
+                    groupId.includes(searchTerm) || 
+                    encoding.includes(searchTerm)
+                ) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // 处理搜索
+        async function handleSearch() {
+            const encodingPattern = document.getElementById('encoding-search').value.trim();
+            const searchPosition = document.getElementById('search-position').value;
+            
+            // 验证输入
+            if (!validateEncodingPattern(encodingPattern)) {
+                showError('请输入有效的9位二进制编码 (例如: 001001010)');
+                return;
+            }
+            
+            // 显示加载状态
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = '<p class="loading">搜索中...</p>';
+            
+            try {
+                // 执行搜索
+                const results = await searchCombinations(encodingPattern, searchPosition);
+                
+                // 显示结果
+                displaySearchResults(results, encodingPattern, searchPosition);
+            } catch (error) {
+                showError(`搜索失败: ${error.message}`);
+            }
+        }
+        
+        // 验证编码模式
+        function validateEncodingPattern(pattern) {
+            // 检查是否为9位二进制
+            return /^[01]{9}$/.test(pattern);
+        }
+        
+        // 搜索组合
+        async function searchCombinations(encodingPattern, searchPosition) {
+            if (!combinationsIndex) {
+                throw new Error('索引数据未加载');
+            }
+            
+            const results = [];
+            const totalChunks = combinationsIndex.totalChunks;
+            
+            // 确定搜索位置
+            let positions = [];
+            if (searchPosition === 'any') {
+                positions = [0, 1, 2, 3]; // 所有位置
+            } else {
+                positions = [parseInt(searchPosition.substring(1)) - 1]; // L1->0, L2->1, ...
+            }
+            
+            // 遍历所有分块
+            for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+                const chunk = await loadChunk(chunkIndex);
+                
+                // 在当前分块中搜索
+                for (const combination of chunk) {
+                    // 检查组合中的每个指定位置
+                    for (const position of positions) {
+                        if (position < combination.groups.length) {
+                            const groupId = combination.groups[position];
+                            
+                            // 跳过-1组
+                            if (groupId === -1) continue;
+                            
+                            // 查找对应的连接组
+                            const group = connectionGroups.find(g => g && g.id === groupId);
+                            if (group) {
+                                // 将编码转换为字符串
+                                const encodingStr = group.encoding.map(bit => bit ? '1' : '0').join('');
+                                
+                                // 检查是否匹配
+                                if (encodingStr === encodingPattern) {
+                                    results.push({
+                                        combination,
+                                        matchedGroup: group,
+                                        matchedPosition: position
+                                    });
+                                    
+                                    // 限制结果数量
+                                    if (results.length >= 100) {
+                                        return results;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            return results;
+        }
+        
+        // 显示搜索结果
+        function displaySearchResults(results, encodingPattern, searchPosition) {
+            const resultsContainer = document.getElementById('search-results');
+            const statsContainer = document.getElementById('results-stats');
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p>未找到匹配的组合</p>';
+                statsContainer.innerHTML = '';
+                return;
+            }
+            
+            // 显示统计信息
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${results.length}</div>
+                    <div>匹配结果</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${encodingPattern}</div>
+                    <div>搜索编码</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${searchPosition}</div>
+                    <div>搜索位置</div>
+                </div>
+            `;
+            
+            // 显示结果列表
+            const resultsHTML = results.map((result, index) => {
+                return createResultItemHTML(result, index, encodingPattern);
+            }).join('');
+            
+            resultsContainer.innerHTML = resultsHTML;
+        }
+        
+        // 创建结果项HTML
+        function createResultItemHTML(result, index, searchPattern) {
+            const { combination, matchedGroup, matchedPosition } = result;
+            
+            // 构建组合的编码表示
+            const groupsDisplay = combination.groups.map((groupId, i) => {
+                if (groupId === -1) {
+                    return `<span>-1</span>`;
+                }
+                
+                const group = connectionGroups.find(g => g && g.id === groupId);
+                if (!group) return `<span>${groupId}</span>`;
+                
+                const encodingStr = group.encoding.map(bit => bit ? '1' : '0').join('');
+                const isMatched = i === matchedPosition;
+                
+                return `<span class="${isMatched ? 'highlight' : ''}">${groupId} (${encodingStr})</span>`;
+            }).join(' | ');
+            
+            // 构建完整的36位编码
+            const fullEncoding = buildFullEncoding(combination);
+            const formattedEncoding = formatFullEncoding(fullEncoding);
+            
+            return `
+                <div class="result-item">
+                    <h3>结果 #${index + 1}</h3>
+                    <p><strong>组合ID:</strong> ${combination.id}</p>
+                    <p><strong>组ID:</strong> [${combination.groups.join(', ')}]</p>
+                    <p><strong>是否有零组:</strong> ${combination.hasZeroGroups ? '是' : '否'}</p>
+                    
+                    <h4>组详情:</h4>
+                    <div class="group-display">
+                        ${groupsDisplay}
+                    </div>
+                    
+                    <h4>完整编码:</h4>
+                    <div class="encoding-display">${formattedEncoding}</div>
+                    
+                    <h4>匹配详情:</h4>
+                    <p><strong>匹配位置:</strong> L${matchedPosition + 1} (第${matchedPosition + 1}组)</p>
+                    <p><strong>匹配组ID:</strong> ${matchedGroup.id}</p>
+                    <p><strong>匹配编码:</strong> <span class="highlight">${searchPattern}</span></p>
+                </div>
+            `;
+        }
+        
+        // 构建完整的36位编码
+        function buildFullEncoding(combination) {
+            const encoding = new Array(36).fill(false);
+            
+            for (let i = 0; i < Math.min(4, combination.groups.length); i++) {
+                const groupId = combination.groups[i];
+                if (groupId === -1) continue;
+                
+                const group = connectionGroups.find(g => g && g.id === groupId);
+                if (group && group.encoding) {
+                    const startBit = i * 9;
+                    for (let j = 0; j < 9; j++) {
+                        encoding[startBit + j] = Boolean(group.encoding[j]);
+                    }
+                }
+            }
+            
+            return encoding;
+        }
+        
+        // 可视化编码
+        function visualizeEncoding() {
+            // 获取输入
+            let encodingInput = document.getElementById('full-encoding').value.trim();
+            const encodingPattern = document.getElementById('encoding-search').value.trim();
+            
+            // 如果没有输入完整编码，但有9位编码模式，则尝试构建完整编码
+            if (!encodingInput && encodingPattern) {
+                const searchPosition = document.getElementById('search-position').value;
+                if (validateEncodingPattern(encodingPattern)) {
+                    // 创建一个36位的编码，将9位编码放在指定位置
+                    const fullEncoding = new Array(36).fill('0');
+                    const position = searchPosition === 'any' ? 0 : parseInt(searchPosition.substring(1)) - 1;
+                    const startBit = position * 9;
+                    
+                    for (let i = 0; i < 9; i++) {
+                        fullEncoding[startBit + i] = encodingPattern[i];
+                    }
+                    
+                    encodingInput = fullEncoding.join('');
+                }
+            }
+            
+            if (!encodingInput) {
+                showError('请输入36位完整编码或9位编码模式');
+                return;
+            }
+            
+            // 处理可能的格式：L1|L2|L3|L4
+            encodingInput = encodingInput.replace(/\s+/g, '').replace(/\|/g, '');
+            
+            // 验证是否为36位二进制
+            if (!/^[01]{36}$/.test(encodingInput)) {
+                showError('请输入有效的36位二进制编码');
+                return;
+            }
+            
+            // 转换为布尔数组
+            const encoding = encodingInput.split('').map(bit => bit === '1');
+            
+            // 执行连通域分析
+            const components = performColoring(encoding);
+            
+            // 显示结果
+            displayColoringResult(encoding, components);
+            
+            // 切换到可视化标签页
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector('.tab[data-tab="visualization"]').classList.add('active');
+            document.getElementById('visualization-tab').classList.add('active');
+        }
+        
+        // 执行连通域染色算法
+        function performColoring(relationEncoding) {
+            // 验证输入
+            if (!relationEncoding || relationEncoding.length !== 36) {
+                throw new Error('关系编码必须是长度为36的布尔数组');
+            }
+            
+            // 执行连通域分析
+            return analyzeConnectedComponents(relationEncoding);
+        }
+        
+        // 连通域分析
+        function analyzeConnectedComponents(relationEncoding) {
+            const visited = Array(3).fill(null).map(() => Array(5).fill(false));
+            const components = [];
+            let componentId = 0;
+            
+            // 遍历每个格子作为连通域的起点
+            for (let row = 0; row < 3; row++) {
+                for (let col = 0; col < 5; col++) {
+                    if (!visited[row][col]) {
+                        const component = exploreComponent(
+                            row, col, relationEncoding, visited, componentId++
+                        );
+                        components.push(component);
+                    }
+                }
+            }
+            
+            return components;
+        }
+        
+        // 探索单个连通域
+        function exploreComponent(startRow, startCol, relationEncoding, visited, componentId) {
+            const positions = [];
+            const stack = [{ row: startRow, col: startCol }];
+            
+            while (stack.length > 0) {
+                const current = stack.pop();
+                const { row, col } = current;
+                
+                if (visited[row][col]) continue;
+                visited[row][col] = true;
+                positions.push({ row, col });
+                
+                // 检查相邻格子的连通性
+                const neighbors = getConnectedNeighbors(current, relationEncoding);
+                for (const neighbor of neighbors) {
+                    if (!visited[neighbor.row][neighbor.col]) {
+                        stack.push(neighbor);
+                    }
+                }
+            }
+            
+            return {
+                id: componentId,
+                positions,
+                size: positions.length
+            };
+        }
+        
+        // 获取连通的邻居格子
+        function getConnectedNeighbors(position, relationEncoding) {
+            const neighbors = [];
+            const { row, col } = position;
+            
+            // 检查相邻列之间的连接
+            if (col > 0) { // 检查左侧连接
+                for (let targetRow = 0; targetRow < 3; targetRow++) {
+                    const hasConnection = checkConnection(
+                        { row: targetRow, col: col - 1 },
+                        { row, col },
+                        relationEncoding
+                    );
+                    if (hasConnection) {
+                        neighbors.push({ row: targetRow, col: col - 1 });
+                    }
+                }
+            }
+            
+            if (col < 4) { // 检查右侧连接
+                for (let targetRow = 0; targetRow < 3; targetRow++) {
+                    const hasConnection = checkConnection(
+                        { row, col },
+                        { row: targetRow, col: col + 1 },
+                        relationEncoding
+                    );
+                    if (hasConnection) {
+                        neighbors.push({ row: targetRow, col: col + 1 });
+                    }
+                }
+            }
+            
+            return neighbors;
+        }
+        
+        // 检查两个位置之间的连接
+        function checkConnection(fromPos, toPos, relationEncoding) {
+            // 只检查相邻列之间的连接
+            if (Math.abs(fromPos.col - toPos.col) !== 1) return false;
+            
+            // 确保fromPos在左侧，toPos在右侧
+            if (fromPos.col > toPos.col) {
+                const temp = fromPos;
+                fromPos = toPos;
+                toPos = temp;
+            }
+            
+            // 计算在关系编码中的位置
+            const groupIndex = fromPos.col; // 连接组索引 (0,1,2,3)
+            const bitIndex = fromPos.row * 3 + toPos.row; // 在9位编码中的位置
+            const globalBitIndex = groupIndex * 9 + bitIndex;
+            
+            return relationEncoding[globalBitIndex];
+        }
+        
+        // 生成随机有效编码
+        function generateRandomEncoding() {
+            try {
+                // 确保连接组已加载
+                if (!connectionGroups || connectionGroups.length === 0) {
+                    showError('连接组数据未加载，无法生成随机编码');
+                    return;
+                }
+                
+                // 过滤有效的连接组（排除null）
+                const validGroups = connectionGroups.filter(group => group !== null);
+                
+                // 随机选择4个连接组
+                const selectedGroups = [];
+                for (let i = 0; i < 4; i++) {
+                    // 随机选择一个组
+                    const randomIndex = Math.floor(Math.random() * validGroups.length);
+                    selectedGroups.push(validGroups[randomIndex]);
+                }
+                
+                // 检查接口兼容性
+                let isCompatible = true;
+                for (let i = 0; i < 3; i++) {
+                    const leftGroup = selectedGroups[i];
+                    const rightGroup = selectedGroups[i + 1];
+                    
+                    // 检查出口码和入口码是否兼容
+                    if ((leftGroup.exitCode & rightGroup.entryCode) === 0) {
+                        isCompatible = false;
+                        break;
+                    }
+                    
+                    // 检查出口模式和入口模式是否兼容
+                    if (leftGroup.exitPattern !== rightGroup.entryPattern) {
+                        isCompatible = false;
+                        break;
+                    }
+                }
+                
+                // 如果不兼容，递归重试
+                if (!isCompatible) {
+                    return generateRandomEncoding();
+                }
+                
+                // 构建36位编码
+                const encoding = new Array(36).fill(false);
+                for (let i = 0; i < 4; i++) {
+                    const group = selectedGroups[i];
+                    const startBit = i * 9;
+                    
+                    for (let j = 0; j < 9; j++) {
+                        encoding[startBit + j] = Boolean(group.encoding[j]);
+                    }
+                }
+                
+                // 将编码转换为字符串
+                const encodingStr = encoding.map(bit => bit ? '1' : '0').join('');
+                const formattedEncoding = [
+                    encodingStr.substring(0, 9),
+                    encodingStr.substring(9, 18),
+                    encodingStr.substring(18, 27),
+                    encodingStr.substring(27, 36)
+                ].join('|');
+                
+                // 填充到输入框
+                document.getElementById('full-encoding').value = formattedEncoding;
+                document.getElementById('analysis-encoding').value = formattedEncoding;
+                
+                // 显示组ID信息
+                const groupInfo = selectedGroups.map(g => g.id).join(', ');
+                showMessage(`已生成随机有效编码，使用组ID: [${groupInfo}]`);
+                
+                // 自动执行可视化
+                visualizeEncoding();
+                
+            } catch (error) {
+                showError(`生成随机编码失败: ${error.message}`);
+            }
+        }
+        
+        // 显示消息
+        function showMessage(message) {
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = `<div style="padding: 10px; background-color: #d4edda; color: #155724; border-radius: 4px;">${message}</div>`;
+        }
+        
+        // 分析编码
+        function analyzeEncoding() {
+            // 获取输入
+            let encodingInput = document.getElementById('analysis-encoding').value.trim();
+            
+            if (!encodingInput) {
+                document.getElementById('analysis-content').innerHTML = '<div class="error">请输入36位完整编码</div>';
+                return;
+            }
+            
+            // 处理可能的格式：L1|L2|L3|L4
+            encodingInput = encodingInput.replace(/\s+/g, '').replace(/\|/g, '');
+            
+            // 验证是否为36位二进制
+            if (!/^[01]{36}$/.test(encodingInput)) {
+                document.getElementById('analysis-content').innerHTML = '<div class="error">请输入有效的36位二进制编码</div>';
+                return;
+            }
+            
+            // 转换为布尔数组
+            const encoding = encodingInput.split('').map(bit => bit === '1');
+            
+            // 执行分析
+            const analysisResult = performEncodingAnalysis(encoding);
+            
+            // 显示结果
+            displayAnalysisResult(encoding, analysisResult);
+            
+            // 切换到分析标签页
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector('.tab[data-tab="analysis"]').classList.add('active');
+            document.getElementById('analysis-tab').classList.add('active');
+        }
+        
+        // 执行编码分析
+        function performEncodingAnalysis(encoding) {
+            // 分析连接组
+            const groupAnalysis = [];
+            for (let i = 0; i < 4; i++) {
+                const groupEncoding = encoding.slice(i * 9, (i + 1) * 9);
+                const activeBits = groupEncoding.filter(bit => bit).length;
+                
+                // 查找匹配的连接组
+                const matchingGroups = connectionGroups.filter(group => {
+                    if (!group) return false;
+                    
+                    // 检查编码是否匹配
+                    for (let j = 0; j < 9; j++) {
+                        if (Boolean(group.encoding[j]) !== groupEncoding[j]) {
+                            return false;
+                        }
+                    }
+                    return true;
+                });
+                
+                groupAnalysis.push({
+                    position: i,
+                    encoding: groupEncoding,
+                    activeBits,
+                    matchingGroups
+                });
+            }
+            
+            // 分析连通性
+            const components = analyzeConnectedComponents(encoding);
+            
+            // 分析传递性
+            const transitivityValid = validateTransitivity(encoding);
+            
+            // 分析接口兼容性
+            const interfaceCompatibility = analyzeInterfaceCompatibility(encoding);
+            
+            return {
+                groupAnalysis,
+                components,
+                transitivityValid,
+                interfaceCompatibility
+            };
+        }
+        
+        // 验证传递性
+        function validateTransitivity(relationEncoding) {
+            const results = [];
+            
+            // 为每个连接组验证传递性
+            for (let group = 0; group < 4; group++) {
+                const groupStart = group * 9;
+                const groupEncoding = relationEncoding.slice(groupStart, groupStart + 9);
+                
+                const isValid = checkGroupTransitivity(groupEncoding);
+                results.push({
+                    group,
+                    isValid
+                });
+            }
+            
+            return results;
+        }
+        
+        // 检查单个连接组的传递性
+        function checkGroupTransitivity(groupEncoding) {
+            // 使用Union-Find检查传递性
+            const uf = new UnionFind(6); // 3个入口位置 + 3个出口位置
+            
+            // 建立连接关系
+            for (let i = 0; i < 9; i++) {
+                if (groupEncoding[i]) {
+                    const fromRow = Math.floor(i / 3);
+                    const toRow = i % 3;
+                    uf.union(fromRow, toRow + 3); // 出口位置偏移3
+                }
+            }
+            
+            // 检查是否存在冲突
+            return !uf.hasConflict();
+        }
+        
+        // Union-Find数据结构
+        class UnionFind {
+            constructor(size) {
+                this.parent = Array.from({ length: size }, (_, i) => i);
+                this.rank = new Array(size).fill(0);
+                this.conflictDetected = false;
+            }
+
+            find(x) {
+                if (this.parent[x] !== x) {
+                    this.parent[x] = this.find(this.parent[x]); // 路径压缩
+                }
+                return this.parent[x];
+            }
+
+            union(x, y) {
+                const rootX = this.find(x);
+                const rootY = this.find(y);
+                
+                if (rootX === rootY) return true;
+                
+                // 按秩合并
+                if (this.rank[rootX] < this.rank[rootY]) {
+                    this.parent[rootX] = rootY;
+                } else if (this.rank[rootX] > this.rank[rootY]) {
+                    this.parent[rootY] = rootX;
+                } else {
+                    this.parent[rootY] = rootX;
+                    this.rank[rootX]++;
+                }
+                
+                return true;
+            }
+
+            hasConflict() {
+                return this.conflictDetected;
+            }
+        }
+        
+        // 分析接口兼容性
+        function analyzeInterfaceCompatibility(encoding) {
+            const results = [];
+            
+            // 分析相邻连接组之间的兼容性
+            for (let i = 0; i < 3; i++) {
+                const leftGroup = encoding.slice(i * 9, (i + 1) * 9);
+                const rightGroup = encoding.slice((i + 1) * 9, (i + 2) * 9);
+                
+                // 计算左组的出口状态
+                const leftExitCode = calculateInterfaceCode(leftGroup, false);
+                
+                // 计算右组的入口状态
+                const rightEntryCode = calculateInterfaceCode(rightGroup, true);
+                
+                // 检查兼容性
+                const isCompatible = checkInterfaceCompatibility(leftExitCode, rightEntryCode);
+                
+                results.push({
+                    position: i,
+                    leftExitCode,
+                    rightEntryCode,
+                    isCompatible
+                });
+            }
+            
+            return results;
+        }
+        
+        // 计算接口状态码
+        function calculateInterfaceCode(groupEncoding, isEntry) {
+            const interfaceBits = [false, false, false];
+            
+            for (let i = 0; i < 9; i++) {
+                if (groupEncoding[i]) {
+                    const fromRow = Math.floor(i / 3);
+                    const toRow = i % 3;
+                    
+                    if (isEntry) {
+                        interfaceBits[toRow] = true;
+                    } else {
+                        interfaceBits[fromRow] = true;
+                    }
+                }
+            }
+            
+            // 转换为数字
+            let code = 0;
+            for (let i = 0; i < 3; i++) {
+                if (interfaceBits[i]) {
+                    code |= (1 << i);
+                }
+            }
+            
+            return code;
+        }
+        
+        // 检查接口兼容性
+        function checkInterfaceCompatibility(exitCode, entryCode) {
+            // 检查交集是否非空
+            return (exitCode & entryCode) !== 0;
+        }
+        
+        // 显示分析结果
+        function displayAnalysisResult(encoding, analysisResult) {
+            const container = document.getElementById('analysis-content');
+            const { groupAnalysis, components, transitivityValid, interfaceCompatibility } = analysisResult;
+            
+            // 格式化编码显示
+            const formattedEncoding = formatFullEncoding(encoding);
+            
+            // 构建HTML
+            let html = `
+                <h3>编码</h3>
+                <div class="encoding-display">${formattedEncoding}</div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">${components.length}</div>
+                        <div>连通域数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${Math.max(...components.map(c => c.size))}</div>
+                        <div>最大域大小</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${(components.reduce((sum, c) => sum + c.size, 0) / components.length).toFixed(2)}</div>
+                        <div>平均域大小</div>
+                    </div>
+                </div>
+                
+                <h3>连接组分析</h3>
+                <div class="group-display">
+            `;
+            
+            // 添加连接组分析
+            groupAnalysis.forEach((group, index) => {
+                const position = ['L1', 'L2', 'L3', 'L4'][group.position];
+                const encodingStr = group.encoding.map(bit => bit ? '1' : '0').join('');
+                
+                html += `
+                    <div class="group-item">
+                        <h4>${position} (第${group.position + 1}组)</h4>
+                        <div class="encoding-display">${encodingStr}</div>
+                        <p><strong>活跃位:</strong> ${group.activeBits}/9</p>
+                `;
+                
+                if (group.matchingGroups.length > 0) {
+                    const matchingGroup = group.matchingGroups[0];
+                    html += `
+                        <p><strong>匹配组ID:</strong> ${matchingGroup.id}</p>
+                        <p><strong>入口码:</strong> ${matchingGroup.entryCode} (${getBinaryString(matchingGroup.entryCode, 3)})</p>
+                        <p><strong>出口码:</strong> ${matchingGroup.exitCode} (${getBinaryString(matchingGroup.exitCode, 3)})</p>
+                        <p><strong>入口模式:</strong> ${matchingGroup.entryPattern} (${getPatternName(matchingGroup.entryPattern)})</p>
+                        <p><strong>出口模式:</strong> ${matchingGroup.exitPattern} (${getPatternName(matchingGroup.exitPattern)})</p>
+                    `;
+                } else {
+                    html += `<p><strong>无匹配组</strong></p>`;
+                }
+                
+                html += `</div>`;
+            });
+            
+            html += `
+                </div>
+                
+                <h3>传递性验证</h3>
+                <div class="group-display">
+            `;
+            
+            // 添加传递性验证结果
+            transitivityValid.forEach((result, index) => {
+                const position = ['L1', 'L2', 'L3', 'L4'][result.group];
+                html += `
+                    <div class="group-item" style="border-color: ${result.isValid ? '#2ecc71' : '#e74c3c'}">
+                        <h4>${position} (第${result.group + 1}组)</h4>
+                        <p><strong>传递性:</strong> ${result.isValid ? '✅ 有效' : '❌ 无效'}</p>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+                
+                <h3>接口兼容性</h3>
+                <div class="group-display">
+            `;
+            
+            // 添加接口兼容性结果
+            interfaceCompatibility.forEach((result, index) => {
+                const leftPosition = ['L1', 'L2', 'L3'][result.position];
+                const rightPosition = ['L2', 'L3', 'L4'][result.position];
+                
+                html += `
+                    <div class="group-item" style="border-color: ${result.isCompatible ? '#2ecc71' : '#e74c3c'}">
+                        <h4>${leftPosition} → ${rightPosition}</h4>
+                        <p><strong>左出口码:</strong> ${result.leftExitCode} (${getBinaryString(result.leftExitCode, 3)})</p>
+                        <p><strong>右入口码:</strong> ${result.rightEntryCode} (${getBinaryString(result.rightEntryCode, 3)})</p>
+                        <p><strong>兼容性:</strong> ${result.isCompatible ? '✅ 兼容' : '❌ 不兼容'}</p>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // 显示染色结果
+        function displayColoringResult(encoding, components) {
+            const container = document.getElementById('visualization-content');
+            
+            // 计算统计信息
+            const totalComponents = components.length;
+            const singleCellComponents = components.filter(c => c.size === 1).length;
+            const multiCellComponents = totalComponents - singleCellComponents;
+            const largestComponentSize = Math.max(...components.map(c => c.size));
+            const averageComponentSize = components.reduce((sum, c) => sum + c.size, 0) / totalComponents;
+            
+            // 格式化编码显示
+            const formattedEncoding = formatFullEncoding(encoding);
+            
+            // 生成随机颜色
+            const colors = components.map(() => getRandomColor());
+            
+            // 构建HTML
+            let html = `
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">${totalComponents}</div>
+                        <div>连通域数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${largestComponentSize}</div>
+                        <div>最大域大小</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${averageComponentSize.toFixed(2)}</div>
+                        <div>平均域大小</div>
+                    </div>
+                </div>
+                
+                <h3>编码</h3>
+                <div class="encoding-display">${formattedEncoding}</div>
+                
+                <h3>连通域可视化</h3>
+                <div class="grid-container" style="position: relative;">
+                    <div class="slot-grid">
+            `;
+            
+            // 创建网格
+            for (let row = 0; row < 3; row++) {
+                for (let col = 0; col < 5; col++) {
+                    // 找到该位置所属的连通域
+                    const componentIndex = components.findIndex(comp => 
+                        comp.positions.some(pos => pos.row === row && pos.col === col)
+                    );
+                    
+                    const color = componentIndex >= 0 ? colors[componentIndex] : '#ffffff';
+                    const componentId = componentIndex >= 0 ? componentIndex : '-';
+                    
+                    html += `
+                        <div class="slot-cell" style="background-color: ${color}; color: ${getContrastColor(color)};" 
+                             data-row="${row}" data-col="${col}">
+                            ${componentId}
+                        </div>
+                    `;
+                }
+            }
+            
+            html += `
+                    </div>
+                </div>
+                
+                <h3>连通域详情</h3>
+                <div class="group-display">
+            `;
+            
+            // 添加连通域详情
+            components.forEach((component, index) => {
+                html += `
+                    <div class="group-item" style="border-color: ${colors[index]};">
+                        <h4 style="color: ${colors[index]};">连通域 ${index}</h4>
+                        <p>大小: ${component.size} 格</p>
+                        <p>位置: ${component.positions.map(p => `(${p.row},${p.col})`).join(', ')}</p>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            
+            // 添加连接线
+            setTimeout(() => {
+                drawConnectionLines(encoding, colors);
+            }, 100);
+        }
+        
+        // 绘制连接线
+        function drawConnectionLines(encoding, colors) {
+            const gridContainer = document.querySelector('.grid-container');
+            const cells = document.querySelectorAll('.slot-cell');
+            const cellMap = {};
+            
+            // 创建单元格映射
+            cells.forEach(cell => {
+                const row = parseInt(cell.dataset.row);
+                const col = parseInt(cell.dataset.col);
+                cellMap[`${row},${col}`] = cell;
+            });
+            
+            // 遍历所有可能的连接
+            for (let groupIndex = 0; groupIndex < 4; groupIndex++) {
+                for (let fromRow = 0; fromRow < 3; fromRow++) {
+                    for (let toRow = 0; toRow < 3; toRow++) {
+                        const bitIndex = fromRow * 3 + toRow;
+                        const globalBitIndex = groupIndex * 9 + bitIndex;
+                        
+                        // 检查是否有连接
+                        if (encoding[globalBitIndex]) {
+                            const fromCell = cellMap[`${fromRow},${groupIndex}`];
+                            const toCell = cellMap[`${toRow},${groupIndex + 1}`];
+                            
+                            if (fromCell && toCell) {
+                                // 找到连通域
+                                const fromComponentId = fromCell.textContent.trim();
+                                const color = colors[fromComponentId] || '#2ecc71';
+                                
+                                // 创建连接线
+                                const line = document.createElement('div');
+                                line.className = 'connection-line';
+                                
+                                // 获取单元格位置
+                                const fromRect = fromCell.getBoundingClientRect();
+                                const toRect = toCell.getBoundingClientRect();
+                                const containerRect = gridContainer.getBoundingClientRect();
+                                
+                                // 计算相对位置
+                                const fromX = fromRect.left + fromRect.width / 2 - containerRect.left;
+                                const fromY = fromRect.top + fromRect.height / 2 - containerRect.top;
+                                const toX = toRect.left + toRect.width / 2 - containerRect.left;
+                                const toY = toRect.top + toRect.height / 2 - containerRect.top;
+                                
+                                // 计算线条属性
+                                const length = Math.sqrt(Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2));
+                                const angle = Math.atan2(toY - fromY, toX - fromX) * 180 / Math.PI;
+                                
+                                // 设置线条样式
+                                line.style.width = `${length}px`;
+                                line.style.height = '3px';
+                                line.style.backgroundColor = color;
+                                line.style.position = 'absolute';
+                                line.style.left = `${fromX}px`;
+                                line.style.top = `${fromY}px`;
+                                line.style.transform = `rotate(${angle}deg)`;
+                                line.style.transformOrigin = '0 0';
+                                line.style.opacity = '0.7';
+                                line.style.zIndex = '1';
+                                
+                                // 添加到容器
+                                gridContainer.appendChild(line);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        // 获取随机颜色
+        function getRandomColor() {
+            // 预定义的颜色列表，确保可读性和区分度
+            const colors = [
+                '#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6',
+                '#1abc9c', '#d35400', '#34495e', '#16a085', '#c0392b',
+                '#8e44ad', '#27ae60', '#2980b9', '#f1c40f', '#e67e22'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // 获取对比色（确保文字在背景上可见）
+        function getContrastColor(hexColor) {
+            // 将十六进制颜色转换为RGB
+            const r = parseInt(hexColor.substr(1, 2), 16);
+            const g = parseInt(hexColor.substr(3, 2), 16);
+            const b = parseInt(hexColor.substr(5, 2), 16);
+            
+            // 计算亮度
+            const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+            
+            // 亮度大于128返回黑色，否则返回白色
+            return brightness > 128 ? '#000000' : '#ffffff';
+        }
+        
+        // 格式化36位编码
+        function formatFullEncoding(encoding) {
+            const bits = encoding.map(bit => bit ? '1' : '0');
+            const groups = [];
+            
+            for (let i = 0; i < 4; i++) {
+                groups.push(bits.slice(i * 9, (i + 1) * 9).join(''));
+            }
+            
+            return groups.join(' | ');
+        }
+        
+        // 获取二进制字符串
+        function getBinaryString(num, length) {
+            return num.toString(2).padStart(length, '0');
+        }
+        
+        // 获取模式名称
+        function getPatternName(pattern) {
+            const patterns = [
+                '全不同',
+                '全相同',
+                '前两个相同',
+                '后两个相同',
+                '首尾相同'
+            ];
+            
+            return patterns[pattern] || `未知(${pattern})`;
+        }
+        
+        // 显示错误
+        function showError(message) {
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = `<div class="error">${message}</div>`;
+        }
+        
+        // 格式化数字
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+    </script>
+</body>
+</html>

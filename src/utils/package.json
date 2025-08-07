@@ -1,0 +1,13 @@
+{
+  "name": "connection-encoding-viewer",
+  "version": "1.0.0",
+  "description": "连接编码查看器",
+  "type": "module",
+  "main": "connection-encoding-viewer.js",
+  "scripts": {
+    "start": "node connection-encoding-viewer.js"
+  },
+  "dependencies": {
+    "open": "^8.4.0"
+  }
+}

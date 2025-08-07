@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relation Encoding Query Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .query-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .result-section {
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .encoding-cell {
+            font-family: monospace;
+        }
+        .filter-group {
+            margin-bottom: 10px;
+        }
+        label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 5px;
+            margin-right: 15px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .status {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+        }
+        .encoding-visual {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin: 2px;
+            border: 1px solid #ccc;
+        }
+        .encoding-true {
+            background-color: #4CAF50;
+        }
+        .encoding-false {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relation Encoding Query Tool</h1>
+        
+        <div class="query-section">
+            <h2>Query Filters</h2>
+            
+            <div class="filter-group">
+                <label for="group-id">Group ID:</label>
+                <input type="number" id="group-id" min="0" max="126">
+                
+                <label for="entry-code">Entry Code:</label>
+                <select id="entry-code">
+                    <option value="">Any</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+                
+                <label for="exit-code">Exit Code:</label>
+                <select id="exit-code">
+                    <option value="">Any</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="encoding-position">Encoding Position:</label>
+                <select id="encoding-position">
+                    <option value="">Any</option>
+                    <option value="0">Position 0</option>
+                    <option value="1">Position 1</option>
+                    <option value="2">Position 2</option>
+                    <option value="3">Position 3</option>
+                    <option value="4">Position 4</option>
+                    <option value="5">Position 5</option>
+                    <option value="6">Position 6</option>
+                    <option value="7">Position 7</option>
+                    <option value="8">Position 8</option>
+                </select>
+                
+                <label for="encoding-value">Value:</label>
+                <select id="encoding-value">
+                    <option value="">Any</option>
+                    <option value="true">True</option>
+                    <option value="false">False</option>
+                </select>
+            </div>
+            
+            <button id="query-btn">Query</button>
+            <button id="reset-btn">Reset</button>
+            <div class="status" id="status"></div>
+        </div>
+        
+        <div class="result-section">
+            <h2>Results</h2>
+            <div id="results">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Entry Code</th>
+                            <th>Exit Code</th>
+                            <th>Encoding</th>
+                            <th>Visual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variable to store the data
+        let relationData = null;
+
+        // Function to load the relation data
+        async function loadRelationData() {
+            try {
+                const response = await fetch('../config/relation-data-light.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                relationData = await response.json();
+                document.getElementById('status').textContent = `Data loaded successfully. Total valid groups: ${relationData.validGroups.length}`;
+            } catch (error) {
+                console.error('Error loading relation data:', error);
+                document.getElementById('status').textContent = `Error loading data: ${error.message}`;
+            }
+        }
+
+        // Function to filter the data based on user inputs
+        function filterData() {
+            if (!relationData) {
+                document.getElementById('status').textContent = 'Data not loaded yet. Please wait...';
+                return [];
+            }
+
+            const groupId = document.getElementById('group-id').value;
+            const entryCode = document.getElementById('entry-code').value;
+            const exitCode = document.getElementById('exit-code').value;
+            const encodingPosition = document.getElementById('encoding-position').value;
+            const encodingValue = document.getElementById('encoding-value').value;
+
+            return relationData.validGroups.filter(group => {
+                // Filter by group ID if specified
+                if (groupId !== '' && parseInt(groupId) !== group.id) {
+                    return false;
+                }
+
+                // Filter by entry code if specified
+                if (entryCode !== '' && parseInt(entryCode) !== group.entryCode) {
+                    return false;
+                }
+
+                // Filter by exit code if specified
+                if (exitCode !== '' && parseInt(exitCode) !== group.exitCode) {
+                    return false;
+                }
+
+                // Filter by encoding position and value if specified
+                if (encodingPosition !== '' && encodingValue !== '') {
+                    const position = parseInt(encodingPosition);
+                    const value = encodingValue === 'true';
+                    return group.encoding[position] === value;
+                }
+
+                return true;
+            });
+        }
+
+        // Function to display the filtered results
+        function displayResults(filteredData) {
+            const resultsBody = document.getElementById('results-body');
+            resultsBody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                document.getElementById('status').textContent = 'No results found matching the criteria.';
+                return;
+            }
+
+            filteredData.forEach(group => {
+                const row = document.createElement('tr');
+                
+                // ID cell
+                const idCell = document.createElement('td');
+                idCell.textContent = group.id;
+                row.appendChild(idCell);
+                
+                // Entry Code cell
+                const entryCell = document.createElement('td');
+                entryCell.textContent = group.entryCode;
+                row.appendChild(entryCell);
+                
+                // Exit Code cell
+                const exitCell = document.createElement('td');
+                exitCell.textContent = group.exitCode;
+                row.appendChild(exitCell);
+                
+                // Encoding cell
+                const encodingCell = document.createElement('td');
+                encodingCell.className = 'encoding-cell';
+                encodingCell.textContent = JSON.stringify(group.encoding);
+                row.appendChild(encodingCell);
+                
+                // Visual encoding cell
+                const visualCell = document.createElement('td');
+                group.encoding.forEach(value => {
+                    const box = document.createElement('div');
+                    box.className = `encoding-visual ${value ? 'encoding-true' : 'encoding-false'}`;
+                    visualCell.appendChild(box);
+                });
+                row.appendChild(visualCell);
+                
+                resultsBody.appendChild(row);
+            });
+
+            document.getElementById('status').textContent = `Found ${filteredData.length} results.`;
+        }
+
+        // Event listeners
+        document.getElementById('query-btn').addEventListener('click', () => {
+            const filteredData = filterData();
+            displayResults(filteredData);
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            document.getElementById('group-id').value = '';
+            document.getElementById('entry-code').value = '';
+            document.getElementById('exit-code').value = '';
+            document.getElementById('encoding-position').value = '';
+            document.getElementById('encoding-value').value = '';
+            
+            // Show all data
+            displayResults(relationData.validGroups);
+        });
+
+        // Load data when the page loads
+        window.addEventListener('load', loadRelationData);
+    </script>
+</body>
+</html>
