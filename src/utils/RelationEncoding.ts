@@ -1,3 +1,4 @@
+import { exit } from 'process';
 import { Position, Payline } from '../types';
 
 /**
@@ -16,11 +17,11 @@ export enum EqualityPattern {
  */
 export interface ConnectionGroupInterface {
   id: number;                   // 连接组唯一ID
-  encoding: boolean[9];         // 9位内部连接编码
+  encoding: boolean[];         // 9位内部连接编码
   entryCode: number;           // 入口状态编码 (0-7)
   exitCode: number;            // 出口状态编码 (0-7)
-  entryBits: boolean[3];       // 入口状态位数组
-  exitBits: boolean[3];        // 出口状态位数组
+  entryBits: boolean[];       // 入口状态位数组
+  exitBits: boolean[];        // 出口状态位数组
   entryPattern: EqualityPattern; // 入口相等模式
   exitPattern: EqualityPattern;  // 出口相等模式
 }
@@ -111,9 +112,7 @@ export class RelationEncodingGenerator {
 
       // 检查传递性约束
       if (this.isValidConnectionEncoding(bits)) {
-        const { entryBits, exitBits } = this.computeInterfaceStates(bits);
-        const entryCode = this.bitsToNumber(entryBits);
-        const exitCode = this.bitsToNumber(exitBits);
+        const { entryBits, exitBits,entryCode, exitCode } = this.computeInterfaceStates(bits);
 
         // 过滤掉空接口（至少要有一个连接）
         if (entryCode > 0 && exitCode > 0) {
@@ -176,8 +175,10 @@ export class RelationEncodingGenerator {
    * 从9位连接编码计算入口和出口状态
    */
   private computeInterfaceStates(encoding: boolean[]): {
-    entryBits: boolean[3];
-    exitBits: boolean[3];
+    entryBits: boolean[];
+    exitBits: boolean[];
+    entryCode: number;  
+    exitCode:number;
   } {
     const entryBits = [false, false, false];   // 右列的入口状态
     const exitBits = [false, false, false];    // 左列的出口状态
@@ -188,13 +189,57 @@ export class RelationEncodingGenerator {
         const bitIndex = fromRow * 3 + toRow;
 
         if (encoding[bitIndex]) {
-          exitBits[fromRow] = true;    // 左列fromRow有连接出去
-          entryBits[toRow] = true;     // 右列toRow有连接进来
+          entryBits[fromRow] = true;    // 左列fromRow有连接出去
+          exitBits[toRow] = true;     // 右列toRow有连接进来
         }
       }
     }
 
-    return { entryBits, exitBits };
+
+    // 使用并查集检查等价关系的一致性
+    // 6个位置：左列3个(0,1,2) + 右列3个(3,4,5)
+    const unionFind = new UnionFind(6);
+
+    // 根据连接编码建立等价关系
+    for (let fromRow = 0; fromRow < 3; fromRow++) {
+      for (let toRow = 0; toRow < 3; toRow++) {
+        const bitIndex = fromRow * 3 + toRow;
+        if (encoding[bitIndex]) {
+          unionFind.union(fromRow, toRow + 3); // 左列位置 连接 右列位置
+        }
+      }
+    }
+
+    let entryCode = 0;
+    if(unionFind.isConnected(0,2) && unionFind.isConnected(0,1) && unionFind.isConnected(2,1)){ 
+      entryCode = 1;
+    } 
+    else if(unionFind.isConnected(0,1))
+    {
+      entryCode = 2;
+    }else if(unionFind.isConnected(1,2)){
+      entryCode = 3;
+    }
+    else if(unionFind.isConnected(0,2))  {
+      entryCode = 4;
+    }
+
+    let exitCode = 0;
+    if(unionFind.isConnected(3,5) && unionFind.isConnected(3,4) && unionFind.isConnected(5,4)){
+      exitCode = 1;
+    }
+    else if(unionFind.isConnected(3,4)) {
+      exitCode = 2;
+    }
+    else if(unionFind.isConnected(4,5)){
+      exitCode = 3;
+    }
+    else if(unionFind.isConnected(5,3)){ 
+      exitCode = 4;
+    }
+
+
+    return { entryBits, exitBits, entryCode,exitCode };
   }
 
   /**
@@ -265,7 +310,7 @@ export class RelationEncodingGenerator {
   /**
    * 计算相等模式：从9位连接编码推导位置间的相等关系
    */
-  private computeEqualityPattern(interfaceBits: boolean[3], encoding: boolean[9], isExit: boolean): EqualityPattern {
+  private computeEqualityPattern(interfaceBits: boolean[], encoding: boolean[], isExit: boolean): EqualityPattern {
     // 使用并查集分析等价关系
     const unionFind = new UnionFind(3);
     
@@ -543,7 +588,7 @@ export class RelationEncodingGenerator {
    */
   public exportPrecomputedData(): {
     validGroups: ConnectionGroupInterface[];
-    compatibilityTable: boolean[][];
+    compatibilityTable: boolean[][][][];
     statistics: any;
   } {
     return {
