@@ -223,8 +223,9 @@ class UnionFind {
 相邻连接组的接口必须兼容：
 
 **交集兼容性**：
+
 ```
-(Li.exitCode & Li+1.entryCode) ≠ 0
+(Li.exitCode & Li+1.entryCode) ≠ 0 且 Li+1.entryCode ⊆ Li.exitCode
 ```
 
 **模式兼容性**：

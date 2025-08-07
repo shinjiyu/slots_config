@@ -13,8 +13,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 1,
+      "exitCode": 1,
       "entryBits": [
         true,
         false,
@@ -41,8 +41,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 1,
+      "exitCode": 2,
       "entryBits": [
         true,
         false,
@@ -69,8 +69,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 1,
+      "exitCode": 3,
       "entryBits": [
         true,
         false,
@@ -97,8 +97,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 1,
+      "exitCode": 4,
       "entryBits": [
         true,
         false,
@@ -125,8 +125,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 1,
+      "exitCode": 5,
       "entryBits": [
         true,
         false,
@@ -153,8 +153,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 1,
+      "exitCode": 6,
       "entryBits": [
         true,
         false,
@@ -181,8 +181,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 1,
+      "entryCode": 1,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -209,8 +209,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 2,
+      "exitCode": 1,
       "entryBits": [
         false,
         true,
@@ -237,8 +237,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 1,
       "entryBits": [
         true,
         true,
@@ -265,8 +265,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -293,8 +293,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -321,8 +321,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -349,8 +349,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 2,
+      "exitCode": 2,
       "entryBits": [
         false,
         true,
@@ -377,8 +377,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -405,8 +405,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 2,
       "entryBits": [
         true,
         true,
@@ -433,8 +433,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -461,8 +461,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -489,8 +489,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 2,
+      "exitCode": 3,
       "entryBits": [
         false,
         true,
@@ -517,8 +517,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 2,
+      "entryCode": 3,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -545,8 +545,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -573,8 +573,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 2,
+      "exitCode": 4,
       "entryBits": [
         false,
         true,
@@ -601,8 +601,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -629,8 +629,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -657,8 +657,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -685,8 +685,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 3,
+      "exitCode": 4,
       "entryBits": [
         true,
         true,
@@ -713,8 +713,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 2,
+      "exitCode": 5,
       "entryBits": [
         false,
         true,
@@ -741,8 +741,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -769,8 +769,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 3,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -797,8 +797,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 2,
+      "exitCode": 6,
       "entryBits": [
         false,
         true,
@@ -825,8 +825,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -853,8 +853,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 3,
+      "entryCode": 3,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -881,8 +881,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 1,
+      "entryCode": 2,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -909,8 +909,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 1,
+      "entryCode": 3,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -937,8 +937,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 4,
+      "exitCode": 1,
       "entryBits": [
         false,
         false,
@@ -965,8 +965,8 @@
         false,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 1,
       "entryBits": [
         true,
         false,
@@ -993,8 +993,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 3,
       "entryBits": [
         true,
         false,
@@ -1021,8 +1021,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 5,
       "entryBits": [
         true,
         false,
@@ -1049,8 +1049,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -1077,8 +1077,8 @@
         false,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 1,
       "entryBits": [
         false,
         true,
@@ -1105,8 +1105,8 @@
         false,
         false
       ],
-      "entryCode": 1,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 1,
       "entryBits": [
         true,
         true,
@@ -1133,8 +1133,8 @@
         false,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -1161,8 +1161,8 @@
         false,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -1189,8 +1189,8 @@
         false,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1217,8 +1217,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 3,
       "entryBits": [
         false,
         true,
@@ -1245,8 +1245,8 @@
         false,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -1273,8 +1273,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -1301,8 +1301,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1329,8 +1329,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 5,
       "entryBits": [
         false,
         true,
@@ -1357,8 +1357,8 @@
         false,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -1385,8 +1385,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1413,8 +1413,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -1441,8 +1441,8 @@
         false,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -1469,8 +1469,8 @@
         false,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1497,8 +1497,8 @@
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1525,8 +1525,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 4,
+      "exitCode": 2,
       "entryBits": [
         false,
         false,
@@ -1553,8 +1553,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 3,
       "entryBits": [
         true,
         false,
@@ -1581,8 +1581,8 @@
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 2,
       "entryBits": [
         true,
         false,
@@ -1609,8 +1609,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 6,
       "entryBits": [
         true,
         false,
@@ -1637,8 +1637,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -1665,8 +1665,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 3,
       "entryBits": [
         false,
         true,
@@ -1693,8 +1693,8 @@
         true,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -1721,8 +1721,8 @@
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -1749,8 +1749,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1777,8 +1777,8 @@
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 2,
       "entryBits": [
         false,
         true,
@@ -1805,8 +1805,8 @@
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -1833,8 +1833,8 @@
         true,
         false
       ],
-      "entryCode": 1,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 2,
       "entryBits": [
         true,
         true,
@@ -1861,8 +1861,8 @@
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -1889,8 +1889,8 @@
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1917,8 +1917,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 6,
       "entryBits": [
         false,
         true,
@@ -1945,8 +1945,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -1973,8 +1973,8 @@
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -2001,8 +2001,8 @@
         true,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -2029,8 +2029,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -2057,8 +2057,8 @@
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2085,8 +2085,8 @@
         true,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2113,8 +2113,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 4,
+      "exitCode": 3,
       "entryBits": [
         false,
         false,
@@ -2141,8 +2141,8 @@
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 2,
+      "entryCode": 5,
+      "exitCode": 3,
       "entryBits": [
         true,
         false,
@@ -2169,8 +2169,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -2197,8 +2197,8 @@
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 2,
+      "entryCode": 6,
+      "exitCode": 3,
       "entryBits": [
         false,
         true,
@@ -2225,8 +2225,8 @@
         true,
         false
       ],
-      "entryCode": 1,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 3,
       "entryBits": [
         true,
         true,
@@ -2253,8 +2253,8 @@
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2281,8 +2281,8 @@
         true,
         false
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -2309,8 +2309,8 @@
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2337,8 +2337,8 @@
         true,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2365,8 +2365,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 4,
+      "exitCode": 4,
       "entryBits": [
         false,
         false,
@@ -2393,8 +2393,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 5,
       "entryBits": [
         true,
         false,
@@ -2421,8 +2421,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 6,
       "entryBits": [
         true,
         false,
@@ -2449,8 +2449,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -2477,8 +2477,8 @@
         false,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 5,
+      "exitCode": 4,
       "entryBits": [
         true,
         false,
@@ -2505,8 +2505,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 5,
       "entryBits": [
         false,
         true,
@@ -2533,8 +2533,8 @@
         false,
         true
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -2561,8 +2561,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2589,8 +2589,8 @@
         false,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -2617,8 +2617,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 6,
       "entryBits": [
         false,
         true,
@@ -2645,8 +2645,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2673,8 +2673,8 @@
         false,
         true
       ],
-      "entryCode": 2,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -2701,8 +2701,8 @@
         false,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -2729,8 +2729,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 2,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -2757,8 +2757,8 @@
         false,
         true
       ],
-      "entryCode": 2,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2785,8 +2785,8 @@
         false,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2813,8 +2813,8 @@
         false,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 6,
+      "exitCode": 4,
       "entryBits": [
         false,
         true,
@@ -2841,8 +2841,8 @@
         false,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -2869,8 +2869,8 @@
         false,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -2897,8 +2897,8 @@
         false,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 2,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -2925,8 +2925,8 @@
         false,
         true
       ],
-      "entryCode": 1,
-      "exitCode": 0,
+      "entryCode": 7,
+      "exitCode": 4,
       "entryBits": [
         true,
         true,
@@ -2953,8 +2953,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 4,
+      "exitCode": 5,
       "entryBits": [
         false,
         false,
@@ -2981,8 +2981,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -3009,8 +3009,8 @@
         false,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 4,
+      "entryCode": 5,
+      "exitCode": 5,
       "entryBits": [
         true,
         false,
@@ -3037,8 +3037,8 @@
         false,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 4,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -3065,8 +3065,8 @@
         false,
         true
       ],
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3093,8 +3093,8 @@
         false,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3121,8 +3121,8 @@
         false,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 4,
+      "entryCode": 6,
+      "exitCode": 5,
       "entryBits": [
         false,
         true,
@@ -3149,8 +3149,8 @@
         false,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3177,8 +3177,8 @@
         false,
         true
       ],
-      "entryCode": 1,
-      "exitCode": 4,
+      "entryCode": 7,
+      "exitCode": 5,
       "entryBits": [
         true,
         true,
@@ -3205,8 +3205,8 @@
         true,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 4,
+      "exitCode": 6,
       "entryBits": [
         false,
         false,
@@ -3233,8 +3233,8 @@
         true,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -3261,8 +3261,8 @@
         true,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 3,
+      "entryCode": 5,
+      "exitCode": 6,
       "entryBits": [
         true,
         false,
@@ -3289,8 +3289,8 @@
         true,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 3,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -3317,8 +3317,8 @@
         true,
         true
       ],
-      "entryCode": 2,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3345,8 +3345,8 @@
         true,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3373,8 +3373,8 @@
         true,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 3,
+      "entryCode": 6,
+      "exitCode": 6,
       "entryBits": [
         false,
         true,
@@ -3401,8 +3401,8 @@
         true,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3429,8 +3429,8 @@
         true,
         true
       ],
-      "entryCode": 1,
-      "exitCode": 3,
+      "entryCode": 7,
+      "exitCode": 6,
       "entryBits": [
         true,
         true,
@@ -3457,8 +3457,8 @@
         true,
         true
       ],
-      "entryCode": 0,
-      "exitCode": 1,
+      "entryCode": 4,
+      "exitCode": 7,
       "entryBits": [
         false,
         false,
@@ -3485,8 +3485,8 @@
         true,
         true
       ],
-      "entryCode": 4,
-      "exitCode": 1,
+      "entryCode": 5,
+      "exitCode": 7,
       "entryBits": [
         true,
         false,
@@ -3513,8 +3513,8 @@
         true,
         true
       ],
-      "entryCode": 3,
-      "exitCode": 1,
+      "entryCode": 6,
+      "exitCode": 7,
       "entryBits": [
         false,
         true,
@@ -3541,8 +3541,8 @@
         true,
         true
       ],
-      "entryCode": 1,
-      "exitCode": 1,
+      "entryCode": 7,
+      "exitCode": 7,
       "entryBits": [
         true,
         true,
@@ -3970,7 +3970,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -3978,7 +3978,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -3986,7 +3986,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -3994,7 +3994,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4002,7 +4002,44 @@
           false,
           false,
           false,
-          true
+          false
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
         ]
       ],
       [
@@ -4044,43 +4081,6 @@
       ],
       [
         [
-          true,
-          false,
-          false,
-          false,
-          false
-        ],
-        [
-          false,
-          true,
-          false,
-          false,
-          false
-        ],
-        [
-          false,
-          false,
-          true,
-          false,
-          false
-        ],
-        [
-          false,
-          false,
-          false,
-          true,
-          false
-        ],
-        [
-          false,
-          false,
-          false,
-          false,
-          true
-        ]
-      ],
-      [
-        [
           false,
           false,
           false,
@@ -4118,7 +4118,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4126,7 +4126,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4134,7 +4134,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4142,7 +4142,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4150,7 +4150,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ]
     ],
@@ -4268,43 +4268,6 @@
       ],
       [
         [
-          true,
-          false,
-          false,
-          false,
-          false
-        ],
-        [
-          false,
-          true,
-          false,
-          false,
-          false
-        ],
-        [
-          false,
-          false,
-          true,
-          false,
-          false
-        ],
-        [
-          false,
-          false,
-          false,
-          true,
-          false
-        ],
-        [
-          false,
-          false,
-          false,
-          false,
-          true
-        ]
-      ],
-      [
-        [
           false,
           false,
           false,
@@ -4379,7 +4342,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4387,7 +4350,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4395,7 +4358,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4403,7 +4366,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4411,12 +4374,12 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4424,7 +4387,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4432,7 +4395,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4440,7 +4403,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4448,7 +4411,44 @@
           false,
           false,
           false,
-          true
+          false
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
         ]
       ]
     ],
@@ -4640,7 +4640,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4648,7 +4648,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4656,7 +4656,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4664,7 +4664,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4672,12 +4672,12 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4685,7 +4685,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4693,7 +4693,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4701,7 +4701,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4709,12 +4709,12 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4722,7 +4722,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4730,7 +4730,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4738,7 +4738,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4746,7 +4746,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ]
     ],
@@ -4938,7 +4938,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4946,7 +4946,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4954,7 +4954,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4962,7 +4962,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -4970,12 +4970,12 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -4983,7 +4983,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -4991,7 +4991,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -4999,7 +4999,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5007,12 +5007,12 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5020,7 +5020,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5028,7 +5028,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5036,7 +5036,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5044,7 +5044,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ]
     ],
@@ -5162,7 +5162,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5170,7 +5170,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5178,7 +5178,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5186,7 +5186,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5194,7 +5194,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
@@ -5273,7 +5273,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5281,7 +5281,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5289,7 +5289,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5297,7 +5297,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5305,12 +5305,12 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5318,7 +5318,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5326,7 +5326,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5334,7 +5334,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5342,7 +5342,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ]
     ],
@@ -5460,7 +5460,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5468,7 +5468,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5476,7 +5476,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5484,7 +5484,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5492,7 +5492,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
@@ -5534,7 +5534,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5542,7 +5542,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5550,7 +5550,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5558,7 +5558,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5566,7 +5566,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ],
       [
@@ -5608,7 +5608,7 @@
       ],
       [
         [
-          true,
+          false,
           false,
           false,
           false,
@@ -5616,7 +5616,7 @@
         ],
         [
           false,
-          true,
+          false,
           false,
           false,
           false
@@ -5624,7 +5624,7 @@
         [
           false,
           false,
-          true,
+          false,
           false,
           false
         ],
@@ -5632,7 +5632,7 @@
           false,
           false,
           false,
-          true,
+          false,
           false
         ],
         [
@@ -5640,7 +5640,7 @@
           false,
           false,
           false,
-          true
+          false
         ]
       ]
     ],
@@ -5946,18 +5946,22 @@
   "statistics": {
     "totalValidGroups": 127,
     "entryCodes": [
-      0,
+      1,
       2,
-      4,
       3,
-      1
+      4,
+      5,
+      6,
+      7
     ],
     "exitCodes": [
-      0,
+      1,
       2,
-      4,
       3,
-      1
+      4,
+      5,
+      6,
+      7
     ]
   },
   "paylinePatterns": [
@@ -6242,5 +6246,5 @@
       "fiveConnectPattern": "34368135170"
     }
   ],
-  "timestamp": "2025-08-07T12:27:06.279Z"
+  "timestamp": "2025-08-07T13:48:12.132Z"
 }

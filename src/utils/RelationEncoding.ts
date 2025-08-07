@@ -112,7 +112,10 @@ export class RelationEncodingGenerator {
 
       // 检查传递性约束
       if (this.isValidConnectionEncoding(bits)) {
-        const { entryBits, exitBits,entryCode, exitCode } = this.computeInterfaceStates(bits);
+        
+        const { entryBits, exitBits } = this.computeInterfaceStates(bits);
+        const entryCode = this.bitsToNumber(entryBits);
+        const exitCode = this.bitsToNumber(exitBits);
 
     // 计算相等模式
           const entryPattern = this.computeEqualityPattern(entryBits, bits, false);
@@ -174,8 +177,6 @@ export class RelationEncodingGenerator {
   private computeInterfaceStates(encoding: boolean[]): {
     entryBits: boolean[];
     exitBits: boolean[];
-    entryCode: number;  
-    exitCode:number;
   } {
     const entryBits = [false, false, false];   // 右列的入口状态
     const exitBits = [false, false, false];    // 左列的出口状态
@@ -191,52 +192,7 @@ export class RelationEncodingGenerator {
         }
       }
     }
-
-
-    // 使用并查集检查等价关系的一致性
-    // 6个位置：左列3个(0,1,2) + 右列3个(3,4,5)
-    const unionFind = new UnionFind(6);
-
-    // 根据连接编码建立等价关系
-    for (let fromRow = 0; fromRow < 3; fromRow++) {
-      for (let toRow = 0; toRow < 3; toRow++) {
-        const bitIndex = fromRow * 3 + toRow;
-        if (encoding[bitIndex]) {
-          unionFind.union(fromRow, toRow + 3); // 左列位置 连接 右列位置
-        }
-      }
-    }
-
-    let entryCode = 0;
-    if(unionFind.isConnected(0,2) && unionFind.isConnected(0,1) && unionFind.isConnected(2,1)){ 
-      entryCode = 1;
-    } 
-    else if(unionFind.isConnected(0,1))
-    {
-      entryCode = 2;
-    }else if(unionFind.isConnected(1,2)){
-      entryCode = 3;
-    }
-    else if(unionFind.isConnected(0,2))  {
-      entryCode = 4;
-    }
-
-    let exitCode = 0;
-    if(unionFind.isConnected(3,5) && unionFind.isConnected(3,4) && unionFind.isConnected(5,4)){
-      exitCode = 1;
-    }
-    else if(unionFind.isConnected(3,4)) {
-      exitCode = 2;
-    }
-    else if(unionFind.isConnected(4,5)){
-      exitCode = 3;
-    }
-    else if(unionFind.isConnected(5,3)){ 
-      exitCode = 4;
-    }
-
-
-    return { entryBits, exitBits, entryCode,exitCode };
+    return { entryBits, exitBits };
   }
 
   /**
@@ -257,14 +213,16 @@ export class RelationEncodingGenerator {
     // 2. 模式一致性：exitPattern === entryPattern
     for (let exitCode = 0; exitCode < 8; exitCode++) {
       for (let entryCode = 0; entryCode < 8; entryCode++) {
-        const hasIntersection = (exitCode & entryCode) !== 0;
+      const hasIntersection = (exitCode & entryCode) !== 0;
+      const isSubset = (entryCode & exitCode) === entryCode;
+      const isCompatible = hasIntersection && isSubset;
         
         for (let exitPattern = 0; exitPattern < 5; exitPattern++) {
           for (let entryPattern = 0; entryPattern < 5; entryPattern++) {
             const patternMatch = exitPattern === entryPattern;
             
             this.compatibilityTable[exitCode][entryCode][exitPattern][entryPattern] = 
-              hasIntersection && patternMatch;
+              isCompatible && patternMatch;
           }
         }
       }

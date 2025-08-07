@@ -35,15 +35,7 @@ class RealRelationEncodingGenerator {
     this.validGroups = data.validGroups;
     this.compatibilityTable = data.compatibilityTable;
     
-    // 构建按入口代码分组的映射（与test-encoding-count-real.js保持一致）
-    this.groupsByEntryCode = new Map();
-    for (const group of this.validGroups) {
-      if (!this.groupsByEntryCode.has(group.entryCode)) {
-        this.groupsByEntryCode.set(group.entryCode, []);
-      }
-      this.groupsByEntryCode.get(group.entryCode).push(group);
-    }
-    
+
     console.log(`加载了 ${this.validGroups.length} 个有效连接组`);
     console.log(`兼容性表维度: ${this.compatibilityTable.length}×${this.compatibilityTable[0].length}×${this.compatibilityTable[0][0].length}×${this.compatibilityTable[0][0][0].length}`);
   }
@@ -56,24 +48,15 @@ class RealRelationEncodingGenerator {
   getCompatibleNextGroups(currentGroup) {
     const compatibleGroups = [];
     
-    // 遍历所有可能的入口代码
-    for (let entryCode = 0; entryCode <= 7; entryCode++) {
-      // 检查4维兼容性表
-      if (this.compatibilityTable[currentGroup.exitCode] &&
-          this.compatibilityTable[currentGroup.exitCode][entryCode] &&
-          this.compatibilityTable[currentGroup.exitCode][entryCode][currentGroup.exitPattern] &&
-          this.compatibilityTable[currentGroup.exitCode][entryCode][currentGroup.exitPattern][currentGroup.entryPattern]) {
-        
-        // 获取该入口代码对应的所有连接组
-        const groups = this.groupsByEntryCode.get(entryCode) || [];
-        for (const group of groups) {
-          if (group.entryPattern === currentGroup.exitPattern) {
+    for (const group of this.validGroups) {
+         if (this.compatibilityTable[currentGroup.exitCode] &&
+          this.compatibilityTable[currentGroup.exitCode][group.entryCode] &&
+          this.compatibilityTable[currentGroup.exitCode][group.entryCode][currentGroup.exitPattern] &&
+          this.compatibilityTable[currentGroup.exitCode][group.entryCode][currentGroup.exitPattern][group.entryPattern]) 
+          {
             compatibleGroups.push(group);
           }
-        }
-      }
     }
-    
     return compatibleGroups;
   }
 
@@ -114,18 +97,7 @@ class JSONStorageManager {
 
   addConnectionGroups(groups) {
     // 添加0连接组（如果不存在）
-    const hasZeroGroup = groups.some(group => group.id === 0);
-    if (!hasZeroGroup) {
-      this.connectionGroups.push({
-        id: 0,
-        encoding: 0,
-        entryCode: 0,
-        exitCode: 0,
-        entryPattern: 0,
-        exitPattern: 0,
-        connections: []
-      });
-    }
+   this.connectionGroups.push(this.zeroGroup);
     
     // 添加所有连接组
     this.connectionGroups.push(...groups.map(group => ({
@@ -138,7 +110,7 @@ class JSONStorageManager {
       connections: group.connections || []
     })));
     
-    const totalGroups = hasZeroGroup ? groups.length : groups.length + 1;
+    const totalGroups =  groups.length + 1;
     console.log(`准备了 ${totalGroups} 个连接组（包括0连接组）`);
   }
 
@@ -176,28 +148,292 @@ class JSONStorageManager {
       fs.mkdirSync(configDir, { recursive: true });
     }
     
-    const outputData = {
+    // 将数据分成多个文件保存，避免JSON.stringify的字符串长度限制
+    console.log('正在保存JSON文件（分块模式）...');
+    
+    // 1. 保存元数据和连接组
+    const metadataPath = path.join(configDir, 'slot-combinations-metadata.json');
+    const metadataData = {
       metadata: {
         description: "All valid slot machine pattern combinations using real relation encoding algorithm",
         algorithm: "Real Relation Encoding with 4D Compatibility Table",
         generatedBy: "generate-combinations-json.cjs",
         ...this.stats
       },
-      connectionGroups: this.connectionGroups,
-      combinations: this.combinations
+      connectionGroups: this.connectionGroups
     };
     
-    const outputPath = path.join(configDir, 'slot-combinations.json');
+    fs.writeFileSync(metadataPath, JSON.stringify(metadataData, null, 2), 'utf8');
+    console.log(`✅ 元数据和连接组已保存: ${metadataPath}`);
     
-    console.log('正在保存JSON文件...');
-    const jsonString = JSON.stringify(outputData, null, 2);
-    fs.writeFileSync(outputPath, jsonString, 'utf8');
+    // 2. 将组合数据分块保存
+    const CHUNK_SIZE = 100000; // 每个文件保存10万条记录
+    const totalChunks = Math.ceil(this.combinations.length / CHUNK_SIZE);
+    console.log(`总组合数: ${this.combinations.length}, 分为 ${totalChunks} 个文件保存`);
     
-    const fileSizeMB = (fs.statSync(outputPath).size / 1024 / 1024).toFixed(2);
-    console.log(`✅ JSON文件已保存: ${outputPath}`);
-    console.log(`📁 文件大小: ${fileSizeMB} MB`);
+    const combinationsDir = path.join(configDir, 'slot-combinations-chunks');
+    if (!fs.existsSync(combinationsDir)) {
+      fs.mkdirSync(combinationsDir, { recursive: true });
+    }
     
-    return outputPath;
+    // 创建索引文件
+    const indexPath = path.join(configDir, 'slot-combinations-index.json');
+    const indexData = {
+      totalCombinations: this.combinations.length,
+      chunkSize: CHUNK_SIZE,
+      totalChunks: totalChunks,
+      chunkFiles: []
+    };
+    
+    // 分块保存组合数据
+    for (let i = 0; i < totalChunks; i++) {
+      const start = i * CHUNK_SIZE;
+      const end = Math.min(start + CHUNK_SIZE, this.combinations.length);
+      const chunk = this.combinations.slice(start, end);
+      
+      const chunkFileName = `combinations-chunk-${i+1}.json`;
+      const chunkPath = path.join(combinationsDir, chunkFileName);
+      
+      fs.writeFileSync(chunkPath, JSON.stringify(chunk), 'utf8');
+      
+      indexData.chunkFiles.push({
+        fileName: chunkFileName,
+        startId: chunk[0].id,
+        endId: chunk[chunk.length - 1].id,
+        count: chunk.length
+      });
+      
+      console.log(`✅ 已保存分块 ${i+1}/${totalChunks}: ${chunkPath}`);
+    }
+    
+    // 保存索引文件
+    fs.writeFileSync(indexPath, JSON.stringify(indexData, null, 2), 'utf8');
+    console.log(`✅ 索引文件已保存: ${indexPath}`);
+    
+    // 创建一个加载器脚本，方便用户使用
+    const loaderPath = path.join(configDir, 'load-combinations.js');
+    const loaderScript = `
+/**
+ * 组合数据加载器
+ * 用于加载分块保存的组合数据
+ */
+const fs = require('fs');
+const path = require('path');
+
+class CombinationsLoader {
+  constructor() {
+    this.metadata = null;
+    this.connectionGroups = null;
+    this.index = null;
+    this.loadedChunks = new Map();
+  }
+  
+  /**
+   * 加载元数据和连接组
+   */
+  loadMetadata() {
+    if (this.metadata) return this.metadata;
+    
+    const metadataPath = path.join(__dirname, 'slot-combinations-metadata.json');
+    const data = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+    
+    this.metadata = data.metadata;
+    this.connectionGroups = data.connectionGroups;
+    
+    return this.metadata;
+  }
+  
+  /**
+   * 加载索引文件
+   */
+  loadIndex() {
+    if (this.index) return this.index;
+    
+    const indexPath = path.join(__dirname, 'slot-combinations-index.json');
+    this.index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    
+    return this.index;
+  }
+  
+  /**
+   * 加载指定的分块
+   * @param {number} chunkIndex - 分块索引（从0开始）
+   */
+  loadChunk(chunkIndex) {
+    if (this.loadedChunks.has(chunkIndex)) {
+      return this.loadedChunks.get(chunkIndex);
+    }
+    
+    const index = this.loadIndex();
+    if (chunkIndex < 0 || chunkIndex >= index.totalChunks) {
+      throw new Error(\`分块索引超出范围: \${chunkIndex}\`);
+    }
+    
+    const chunkInfo = index.chunkFiles[chunkIndex];
+    const chunkPath = path.join(__dirname, 'slot-combinations-chunks', chunkInfo.fileName);
+    const chunk = JSON.parse(fs.readFileSync(chunkPath, 'utf8'));
+    
+    this.loadedChunks.set(chunkIndex, chunk);
+    return chunk;
+  }
+  
+  /**
+   * 根据ID获取组合
+   * @param {number} id - 组合ID
+   */
+  getCombinationById(id) {
+    const index = this.loadIndex();
+    
+    // 二分查找确定分块
+    let left = 0;
+    let right = index.chunkFiles.length - 1;
+    
+    while (left <= right) {
+      const mid = Math.floor((left + right) / 2);
+      const chunkInfo = index.chunkFiles[mid];
+      
+      if (id >= chunkInfo.startId && id <= chunkInfo.endId) {
+        // 找到包含该ID的分块
+        const chunk = this.loadChunk(mid);
+        return chunk.find(c => c.id === id);
+      }
+      
+      if (id < chunkInfo.startId) {
+        right = mid - 1;
+      } else {
+        left = mid + 1;
+      }
+    }
+    
+    return null; // 未找到
+  }
+  
+  /**
+   * 获取指定范围的组合
+   * @param {number} start - 起始索引
+   * @param {number} count - 获取数量
+   */
+  getCombinationsRange(start, count) {
+    const index = this.loadIndex();
+    const result = [];
+    
+    let remainingCount = count;
+    let currentIndex = start;
+    
+    while (remainingCount > 0 && currentIndex < index.totalCombinations) {
+      // 确定当前索引所在的分块
+      const chunkIndex = Math.floor(currentIndex / index.chunkSize);
+      const offsetInChunk = currentIndex % index.chunkSize;
+      
+      if (chunkIndex >= index.totalChunks) break;
+      
+      // 加载分块
+      const chunk = this.loadChunk(chunkIndex);
+      
+      // 计算在当前分块中要获取的数量
+      const availableInChunk = chunk.length - offsetInChunk;
+      const countFromChunk = Math.min(availableInChunk, remainingCount);
+      
+      // 添加到结果中
+      for (let i = 0; i < countFromChunk; i++) {
+        result.push(chunk[offsetInChunk + i]);
+      }
+      
+      // 更新计数
+      remainingCount -= countFromChunk;
+      currentIndex += countFromChunk;
+    }
+    
+    return result;
+  }
+  
+  /**
+   * 获取所有组合（警告：可能非常大）
+   */
+  getAllCombinations() {
+    console.warn('警告：获取所有组合可能会消耗大量内存！');
+    
+    const index = this.loadIndex();
+    let allCombinations = [];
+    
+    for (let i = 0; i < index.totalChunks; i++) {
+      const chunk = this.loadChunk(i);
+      allCombinations = allCombinations.concat(chunk);
+    }
+    
+    return allCombinations;
+  }
+  
+  /**
+   * 按条件过滤组合（高效实现）
+   * @param {Function} filterFn - 过滤函数
+   * @param {number} limit - 最大返回数量
+   */
+  filterCombinations(filterFn, limit = Infinity) {
+    const index = this.loadIndex();
+    const result = [];
+    
+    for (let i = 0; i < index.totalChunks; i++) {
+      if (result.length >= limit) break;
+      
+      const chunk = this.loadChunk(i);
+      const filteredFromChunk = chunk.filter(filterFn);
+      
+      // 添加到结果中，但不超过限制
+      const remaining = limit - result.length;
+      result.push(...filteredFromChunk.slice(0, remaining));
+    }
+    
+    return result;
+  }
+  
+  /**
+   * 获取统计信息
+   */
+  getStats() {
+    this.loadMetadata();
+    this.loadIndex();
+    
+    return {
+      ...this.metadata,
+      totalCombinations: this.index.totalCombinations,
+      totalChunks: this.index.totalChunks,
+      chunkSize: this.index.chunkSize
+    };
+  }
+}
+
+// 导出加载器
+module.exports = new CombinationsLoader();
+`;
+    
+    fs.writeFileSync(loaderPath, loaderScript, 'utf8');
+    console.log(`✅ 加载器脚本已保存: ${loaderPath}`);
+    
+    // 计算总大小
+    let totalSizeMB = 0;
+    
+    // 元数据文件大小
+    totalSizeMB += fs.statSync(metadataPath).size / (1024 * 1024);
+    
+    // 索引文件大小
+    totalSizeMB += fs.statSync(indexPath).size / (1024 * 1024);
+    
+    // 所有分块文件大小
+    for (let i = 0; i < totalChunks; i++) {
+      const chunkPath = path.join(combinationsDir, `combinations-chunk-${i+1}.json`);
+      totalSizeMB += fs.statSync(chunkPath).size / (1024 * 1024);
+    }
+    
+    console.log(`📁 总文件大小: ${totalSizeMB.toFixed(2)} MB`);
+    
+    return {
+      metadataPath,
+      indexPath,
+      combinationsDir,
+      totalChunks,
+      totalSizeMB: totalSizeMB.toFixed(2)
+    };
   }
 }
 
@@ -210,7 +446,7 @@ class CombinationsJSONGenerator {
     
     // 使用与test-encoding-count-real.js完全一致的0连接组
     this.zeroGroup = {
-      id: 0,
+      id: -1,
       encoding: Array(9).fill(false),
       entryCode: 0,
       exitCode: 0,
@@ -230,7 +466,7 @@ class CombinationsJSONGenerator {
     // 使用与generateAndStore中traverse完全相同的遍历逻辑
     const traverse = (currentSequence, level) => {
       // 支持1-4个连接组的序列，后面可以用0连接组填充
-      if (level >= 1 && level <= 4) {
+      if (level === 4) {
         totalCount++;
       }
 
@@ -240,11 +476,23 @@ class CombinationsJSONGenerator {
         const candidateGroups = level === 0 ?
           this.validGroups : // 第一个位置只能选择有效连接组
           this.getEnhancedCompatibleGroups(currentSequence[level - 1]); // 后续位置使用增强兼容性
+        
+
+        let temp = 0;
 
         for (const group of candidateGroups) {
           currentSequence.push(group);
           traverse(currentSequence, level + 1);
           currentSequence.pop();
+          if(level === 1)
+          {
+            temp ++;
+          }
+        }
+
+        if(level=== 1)
+        {
+          console.log(`${currentSequence[0].id} 找到了: ${temp} 个后续`);
         }
       }
     };
@@ -304,7 +552,7 @@ class CombinationsJSONGenerator {
     // 递归遍历所有连接组序列
     const traverse = (currentSequence, level) => {
       // 支持1-4个连接组的序列，后面可以用0连接组填充
-      if (level >= 1 && level <= 4) {
+      if (level === 4) {
         // 用0连接组填充到4个位置
         const paddedSequence = [...currentSequence];
         while (paddedSequence.length < 4) {
@@ -318,7 +566,7 @@ class CombinationsJSONGenerator {
         this.storage.addCombination(paddedSequence, encoding);
         
         processedCount++;
-        if (paddedSequence.some(g => g.id === 0)) {
+        if (paddedSequence.some(g => g.id === this.zeroGroup.id)) {
           zeroGroupCount++;
         }
 
@@ -379,19 +627,22 @@ class CombinationsJSONGenerator {
     console.log(`总耗时: ${stats.generationTimeSeconds.toFixed(2)}秒`);
     console.log(`平均速度: ${stats.combinationsPerSecond.toLocaleString()} 序列/秒`);
 
-    // 保存到JSON文件
-    const outputPath = await this.storage.saveToJSON();
+    // 保存到JSON文件（分块模式）
+    const result = await this.storage.saveToJSON();
 
-    console.log('\n=== JSON文件生成完成 ===');
-    console.log(`📁 输出文件: ${outputPath}`);
+    console.log('\n=== JSON文件生成完成（分块模式） ===');
+    console.log(`📁 元数据文件: ${result.metadataPath}`);
+    console.log(`📁 索引文件: ${result.indexPath}`);
+    console.log(`📁 分块目录: ${result.combinationsDir} (${result.totalChunks}个分块)`);
     console.log(`📊 数据包含 ${stats.totalCombinations.toLocaleString()} 个组合记录`);
-    console.log('可以直接加载JSON进行后续分析和使用');
+    console.log(`📦 总文件大小: ${result.totalSizeMB} MB`);
+    console.log('可以使用load-combinations.js加载器脚本进行后续分析和使用');
 
-    return { ...stats, outputPath };
+    return { ...stats, outputPath: result.outputPath};
   }
 
   getEnhancedCompatibleGroups(currentGroup) {
-    if (currentGroup.id === 0) {
+    if (currentGroup.id === this.zeroGroup.id) {
       // 0连接组后面只能接0连接组
       return [this.zeroGroup];
     } else {

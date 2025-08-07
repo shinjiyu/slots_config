@@ -1,0 +1,2429 @@
+{
+  "metadata": {
+    "description": "All valid slot machine pattern combinations using real relation encoding algorithm",
+    "algorithm": "Real Relation Encoding with 4D Compatibility Table",
+    "generatedBy": "generate-combinations-json.cjs",
+    "totalCombinations": 3570448,
+    "generationTimeSeconds": 5.632,
+    "combinationsPerSecond": 633957,
+    "zeroGroupCombinations": 118779,
+    "nonZeroCombinations": 3451669,
+    "generatedAt": "2025-08-07T14:00:54.407Z"
+  },
+  "connectionGroups": [
+    null,
+    {
+      "id": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 1,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 1,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 2,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 3,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 4,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 5,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 6,
+      "encoding": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 7,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 1,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 8,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 1,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 9,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 10,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 11,
+      "encoding": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 12,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 2,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 13,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 14,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 2,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 15,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 16,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 17,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 18,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 3,
+      "entryPattern": 2,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 19,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 20,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 4,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 21,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 22,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 23,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 24,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 4,
+      "entryPattern": 2,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 25,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 26,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 27,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 28,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 29,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 30,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 31,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 32,
+      "encoding": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 33,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 1,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 34,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 1,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 35,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 36,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 37,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 38,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 1,
+      "entryPattern": 3,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 39,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 1,
+      "entryPattern": 3,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 40,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 41,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 42,
+      "encoding": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 43,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 44,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 45,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 46,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 47,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 48,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 49,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 50,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 51,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 52,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 53,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 54,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 2,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 55,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 56,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 2,
+      "entryPattern": 4,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 57,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 58,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 59,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 60,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 61,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 62,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 63,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 2,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 64,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 65,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 2,
+      "entryPattern": 4,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 66,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 67,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 68,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 69,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 70,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 71,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 72,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 73,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 74,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 75,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 76,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 77,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 78,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 3,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 79,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 3,
+      "entryPattern": 2,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 80,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 81,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 82,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 83,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 84,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 4,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 85,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 86,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 87,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 88,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 4,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 89,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 90,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 91,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 92,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 93,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 94,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 95,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 96,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 97,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 98,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 99,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 100,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 4,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 101,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 102,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 103,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 2,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 104,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 4,
+      "entryPattern": 2,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 105,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 106,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 107,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 5,
+      "entryPattern": 4,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 108,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 109,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 110,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 111,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 5,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 112,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 113,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 5,
+      "entryPattern": 4,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 114,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 115,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 116,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 6,
+      "entryPattern": 0,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 117,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 0,
+      "connections": []
+    },
+    {
+      "id": 118,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 119,
+      "encoding": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 120,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 6,
+      "entryPattern": 3,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 121,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 122,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 6,
+      "entryPattern": 3,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 123,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 7,
+      "entryPattern": 0,
+      "exitPattern": 2,
+      "connections": []
+    },
+    {
+      "id": 124,
+      "encoding": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "entryCode": 5,
+      "exitCode": 7,
+      "entryPattern": 4,
+      "exitPattern": 4,
+      "connections": []
+    },
+    {
+      "id": 125,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "entryCode": 6,
+      "exitCode": 7,
+      "entryPattern": 3,
+      "exitPattern": 3,
+      "connections": []
+    },
+    {
+      "id": 126,
+      "encoding": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "entryCode": 7,
+      "exitCode": 7,
+      "entryPattern": 1,
+      "exitPattern": 1,
+      "connections": []
+    }
+  ]
+}
