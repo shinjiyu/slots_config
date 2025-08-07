@@ -2,14 +2,14 @@
   "validGroups": [
     {
       "id": 0,
-      "entryCode": 2,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
         true,
-        true,
         false,
-        true,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false,
@@ -18,15 +18,15 @@
     },
     {
       "id": 1,
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
-        true,
         false,
         true,
-        true,
         false,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false
@@ -34,15 +34,15 @@
     },
     {
       "id": 2,
-      "entryCode": 2,
-      "exitCode": 3,
+      "entryCode": 0,
+      "exitCode": 2,
       "encoding": [
-        false,
         true,
         true,
         false,
-        true,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false
@@ -50,15 +50,15 @@
     },
     {
       "id": 3,
-      "entryCode": 2,
-      "exitCode": 1,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
+        false,
+        false,
         true,
-        true,
-        true,
-        true,
-        true,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false
@@ -66,182 +66,1270 @@
     },
     {
       "id": 4,
-      "entryCode": 3,
-      "exitCode": 3,
+      "entryCode": 0,
+      "exitCode": 4,
       "encoding": [
-        false,
-        true,
-        true,
         true,
         false,
-        false,
         true,
+        false,
+        false,
+        false,
+        false,
         false,
         false
       ]
     },
     {
       "id": 5,
-      "entryCode": 4,
+      "entryCode": 0,
       "exitCode": 3,
       "encoding": [
+        false,
+        true,
         true,
         false,
         false,
         false,
-        true,
-        true,
-        true,
+        false,
         false,
         false
       ]
     },
     {
       "id": 6,
-      "entryCode": 2,
-      "exitCode": 3,
+      "entryCode": 0,
+      "exitCode": 1,
       "encoding": [
+        true,
+        true,
+        true,
         false,
-        true,
-        true,
         false,
-        true,
-        true,
-        true,
+        false,
+        false,
         false,
         false
       ]
     },
     {
       "id": 7,
-      "entryCode": 3,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
-        true,
+        false,
+        false,
         false,
         true,
         false,
-        true,
         false,
         false,
-        true,
+        false,
         false
       ]
     },
     {
       "id": 8,
-      "entryCode": 4,
-      "exitCode": 4,
+      "entryCode": 2,
+      "exitCode": 0,
       "encoding": [
+        true,
+        false,
         false,
         true,
         false,
-        true,
         false,
-        true,
         false,
-        true,
+        false,
         false
       ]
     },
     {
       "id": 9,
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
-        true,
-        false,
-        true,
-        true,
         false,
         true,
         false,
         true,
+        false,
+        false,
+        false,
+        false,
         false
       ]
     },
     {
       "id": 10,
-      "entryCode": 4,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
+        false,
+        false,
         true,
         true,
         false,
         false,
         false,
         false,
-        true,
-        true,
         false
       ]
     },
     {
       "id": 11,
-      "entryCode": 3,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 3,
       "encoding": [
         false,
+        true,
+        true,
+        true,
         false,
         false,
-        true,
-        true,
         false,
-        true,
-        true,
+        false,
         false
       ]
     },
     {
       "id": 12,
-      "entryCode": 1,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
-        true,
-        true,
+        false,
+        false,
+        false,
         false,
         true,
-        true,
         false,
-        true,
-        true,
+        false,
+        false,
         false
       ]
     },
     {
       "id": 13,
-      "entryCode": 3,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 0,
       "encoding": [
+        true,
+        false,
         false,
         false,
         true,
-        true,
-        true,
         false,
-        true,
-        true,
+        false,
+        false,
         false
       ]
     },
     {
       "id": 14,
-      "entryCode": 4,
-      "exitCode": 2,
+      "entryCode": 2,
+      "exitCode": 0,
       "encoding": [
+        false,
         true,
+        false,
+        false,
         true,
         false,
         false,
         false,
-        true,
-        true,
-        true,
         false
       ]
     },
     {
       "id": 15,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 16,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 17,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 18,
+      "entryCode": 2,
+      "exitCode": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 19,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 20,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 21,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 22,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 23,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 24,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 25,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 26,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 27,
+      "entryCode": 2,
+      "exitCode": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 28,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 29,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 30,
+      "entryCode": 2,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 31,
+      "entryCode": 0,
+      "exitCode": 1,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 32,
+      "entryCode": 2,
+      "exitCode": 1,
+      "encoding": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 33,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 34,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 35,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 36,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 37,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 38,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 39,
+      "entryCode": 1,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 40,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 41,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 42,
+      "entryCode": 3,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 43,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 44,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 45,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 46,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 47,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 48,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 49,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 50,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 51,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 52,
+      "entryCode": 4,
+      "exitCode": 3,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 53,
+      "entryCode": 2,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 54,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 55,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 56,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 57,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 58,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 59,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 60,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 61,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 62,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 63,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 64,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 65,
+      "entryCode": 1,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 66,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 67,
+      "entryCode": 3,
+      "exitCode": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 68,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 69,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 70,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 71,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 72,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 73,
+      "entryCode": 4,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 74,
+      "entryCode": 2,
+      "exitCode": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 75,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 76,
+      "entryCode": 4,
+      "exitCode": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 77,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 78,
+      "entryCode": 3,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 79,
+      "entryCode": 1,
+      "exitCode": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 80,
+      "entryCode": 3,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 81,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 82,
+      "entryCode": 4,
+      "exitCode": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 83,
       "entryCode": 2,
       "exitCode": 2,
       "encoding": [
@@ -257,7 +1345,231 @@
       ]
     },
     {
-      "id": 16,
+      "id": 84,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 85,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 86,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 87,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 88,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 89,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 90,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 91,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 92,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 93,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 94,
+      "entryCode": 0,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 95,
+      "entryCode": 2,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 96,
+      "entryCode": 4,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 97,
+      "entryCode": 0,
+      "exitCode": 2,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 98,
       "entryCode": 2,
       "exitCode": 2,
       "encoding": [
@@ -273,7 +1585,7 @@
       ]
     },
     {
-      "id": 17,
+      "id": 99,
       "entryCode": 4,
       "exitCode": 2,
       "encoding": [
@@ -289,7 +1601,55 @@
       ]
     },
     {
-      "id": 18,
+      "id": 100,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 101,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 102,
+      "entryCode": 3,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 103,
       "entryCode": 3,
       "exitCode": 2,
       "encoding": [
@@ -305,7 +1665,55 @@
       ]
     },
     {
-      "id": 19,
+      "id": 104,
+      "entryCode": 1,
+      "exitCode": 0,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 105,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 106,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 107,
       "entryCode": 4,
       "exitCode": 4,
       "encoding": [
@@ -321,7 +1729,23 @@
       ]
     },
     {
-      "id": 20,
+      "id": 108,
+      "entryCode": 0,
+      "exitCode": 4,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 109,
       "entryCode": 2,
       "exitCode": 4,
       "encoding": [
@@ -337,7 +1761,7 @@
       ]
     },
     {
-      "id": 21,
+      "id": 110,
       "entryCode": 4,
       "exitCode": 4,
       "encoding": [
@@ -353,7 +1777,7 @@
       ]
     },
     {
-      "id": 22,
+      "id": 111,
       "entryCode": 3,
       "exitCode": 4,
       "encoding": [
@@ -369,7 +1793,7 @@
       ]
     },
     {
-      "id": 23,
+      "id": 112,
       "entryCode": 3,
       "exitCode": 4,
       "encoding": [
@@ -385,7 +1809,7 @@
       ]
     },
     {
-      "id": 24,
+      "id": 113,
       "entryCode": 1,
       "exitCode": 4,
       "encoding": [
@@ -401,7 +1825,39 @@
       ]
     },
     {
-      "id": 25,
+      "id": 114,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 115,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 116,
       "entryCode": 4,
       "exitCode": 3,
       "encoding": [
@@ -417,7 +1873,23 @@
       ]
     },
     {
-      "id": 26,
+      "id": 117,
+      "entryCode": 0,
+      "exitCode": 3,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 118,
       "entryCode": 2,
       "exitCode": 3,
       "encoding": [
@@ -433,7 +1905,7 @@
       ]
     },
     {
-      "id": 27,
+      "id": 119,
       "entryCode": 4,
       "exitCode": 3,
       "encoding": [
@@ -449,7 +1921,7 @@
       ]
     },
     {
-      "id": 28,
+      "id": 120,
       "entryCode": 3,
       "exitCode": 3,
       "encoding": [
@@ -465,7 +1937,7 @@
       ]
     },
     {
-      "id": 29,
+      "id": 121,
       "entryCode": 3,
       "exitCode": 3,
       "encoding": [
@@ -481,7 +1953,7 @@
       ]
     },
     {
-      "id": 30,
+      "id": 122,
       "entryCode": 1,
       "exitCode": 3,
       "encoding": [
@@ -497,7 +1969,23 @@
       ]
     },
     {
-      "id": 31,
+      "id": 123,
+      "entryCode": 0,
+      "exitCode": 1,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 124,
       "entryCode": 4,
       "exitCode": 1,
       "encoding": [
@@ -513,7 +2001,7 @@
       ]
     },
     {
-      "id": 32,
+      "id": 125,
       "entryCode": 3,
       "exitCode": 1,
       "encoding": [
@@ -529,7 +2017,7 @@
       ]
     },
     {
-      "id": 33,
+      "id": 126,
       "entryCode": 1,
       "exitCode": 1,
       "encoding": [
@@ -2932,19 +4420,21 @@
     ]
   ],
   "statistics": {
-    "totalValidGroups": 34,
+    "totalValidGroups": 127,
     "entryCodes": [
+      0,
       2,
-      3,
       4,
+      3,
       1
     ],
     "exitCodes": [
+      0,
       2,
       4,
       3,
       1
     ]
   },
-  "timestamp": "2025-08-07T12:18:53.244Z"
+  "timestamp": "2025-08-07T12:27:06.279Z"
 }

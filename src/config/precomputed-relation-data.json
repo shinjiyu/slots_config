@@ -4,54 +4,54 @@
       "id": 0,
       "encoding": [
         true,
-        true,
         false,
-        true,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
         true,
-        true,
+        false,
         false
       ],
       "exitBits": [
         true,
-        true,
+        false,
         false
       ],
-      "entryPattern": 2,
-      "exitPattern": 2
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 1,
       "encoding": [
-        true,
         false,
         true,
-        true,
         false,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
         true,
-        true,
+        false,
         false
       ],
       "exitBits": [
-        true,
         false,
-        true
+        true,
+        false
       ],
       "entryPattern": 0,
       "exitPattern": 0
@@ -59,21 +59,105 @@
     {
       "id": 2,
       "encoding": [
-        false,
         true,
         true,
         false,
-        true,
-        true,
+        false,
+        false,
+        false,
         false,
         false,
         false
       ],
-      "entryCode": 2,
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        false,
+        false
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 3,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        false
+      ],
+      "exitBits": [
+        false,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 4,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        false,
+        false
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 5,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
       "exitCode": 3,
       "entryBits": [
         true,
-        true,
+        false,
         false
       ],
       "exitBits": [
@@ -82,228 +166,144 @@
         true
       ],
       "entryPattern": 0,
-      "exitPattern": 0
-    },
-    {
-      "id": 3,
-      "encoding": [
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false,
-        false,
-        false
-      ],
-      "entryCode": 2,
-      "exitCode": 1,
-      "entryBits": [
-        true,
-        true,
-        false
-      ],
-      "exitBits": [
-        true,
-        true,
-        true
-      ],
-      "entryPattern": 2,
-      "exitPattern": 2
-    },
-    {
-      "id": 4,
-      "encoding": [
-        false,
-        true,
-        true,
-        true,
-        false,
-        false,
-        true,
-        false,
-        false
-      ],
-      "entryCode": 3,
-      "exitCode": 3,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
-      "exitBits": [
-        true,
-        true,
-        true
-      ],
-      "entryPattern": 3,
       "exitPattern": 3
-    },
-    {
-      "id": 5,
-      "encoding": [
-        true,
-        false,
-        false,
-        false,
-        true,
-        true,
-        true,
-        false,
-        false
-      ],
-      "entryCode": 4,
-      "exitCode": 3,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
-      "exitBits": [
-        true,
-        true,
-        true
-      ],
-      "entryPattern": 3,
-      "exitPattern": 4
     },
     {
       "id": 6,
       "encoding": [
+        true,
+        true,
+        true,
         false,
-        true,
-        true,
         false,
-        true,
-        true,
-        true,
+        false,
+        false,
         false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 3,
+      "entryCode": 0,
+      "exitCode": 1,
       "entryBits": [
         true,
-        true,
-        true
+        false,
+        false
       ],
       "exitBits": [
         true,
         true,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 2
+      "entryPattern": 0,
+      "exitPattern": 3
     },
     {
       "id": 7,
       "encoding": [
-        true,
+        false,
+        false,
         false,
         true,
         false,
-        true,
         false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
         false,
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 4,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
       "exitBits": [
         true,
-        true,
-        true
+        false,
+        false
       ],
-      "entryPattern": 4,
-      "exitPattern": 3
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 8,
       "encoding": [
+        true,
+        false,
         false,
         true,
         false,
-        true,
         false,
-        true,
         false,
-        true,
+        false,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 4,
+      "entryCode": 2,
+      "exitCode": 0,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
         true,
-        true,
-        true
+        false,
+        false
       ],
-      "entryPattern": 4,
-      "exitPattern": 4
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 9,
       "encoding": [
-        true,
-        false,
-        true,
-        true,
         false,
         true,
         false,
         true,
+        false,
+        false,
+        false,
+        false,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
         true,
         true,
-        true
+        false
       ],
-      "entryPattern": 4,
-      "exitPattern": 2
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 10,
       "encoding": [
+        false,
+        false,
         true,
         true,
         false,
         false,
         false,
         false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
         true,
         true,
         false
-      ],
-      "entryCode": 4,
-      "exitCode": 2,
-      "entryBits": [
-        true,
-        false,
-        true
       ],
       "exitBits": [
         true,
-        true,
-        false
+        false,
+        true
       ],
       "entryPattern": 0,
       "exitPattern": 0
@@ -312,21 +312,77 @@
       "id": 11,
       "encoding": [
         false,
-        false,
-        false,
         true,
         true,
+        true,
         false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
         true,
         true,
         false
       ],
-      "entryCode": 3,
-      "exitCode": 2,
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 12,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
         false,
         true,
-        true
+        false
+      ],
+      "exitBits": [
+        false,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 13,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        false
       ],
       "exitBits": [
         true,
@@ -337,88 +393,32 @@
       "exitPattern": 0
     },
     {
-      "id": 12,
-      "encoding": [
-        true,
-        true,
-        false,
-        true,
-        true,
-        false,
-        true,
-        true,
-        false
-      ],
-      "entryCode": 1,
-      "exitCode": 2,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
-      "exitBits": [
-        true,
-        true,
-        false
-      ],
-      "entryPattern": 2,
-      "exitPattern": 2
-    },
-    {
-      "id": 13,
-      "encoding": [
-        false,
-        false,
-        true,
-        true,
-        true,
-        false,
-        true,
-        true,
-        false
-      ],
-      "entryCode": 3,
-      "exitCode": 2,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
-      "exitBits": [
-        true,
-        true,
-        true
-      ],
-      "entryPattern": 2,
-      "exitPattern": 3
-    },
-    {
       "id": 14,
       "encoding": [
+        false,
         true,
+        false,
+        false,
         true,
         false,
         false,
         false,
-        true,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
         true,
         true,
         false
       ],
-      "entryCode": 4,
-      "exitCode": 2,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
       "exitBits": [
+        false,
         true,
-        true,
-        true
+        false
       ],
-      "entryPattern": 2,
-      "exitPattern": 4
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 15,
@@ -427,82 +427,82 @@
         false,
         true,
         false,
-        false,
         true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
         true,
         true,
         false
       ],
-      "entryCode": 2,
-      "exitCode": 2,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
       "exitBits": [
-        true,
+        false,
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 2
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 16,
       "encoding": [
         true,
-        true,
         false,
         true,
+        false,
         true,
         false,
         false,
         false,
-        true
+        false
       ],
-      "entryCode": 2,
-      "exitCode": 2,
+      "entryCode": 0,
+      "exitCode": 4,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
         true,
         true,
         true
       ],
-      "entryPattern": 2,
-      "exitPattern": 2
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 17,
       "encoding": [
         false,
         false,
-        true,
+        false,
         true,
         true,
         false,
         false,
         false,
-        true
+        false
       ],
-      "entryCode": 4,
+      "entryCode": 0,
       "exitCode": 2,
       "entryBits": [
+        false,
         true,
-        true,
-        true
+        false
       ],
       "exitBits": [
         true,
         true,
-        true
+        false
       ],
-      "entryPattern": 2,
-      "exitPattern": 4
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 18,
@@ -510,19 +510,47 @@
         true,
         true,
         false,
-        false,
-        false,
+        true,
         true,
         false,
         false,
-        true
+        false,
+        false
       ],
-      "entryCode": 3,
+      "entryCode": 2,
       "exitCode": 2,
       "entryBits": [
         true,
         true,
-        true
+        false
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 2,
+      "exitPattern": 2
+    },
+    {
+      "id": 19,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        false
       ],
       "exitBits": [
         true,
@@ -530,115 +558,87 @@
         true
       ],
       "entryPattern": 2,
-      "exitPattern": 3
-    },
-    {
-      "id": 19,
-      "encoding": [
-        true,
-        false,
-        true,
-        false,
-        false,
-        false,
-        true,
-        false,
-        true
-      ],
-      "entryCode": 4,
-      "exitCode": 4,
-      "entryBits": [
-        true,
-        false,
-        true
-      ],
-      "exitBits": [
-        true,
-        false,
-        true
-      ],
-      "entryPattern": 4,
-      "exitPattern": 4
+      "exitPattern": 0
     },
     {
       "id": 20,
       "encoding": [
         false,
-        true,
+        false,
+        false,
         false,
         false,
         true,
         false,
-        true,
         false,
-        true
+        false
       ],
-      "entryCode": 2,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
+        false,
         true,
-        true,
-        true
+        false
       ],
       "exitBits": [
-        true,
-        true,
+        false,
+        false,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 2
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 21,
       "encoding": [
         true,
         false,
-        true,
+        false,
+        false,
         false,
         true,
         false,
-        true,
         false,
-        true
+        false
       ],
-      "entryCode": 4,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
         true,
-        true,
+        false,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 4
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 22,
       "encoding": [
         false,
+        true,
+        false,
         false,
         false,
         true,
         false,
-        true,
-        true,
         false,
-        true
+        false
       ],
-      "entryCode": 3,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 0,
       "entryBits": [
-        false,
         true,
-        true
+        true,
+        false
       ],
       "exitBits": [
-        true,
         false,
+        true,
         true
       ],
       "entryPattern": 0,
@@ -647,81 +647,109 @@
     {
       "id": 23,
       "encoding": [
-        false,
-        true,
-        false,
-        true,
-        false,
         true,
         true,
         false,
-        true
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
       ],
-      "entryCode": 3,
-      "exitCode": 4,
+      "entryCode": 0,
+      "exitCode": 2,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
         true,
         true,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 3
+      "entryPattern": 2,
+      "exitPattern": 0
     },
     {
       "id": 24,
       "encoding": [
-        true,
+        false,
         false,
         true,
-        true,
+        false,
         false,
         true,
-        true,
         false,
-        true
+        false,
+        false
       ],
-      "entryCode": 1,
-      "exitCode": 4,
+      "entryCode": 2,
+      "exitCode": 0,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
-        true,
+        false,
         false,
         true
       ],
-      "entryPattern": 4,
-      "exitPattern": 4
+      "entryPattern": 2,
+      "exitPattern": 0
     },
     {
       "id": 25,
       "encoding": [
         false,
-        true,
-        true,
-        false,
-        false,
         false,
         false,
         true,
-        true
+        false,
+        true,
+        false,
+        false,
+        false
       ],
-      "entryCode": 4,
-      "exitCode": 3,
+      "entryCode": 0,
+      "exitCode": 4,
       "entryBits": [
-        true,
         false,
-        true
+        true,
+        false
       ],
       "exitBits": [
+        true,
         false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 4
+    },
+    {
+      "id": 26,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        false
+      ],
+      "exitBits": [
+        true,
         true,
         true
       ],
@@ -729,60 +757,32 @@
       "exitPattern": 0
     },
     {
-      "id": 26,
-      "encoding": [
-        true,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        true,
-        true
-      ],
-      "entryCode": 2,
-      "exitCode": 3,
-      "entryBits": [
-        true,
-        true,
-        true
-      ],
-      "exitBits": [
-        true,
-        true,
-        true
-      ],
-      "entryPattern": 3,
-      "exitPattern": 2
-    },
-    {
       "id": 27,
       "encoding": [
+        true,
         false,
         true,
         true,
-        true,
-        false,
-        false,
         false,
         true,
-        true
+        false,
+        false,
+        false
       ],
-      "entryCode": 4,
-      "exitCode": 3,
+      "entryCode": 2,
+      "exitCode": 4,
       "entryBits": [
         true,
         true,
-        true
+        false
       ],
       "exitBits": [
         true,
-        true,
+        false,
         true
       ],
-      "entryPattern": 3,
-      "exitPattern": 4
+      "entryPattern": 0,
+      "exitPattern": 0
     },
     {
       "id": 28,
@@ -794,6 +794,2582 @@
         true,
         true,
         false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        false,
+        true,
+        false
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 29,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        false
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 30,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        false
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 31,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 1,
+      "entryBits": [
+        false,
+        true,
+        false
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 4
+    },
+    {
+      "id": 32,
+      "encoding": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 1,
+      "entryBits": [
+        true,
+        true,
+        false
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 2
+    },
+    {
+      "id": 33,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 34,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 35,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 36,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 37,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 38,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        false
+      ],
+      "entryPattern": 3,
+      "exitPattern": 0
+    },
+    {
+      "id": 39,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        false
+      ],
+      "entryPattern": 3,
+      "exitPattern": 0
+    },
+    {
+      "id": 40,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 41,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 42,
+      "encoding": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 3
+    },
+    {
+      "id": 43,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 44,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 45,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 2
+    },
+    {
+      "id": 46,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 47,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 48,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 4
+    },
+    {
+      "id": 49,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 50,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 51,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 0
+    },
+    {
+      "id": 52,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 4
+    },
+    {
+      "id": 53,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 2
+    },
+    {
+      "id": 54,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 55,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 56,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        false
+      ],
+      "entryPattern": 4,
+      "exitPattern": 0
+    },
+    {
+      "id": 57,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 58,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 0
+    },
+    {
+      "id": 59,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 60,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 2
+    },
+    {
+      "id": 61,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 62,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 63,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 64,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 65,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        false
+      ],
+      "entryPattern": 4,
+      "exitPattern": 0
+    },
+    {
+      "id": 66,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 3
+    },
+    {
+      "id": 67,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 3
+    },
+    {
+      "id": 68,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 69,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 70,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 71,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 72,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 73,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 4
+    },
+    {
+      "id": 74,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 2
+    },
+    {
+      "id": 75,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 2
+    },
+    {
+      "id": 76,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 77,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 78,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 2,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 79,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 1,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        false
+      ],
+      "entryPattern": 2,
+      "exitPattern": 2
+    },
+    {
+      "id": 80,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 3,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 3
+    },
+    {
+      "id": 81,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 82,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 4,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 4
+    },
+    {
+      "id": 83,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "entryCode": 2,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 2
+    },
+    {
+      "id": 84,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 85,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 86,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 87,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 88,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 89,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 90,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 91,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 92,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 4
+    },
+    {
+      "id": 93,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 94,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 95,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 2,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 96,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 97,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 2,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 98,
+      "encoding": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 2,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 2
+    },
+    {
+      "id": 99,
+      "encoding": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 4
+    },
+    {
+      "id": 100,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 101,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 102,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 3,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 3
+    },
+    {
+      "id": 103,
+      "encoding": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 3,
+      "exitCode": 2,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 3
+    },
+    {
+      "id": 104,
+      "encoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "entryCode": 1,
+      "exitCode": 0,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        false,
+        false,
+        true
+      ],
+      "entryPattern": 2,
+      "exitPattern": 0
+    },
+    {
+      "id": 105,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 106,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 0
+    },
+    {
+      "id": 107,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 4
+    },
+    {
+      "id": 108,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 4,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 109,
+      "encoding": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 2,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 2
+    },
+    {
+      "id": 110,
+      "encoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 4
+    },
+    {
+      "id": 111,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 3,
+      "exitCode": 4,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 112,
+      "encoding": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 3,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 3
+    },
+    {
+      "id": 113,
+      "encoding": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "entryCode": 1,
+      "exitCode": 4,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        false,
+        true
+      ],
+      "entryPattern": 4,
+      "exitPattern": 4
+    },
+    {
+      "id": 114,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 115,
+      "encoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 116,
+      "encoding": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        false,
+        true
+      ],
+      "exitBits": [
+        false,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 0
+    },
+    {
+      "id": 117,
+      "encoding": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 3,
+      "entryBits": [
+        false,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 0
+    },
+    {
+      "id": 118,
+      "encoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 2,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 2
+    },
+    {
+      "id": 119,
+      "encoding": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "entryCode": 4,
+      "exitCode": 3,
+      "entryBits": [
+        true,
+        true,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 3,
+      "exitPattern": 4
+    },
+    {
+      "id": 120,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
         true,
         true
       ],
@@ -813,7 +3389,7 @@
       "exitPattern": 3
     },
     {
-      "id": 29,
+      "id": 121,
       "encoding": [
         true,
         false,
@@ -841,7 +3417,7 @@
       "exitPattern": 3
     },
     {
-      "id": 30,
+      "id": 122,
       "encoding": [
         false,
         true,
@@ -869,7 +3445,35 @@
       "exitPattern": 3
     },
     {
-      "id": 31,
+      "id": 123,
+      "encoding": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "entryCode": 0,
+      "exitCode": 1,
+      "entryBits": [
+        false,
+        false,
+        true
+      ],
+      "exitBits": [
+        true,
+        true,
+        true
+      ],
+      "entryPattern": 0,
+      "exitPattern": 2
+    },
+    {
+      "id": 124,
       "encoding": [
         true,
         true,
@@ -897,7 +3501,7 @@
       "exitPattern": 4
     },
     {
-      "id": 32,
+      "id": 125,
       "encoding": [
         false,
         false,
@@ -925,7 +3529,7 @@
       "exitPattern": 3
     },
     {
-      "id": 33,
+      "id": 126,
       "encoding": [
         true,
         true,
@@ -3340,14 +5944,16 @@
     ]
   ],
   "statistics": {
-    "totalValidGroups": 34,
+    "totalValidGroups": 127,
     "entryCodes": [
+      0,
       2,
-      3,
       4,
+      3,
       1
     ],
     "exitCodes": [
+      0,
       2,
       4,
       3,
@@ -3636,5 +6242,5 @@
       "fiveConnectPattern": "34368135170"
     }
   ],
-  "timestamp": "2025-08-07T12:18:53.244Z"
+  "timestamp": "2025-08-07T12:27:06.279Z"
 }

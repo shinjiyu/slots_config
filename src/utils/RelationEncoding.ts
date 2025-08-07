@@ -106,7 +106,7 @@ export class RelationEncodingGenerator {
     let totalChecked = 0;
 
     // 遍历所有可能的9位编码
-    for (let encoding = 0; encoding < (1 << 9); encoding++) {
+    for (let encoding = 1; encoding < (1 << 9); encoding++) {
       totalChecked++;
       const bits = this.numberToBits(encoding, 9);
 
@@ -114,9 +114,7 @@ export class RelationEncodingGenerator {
       if (this.isValidConnectionEncoding(bits)) {
         const { entryBits, exitBits,entryCode, exitCode } = this.computeInterfaceStates(bits);
 
-        // 过滤掉空接口（至少要有一个连接）
-        if (entryCode > 0 && exitCode > 0) {
-          // 计算相等模式
+    // 计算相等模式
           const entryPattern = this.computeEqualityPattern(entryBits, bits, false);
           const exitPattern = this.computeEqualityPattern(exitBits, bits, true);
 
@@ -130,7 +128,6 @@ export class RelationEncodingGenerator {
             entryPattern,
             exitPattern
           });
-        }
       }
     }
 
