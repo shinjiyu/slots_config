@@ -33,7 +33,7 @@ class ColoringTest {
       // 从加载器分析结果中提取测试案例
       const testCases = this.extractTestCasesFromLoader(
         loaderAnalysis,
-        1 //loaderAnalysis.combinations.length
+        loaderAnalysis.combinations.length
       );
 
       if (testCases.length === 0) {
@@ -54,11 +54,13 @@ class ColoringTest {
           testCase,
           loaderAnalysis.paylines,
           i,
-          true
+          false
         );
-        results.push(result);
+        if(result.valid)
+        {
+          results.push(result);
+        }
 
-        console.log();
       }
 
       // 汇总结果
@@ -99,9 +101,9 @@ class ColoringTest {
         // 为矩阵及其列置换结果设计唯一表示法
         const matrixSignature = this.generateMatrixSignature(matrix);
         if (!signatures[matrixSignature]) {
-          signatures[matrixSignature] = [resultIndex];
+          signatures[matrixSignature] = [r.index];
         } else {
-          signatures[matrixSignature].push(resultIndex);
+          signatures[matrixSignature].push(r.index);
         }
       });
 
@@ -557,6 +559,11 @@ class ColoringTest {
     try {
       // 执行染色算法
       const result = performColoring(testCase.relationEncoding);
+
+      if(result.statistics.largestComponentSize > 8){
+        throw new Error(`结果中存在大于8的连通域！`);
+      }
+
       const endTime = Date.now();
       const duration = endTime - startTime;
 
