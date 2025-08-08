@@ -10,7 +10,7 @@
  */
 export function performColoring(relationEncoding) {
   if (!relationEncoding || relationEncoding.length !== 36) {
-    throw new Error('关系编码必须是长度为36的布尔数组');
+    throw new Error("关系编码必须是长度为36的布尔数组");
   }
 
   // 验证传递性
@@ -18,15 +18,15 @@ export function performColoring(relationEncoding) {
   if (!isValid) {
     return {
       valid: false,
-      error: '关系编码违反传递性约束',
+      error: "关系编码违反传递性约束",
       components: [],
-      statistics: null
+      statistics: null,
     };
   }
 
   // 执行连通域分析
   const components = analyzeConnectedComponents(relationEncoding);
-  
+
   // 计算统计信息
   const statistics = calculateStatistics(components);
 
@@ -34,7 +34,7 @@ export function performColoring(relationEncoding) {
     valid: true,
     error: null,
     components,
-    statistics
+    statistics,
   };
 }
 
@@ -44,22 +44,28 @@ export function performColoring(relationEncoding) {
  * @returns {ConnectedComponent[]} 连通域列表
  */
 function analyzeConnectedComponents(relationEncoding) {
-  const visited = Array(3).fill(null).map(() => Array(5).fill(false));
+  const visited = Array(3)
+    .fill(null)
+    .map(() => Array(5).fill(false));
   const components = [];
   let componentId = 0;
-  
+
   // 遍历每个格子作为连通域的起点
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 5; col++) {
       if (!visited[row][col]) {
         const component = exploreComponent(
-          row, col, relationEncoding, visited, componentId++
+          row,
+          col,
+          relationEncoding,
+          visited,
+          componentId++
         );
         components.push(component);
       }
     }
   }
-  
+
   return components;
 }
 
@@ -72,18 +78,24 @@ function analyzeConnectedComponents(relationEncoding) {
  * @param {number} componentId - 连通域ID
  * @returns {ConnectedComponent} 连通域对象
  */
-function exploreComponent(startRow, startCol, relationEncoding, visited, componentId) {
+function exploreComponent(
+  startRow,
+  startCol,
+  relationEncoding,
+  visited,
+  componentId
+) {
   const positions = [];
   const stack = [{ row: startRow, col: startCol }];
-  
+
   while (stack.length > 0) {
     const current = stack.pop();
     const { row, col } = current;
-    
+
     if (visited[row][col]) continue;
     visited[row][col] = true;
     positions.push({ row, col });
-    
+
     // 检查相邻格子的连通性
     const neighbors = getConnectedNeighbors(current, relationEncoding);
     for (const neighbor of neighbors) {
@@ -92,11 +104,11 @@ function exploreComponent(startRow, startCol, relationEncoding, visited, compone
       }
     }
   }
-  
+
   return {
     id: componentId,
     positions,
-    size: positions.length
+    size: positions.length,
   };
 }
 
@@ -109,23 +121,25 @@ function exploreComponent(startRow, startCol, relationEncoding, visited, compone
 function getConnectedNeighbors(position, relationEncoding) {
   const neighbors = [];
   const { row, col } = position;
-  
+
   // 检查所有可能的连接位置（包括对角连接）
   for (let targetRow = 0; targetRow < 3; targetRow++) {
     for (let targetCol = 0; targetCol < 5; targetCol++) {
       if (targetRow === row && targetCol === col) continue; // 跳过自己
-      
+
       // 检查是否有连接
       const hasConnection = checkConnectionBetweenPositions(
-        position, { row: targetRow, col: targetCol }, relationEncoding
+        position,
+        { row: targetRow, col: targetCol },
+        relationEncoding
       );
-      
+
       if (hasConnection) {
         neighbors.push({ row: targetRow, col: targetCol });
       }
     }
   }
-  
+
   return neighbors;
 }
 
@@ -140,7 +154,7 @@ function checkConnectionBetweenPositions(pos1, pos2, relationEncoding) {
   // 只检查相邻列之间的连接
   const colDiff = Math.abs(pos1.col - pos2.col);
   if (colDiff !== 1) return false;
-  
+
   // 确定连接方向
   let fromPos, toPos;
   if (pos1.col < pos2.col) {
@@ -150,12 +164,12 @@ function checkConnectionBetweenPositions(pos1, pos2, relationEncoding) {
     fromPos = pos2;
     toPos = pos1;
   }
-  
+
   // 计算在关系编码中的位置
   const groupIndex = fromPos.col; // 连接组索引 (0,1,2,3)
   const bitIndex = fromPos.row * 3 + toPos.row; // 在9位编码中的位置
   const globalBitIndex = groupIndex * 9 + bitIndex;
-  
+
   return relationEncoding[globalBitIndex];
 }
 
@@ -180,12 +194,12 @@ function validateTransitivity(relationEncoding) {
   for (let group = 0; group < 4; group++) {
     const groupStart = group * 9;
     const groupEncoding = relationEncoding.slice(groupStart, groupStart + 9);
-    
+
     if (!checkGroupTransitivity(groupEncoding)) {
       return false;
     }
   }
-  
+
   return true;
 }
 
@@ -197,7 +211,7 @@ function validateTransitivity(relationEncoding) {
 function checkGroupTransitivity(groupEncoding) {
   // 使用Union-Find检查传递性
   const uf = new UnionFind(6); // 3个入口位置 + 3个出口位置
-  
+
   // 建立连接关系
   for (let i = 0; i < 9; i++) {
     if (groupEncoding[i]) {
@@ -206,7 +220,7 @@ function checkGroupTransitivity(groupEncoding) {
       uf.union(fromRow, toRow + 3); // 出口位置偏移3
     }
   }
-  
+
   // 检查是否存在冲突
   return !uf.hasConflict();
 }
@@ -218,17 +232,18 @@ function checkGroupTransitivity(groupEncoding) {
  */
 function calculateStatistics(components) {
   const totalComponents = components.length;
-  const singleCellComponents = components.filter(c => c.size === 1).length;
+  const singleCellComponents = components.filter((c) => c.size === 1).length;
   const multiCellComponents = totalComponents - singleCellComponents;
-  const largestComponentSize = Math.max(...components.map(c => c.size));
-  const averageComponentSize = components.reduce((sum, c) => sum + c.size, 0) / totalComponents;
-  
+  const largestComponentSize = Math.max(...components.map((c) => c.size));
+  const averageComponentSize =
+    components.reduce((sum, c) => sum + c.size, 0) / totalComponents;
+
   return {
     totalComponents,
     singleCellComponents,
     multiCellComponents,
     largestComponentSize,
-    averageComponentSize: parseFloat(averageComponentSize.toFixed(2))
+    averageComponentSize: parseFloat(averageComponentSize.toFixed(2)),
   };
 }
 
@@ -238,34 +253,36 @@ function calculateStatistics(components) {
  * @returns {string} 可视化字符串
  */
 export function visualizeComponents(components) {
-  const grid = Array(3).fill(null).map(() => Array(5).fill('.'));
-  
+  const grid = Array(3)
+    .fill(null)
+    .map(() => Array(5).fill("."));
+
   // 为每个连通域分配字符标识
-  const componentChars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  
+  const componentChars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
   for (let i = 0; i < components.length; i++) {
     const component = components[i];
     const char = componentChars[i % componentChars.length];
-    
+
     for (const pos of component.positions) {
       grid[pos.row][pos.col] = char;
     }
   }
-  
+
   // 生成可视化字符串
-  let visualization = '连通域可视化 (3x5网格):\n';
-  visualization += '┌─────────────┐\n';
-  
+  let visualization = "连通域可视化 (3x5网格):\n";
+  visualization += "┌─────────────┐\n";
+
   for (let row = 0; row < 3; row++) {
-    visualization += '│ ';
+    visualization += "│ ";
     for (let col = 0; col < 5; col++) {
-      visualization += grid[row][col] + ' ';
+      visualization += grid[row][col] + " ";
     }
-    visualization += '│\n';
+    visualization += "│\n";
   }
-  
-  visualization += '└─────────────┘\n';
-  
+
+  visualization += "└─────────────┘\n";
+
   return visualization;
 }
 
@@ -290,9 +307,9 @@ class UnionFind {
   union(x, y) {
     const rootX = this.find(x);
     const rootY = this.find(y);
-    
+
     if (rootX === rootY) return true;
-    
+
     // 按秩合并
     if (this.rank[rootX] < this.rank[rootY]) {
       this.parent[rootX] = rootY;
@@ -302,7 +319,7 @@ class UnionFind {
       this.parent[rootY] = rootX;
       this.rank[rootX]++;
     }
-    
+
     return true;
   }
 

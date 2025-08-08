@@ -1,0 +1,2703 @@
+[
+  {
+    "testCase": {
+      "id": 276157,
+      "groups": [
+        69,
+        49,
+        19,
+        95
+      ],
+      "relationEncoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            },
+            {
+              "row": 1,
+              "col": 3
+            },
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 3
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 2
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          6,
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10,
+          10
+        ]
+      ],
+      "componentMatches": [],
+      "pattern": {
+        "patternId": "",
+        "features": []
+      },
+      "stats": {
+        "totalMatches": 0,
+        "totalComponents": 11,
+        "uniqueComponentsMatched": 0
+      }
+    },
+    "timeSpent": 1
+  },
+  {
+    "testCase": {
+      "id": 153971,
+      "groups": [
+        49,
+        26,
+        107,
+        116
+      ],
+      "relationEncoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [
+        {
+          "paylineId": 31,
+          "lineName": "Line 31",
+          "length": 5,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 1,
+              "col": 1
+            },
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "componentId": -1,
+          "componentSize": 0
+        }
+      ],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 11,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 3
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          1,
+          2,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          11,
+          11
+        ]
+      ],
+      "componentMatches": [
+        {
+          "componentId": -1,
+          "matches": [
+            {
+              "paylineId": 31,
+              "lineName": "Line 31",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 0,
+                  "col": 0
+                },
+                {
+                  "row": 1,
+                  "col": 1
+                },
+                {
+                  "row": 2,
+                  "col": 2
+                },
+                {
+                  "row": 2,
+                  "col": 3
+                },
+                {
+                  "row": 1,
+                  "col": 4
+                }
+              ],
+              "componentId": -1,
+              "componentSize": 0
+            }
+          ],
+          "maxLength": 5
+        }
+      ],
+      "pattern": {
+        "patternId": "5c1l",
+        "features": [
+          {
+            "length": 5,
+            "paylineCount": 1,
+            "componentId": -1
+          }
+        ]
+      },
+      "stats": {
+        "totalMatches": 1,
+        "totalComponents": 12,
+        "uniqueComponentsMatched": 1
+      }
+    },
+    "timeSpent": 1
+  },
+  {
+    "testCase": {
+      "id": 21841,
+      "groups": [
+        13,
+        16,
+        88,
+        123
+      ],
+      "relationEncoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [
+        {
+          "paylineId": 37,
+          "lineName": "Line 37",
+          "length": 5,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "componentId": -1,
+          "componentSize": 0
+        }
+      ],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            }
+          ],
+          "size": 3
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            },
+            {
+              "row": 1,
+              "col": 1
+            },
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 3
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 3
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8,
+          8,
+          8
+        ]
+      ],
+      "componentMatches": [
+        {
+          "componentId": -1,
+          "matches": [
+            {
+              "paylineId": 37,
+              "lineName": "Line 37",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 0,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 2,
+                  "col": 2
+                },
+                {
+                  "row": 2,
+                  "col": 3
+                },
+                {
+                  "row": 2,
+                  "col": 4
+                }
+              ],
+              "componentId": -1,
+              "componentSize": 0
+            }
+          ],
+          "maxLength": 5
+        }
+      ],
+      "pattern": {
+        "patternId": "5c1l",
+        "features": [
+          {
+            "length": 5,
+            "paylineCount": 1,
+            "componentId": -1
+          }
+        ]
+      },
+      "stats": {
+        "totalMatches": 1,
+        "totalComponents": 9,
+        "uniqueComponentsMatched": 1
+      }
+    },
+    "timeSpent": 0
+  },
+  {
+    "testCase": {
+      "id": 341261,
+      "groups": [
+        85,
+        4,
+        124,
+        126
+      ],
+      "relationEncoding": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [
+        {
+          "paylineId": 2,
+          "lineName": "Line 2",
+          "length": 5,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "componentId": 0,
+          "componentSize": 5
+        },
+        {
+          "paylineId": 20,
+          "lineName": "Line 20",
+          "length": 5,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "componentId": -1,
+          "componentSize": 0
+        },
+        {
+          "paylineId": 37,
+          "lineName": "Line 37",
+          "length": 5,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "componentId": -1,
+          "componentSize": 0
+        }
+      ],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 5
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            },
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            },
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            },
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 3
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      ],
+      "componentMatches": [
+        {
+          "componentId": 0,
+          "matches": [
+            {
+              "paylineId": 2,
+              "lineName": "Line 2",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 0,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 0,
+                  "col": 2
+                },
+                {
+                  "row": 0,
+                  "col": 3
+                },
+                {
+                  "row": 0,
+                  "col": 4
+                }
+              ],
+              "componentId": 0,
+              "componentSize": 5
+            }
+          ],
+          "maxLength": 5
+        },
+        {
+          "componentId": -1,
+          "matches": [
+            {
+              "paylineId": 20,
+              "lineName": "Line 20",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 0,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 2,
+                  "col": 2
+                },
+                {
+                  "row": 0,
+                  "col": 3
+                },
+                {
+                  "row": 0,
+                  "col": 4
+                }
+              ],
+              "componentId": -1,
+              "componentSize": 0
+            },
+            {
+              "paylineId": 37,
+              "lineName": "Line 37",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 0,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 2,
+                  "col": 2
+                },
+                {
+                  "row": 2,
+                  "col": 3
+                },
+                {
+                  "row": 2,
+                  "col": 4
+                }
+              ],
+              "componentId": -1,
+              "componentSize": 0
+            }
+          ],
+          "maxLength": 5
+        }
+      ],
+      "pattern": {
+        "patternId": "5c2l_5c1l",
+        "features": [
+          {
+            "length": 5,
+            "paylineCount": 2,
+            "componentId": -1
+          },
+          {
+            "length": 5,
+            "paylineCount": 1,
+            "componentId": 0
+          }
+        ]
+      },
+      "stats": {
+        "totalMatches": 3,
+        "totalComponents": 7,
+        "uniqueComponentsMatched": 2
+      }
+    },
+    "timeSpent": 0
+  },
+  {
+    "testCase": {
+      "id": 165956,
+      "groups": [
+        49,
+        86,
+        33,
+        3
+      ],
+      "relationEncoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 0,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 11,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            },
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 12,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 13,
+          "positions": [
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 1
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          11,
+          12,
+          13
+        ]
+      ],
+      "componentMatches": [],
+      "pattern": {
+        "patternId": "",
+        "features": []
+      },
+      "stats": {
+        "totalMatches": 0,
+        "totalComponents": 14,
+        "uniqueComponentsMatched": 0
+      }
+    },
+    "timeSpent": 0
+  },
+  {
+    "testCase": {
+      "id": 361844,
+      "groups": [
+        90,
+        0,
+        6,
+        113
+      ],
+      "relationEncoding": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "zeroCount": 1
+    },
+    "matchResult": {
+      "matches": [
+        {
+          "paylineId": 2,
+          "lineName": "Line 2",
+          "length": 5,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "componentId": 0,
+          "componentSize": 5
+        }
+      ],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 5
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            },
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 2
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          6,
+          7,
+          8,
+          8
+        ]
+      ],
+      "componentMatches": [
+        {
+          "componentId": 0,
+          "matches": [
+            {
+              "paylineId": 2,
+              "lineName": "Line 2",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 0,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 0,
+                  "col": 2
+                },
+                {
+                  "row": 0,
+                  "col": 3
+                },
+                {
+                  "row": 0,
+                  "col": 4
+                }
+              ],
+              "componentId": 0,
+              "componentSize": 5
+            }
+          ],
+          "maxLength": 5
+        }
+      ],
+      "pattern": {
+        "patternId": "5c1l",
+        "features": [
+          {
+            "length": 5,
+            "paylineCount": 1,
+            "componentId": 0
+          }
+        ]
+      },
+      "stats": {
+        "totalMatches": 1,
+        "totalComponents": 9,
+        "uniqueComponentsMatched": 1
+      }
+    },
+    "timeSpent": 0
+  },
+  {
+    "testCase": {
+      "id": 418571,
+      "groups": [
+        94,
+        91,
+        49,
+        36
+      ],
+      "relationEncoding": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            },
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            },
+            {
+              "row": 2,
+              "col": 1
+            },
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 3
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 1
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          8,
+          8,
+          9,
+          10
+        ]
+      ],
+      "componentMatches": [],
+      "pattern": {
+        "patternId": "",
+        "features": []
+      },
+      "stats": {
+        "totalMatches": 0,
+        "totalComponents": 11,
+        "uniqueComponentsMatched": 0
+      }
+    },
+    "timeSpent": 1
+  },
+  {
+    "testCase": {
+      "id": 31821,
+      "groups": [
+        16,
+        70,
+        59,
+        23
+      ],
+      "relationEncoding": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            },
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 2
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 11,
+          "positions": [
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 1
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "componentMatches": [],
+      "pattern": {
+        "patternId": "",
+        "features": []
+      },
+      "stats": {
+        "totalMatches": 0,
+        "totalComponents": 12,
+        "uniqueComponentsMatched": 0
+      }
+    },
+    "timeSpent": 0
+  },
+  {
+    "testCase": {
+      "id": 73390,
+      "groups": [
+        35,
+        23,
+        60,
+        3
+      ],
+      "relationEncoding": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [
+        {
+          "paylineId": 19,
+          "lineName": "Line 19",
+          "length": 5,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "componentId": -1,
+          "componentSize": 0
+        },
+        {
+          "paylineId": 29,
+          "lineName": "Line 29",
+          "length": 5,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            },
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 1,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "componentId": -1,
+          "componentSize": 0
+        }
+      ],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 1
+            },
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            }
+          ],
+          "size": 3
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 11,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 12,
+          "positions": [
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 1
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "componentMatches": [
+        {
+          "componentId": -1,
+          "matches": [
+            {
+              "paylineId": 19,
+              "lineName": "Line 19",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 2,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 0,
+                  "col": 2
+                },
+                {
+                  "row": 0,
+                  "col": 3
+                },
+                {
+                  "row": 2,
+                  "col": 4
+                }
+              ],
+              "componentId": -1,
+              "componentSize": 0
+            },
+            {
+              "paylineId": 29,
+              "lineName": "Line 29",
+              "length": 5,
+              "positions": [
+                {
+                  "row": 2,
+                  "col": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1
+                },
+                {
+                  "row": 1,
+                  "col": 2
+                },
+                {
+                  "row": 0,
+                  "col": 3
+                },
+                {
+                  "row": 2,
+                  "col": 4
+                }
+              ],
+              "componentId": -1,
+              "componentSize": 0
+            }
+          ],
+          "maxLength": 5
+        }
+      ],
+      "pattern": {
+        "patternId": "5c2l",
+        "features": [
+          {
+            "length": 5,
+            "paylineCount": 2,
+            "componentId": -1
+          }
+        ]
+      },
+      "stats": {
+        "totalMatches": 2,
+        "totalComponents": 13,
+        "uniqueComponentsMatched": 1
+      }
+    },
+    "timeSpent": 0
+  },
+  {
+    "testCase": {
+      "id": 316569,
+      "groups": [
+        77,
+        50,
+        2,
+        8
+      ],
+      "relationEncoding": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "zeroCount": 0
+    },
+    "matchResult": {
+      "matches": [],
+      "components": [
+        {
+          "id": 0,
+          "positions": [
+            {
+              "row": 0,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 1,
+          "positions": [
+            {
+              "row": 0,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 2,
+          "positions": [
+            {
+              "row": 0,
+              "col": 2
+            },
+            {
+              "row": 0,
+              "col": 3
+            },
+            {
+              "row": 0,
+              "col": 4
+            }
+          ],
+          "size": 3
+        },
+        {
+          "id": 3,
+          "positions": [
+            {
+              "row": 1,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 4,
+          "positions": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 5,
+          "positions": [
+            {
+              "row": 1,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 6,
+          "positions": [
+            {
+              "row": 1,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 7,
+          "positions": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 8,
+          "positions": [
+            {
+              "row": 2,
+              "col": 0
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 9,
+          "positions": [
+            {
+              "row": 2,
+              "col": 1
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 10,
+          "positions": [
+            {
+              "row": 2,
+              "col": 2
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 11,
+          "positions": [
+            {
+              "row": 2,
+              "col": 3
+            }
+          ],
+          "size": 1
+        },
+        {
+          "id": 12,
+          "positions": [
+            {
+              "row": 2,
+              "col": 4
+            }
+          ],
+          "size": 1
+        }
+      ],
+      "componentGrid": [
+        [
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "componentMatches": [],
+      "pattern": {
+        "patternId": "",
+        "features": []
+      },
+      "stats": {
+        "totalMatches": 0,
+        "totalComponents": 13,
+        "uniqueComponentsMatched": 0
+      }
+    },
+    "timeSpent": 0
+  }
+]
