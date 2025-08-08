@@ -99,7 +99,10 @@ class ColoringTest {
         // 为矩阵及其列置换结果设计唯一表示法
         const matrixSignature = this.generateMatrixSignature(matrix);
         if (!signatures[matrixSignature]) {
-          signatures[matrixSignature] = 1;
+          signatures[matrixSignature] = [resultIndex];
+        }
+        else {
+          signatures[matrixSignature].push(resultIndex);
         }
       });
 
@@ -155,7 +158,7 @@ class ColoringTest {
       );
 
       // 将置换后的矩阵转换为字符串
-      const matrixStr = permutedMatrix.map((row) => row.join(",")).join("|");
+      const matrixStr = JSON.stringify(permutedMatrix);
       return matrixStr;
     });
 
