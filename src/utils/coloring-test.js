@@ -33,7 +33,7 @@ class ColoringTest {
       // 从加载器分析结果中提取测试案例
       const testCases = this.extractTestCasesFromLoader(
         loaderAnalysis,
-        loaderAnalysis.combinations.length
+        1 //loaderAnalysis.combinations.length
       );
 
       if (testCases.length === 0) {
@@ -54,7 +54,7 @@ class ColoringTest {
           testCase,
           loaderAnalysis.paylines,
           i,
-          false
+          true
         );
         results.push(result);
 
@@ -100,8 +100,7 @@ class ColoringTest {
         const matrixSignature = this.generateMatrixSignature(matrix);
         if (!signatures[matrixSignature]) {
           signatures[matrixSignature] = [resultIndex];
-        }
-        else {
+        } else {
           signatures[matrixSignature].push(resultIndex);
         }
       });

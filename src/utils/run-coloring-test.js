@@ -127,6 +127,7 @@ async function runColoringTest() {
     if (CONFIG.useLoader && loaderAnalysis) {
       // 使用组合加载器进行测试
       await test.runTestWithLoader(loaderAnalysis, CONFIG.testCount);
+      //await test.runTestWithLoader(loaderAnalysis, 1);
     } else {
       // 使用原有方式进行测试
       //await test.runTest(CONFIG.testCount);

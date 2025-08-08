@@ -31,8 +31,16 @@ class CombinationsLoader {
     const paylineData = JSON.parse(
       fs.readFileSync(path.join(__dirname, "payline-connections.json"), "utf8")
     );
-
     this.paylines = paylineData.paylineConnections;
+
+    const symbolData = JSON.parse(
+      fs.readFileSync(path.join(__dirname, "symbols_config.json"), "utf8")
+    );
+    this.symbolDatas = symbolData;
+
+    this.combinationsSignatures = JSON.parse(
+      fs.readFileSync(path.join(__dirname, "matrix-signatures.json"), "utf8")
+    ).signatures;
 
     return this.metadata;
   }
