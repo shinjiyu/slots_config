@@ -309,11 +309,35 @@ app.post("/api/symbol-allocation", async (req, res) => {
   }
 
   try {
-    console.log(`获取编码ID ${encodingId} 在赔率 ${targetPayout} 下的符号分配`);
+    console.log(
+      `🎯 获取编码ID ${encodingId} 在赔率 ${targetPayout} 下的符号分配`
+    );
     const allocationData = await searchEngine.getSymbolAllocationForPayout(
       encodingId,
       targetPayout
     );
+
+    console.log("📊 符号分配数据:", allocationData);
+    console.log("🎯 symbolAllocation:", allocationData.symbolAllocation);
+    console.log("🔍 visualization:", allocationData.visualization);
+
+    if (
+      allocationData.visualization &&
+      allocationData.visualization.connectedComponents
+    ) {
+      console.log(
+        "🎨 connectedComponents:",
+        allocationData.visualization.connectedComponents
+      );
+      console.log(
+        "📍 positionToComponent:",
+        allocationData.visualization.connectedComponents.positionToComponent
+      );
+      console.log(
+        "🎨 componentColors:",
+        allocationData.visualization.connectedComponents.componentColors
+      );
+    }
 
     res.json({
       success: true,
@@ -321,7 +345,7 @@ app.post("/api/symbol-allocation", async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
-    console.error("获取符号分配时出错:", error);
+    console.error("❌ 获取符号分配时出错:", error);
     res.status(500).json({
       error: "获取符号分配时出现错误",
       details: error.message,

@@ -305,6 +305,229 @@
         margin-top: 20px;
       }
 
+      /* 可视化容器样式 */
+      .visualization-container {
+        padding: 20px;
+      }
+
+      .encoding-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .info-card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .info-card .label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 5px;
+      }
+
+      .info-card .value {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .signature-card .signature-value {
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        word-break: break-all;
+      }
+
+      .payout-selector-section {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .payout-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .btn.secondary {
+        background: #6c757d;
+        align-self: flex-start;
+      }
+
+      .grid-container {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 20px 0;
+      }
+
+      .grid-title {
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .encoding-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 60px);
+        grid-template-rows: repeat(3, 60px);
+        gap: 3px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .grid-cell {
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .grid-cell.active {
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transform: scale(1.05);
+      }
+
+      .grid-cell.inactive {
+        background: #f8f9fa;
+        color: #6c757d;
+        border-color: #dee2e6;
+      }
+
+      .grid-cell:hover {
+        transform: scale(1.1);
+        z-index: 10;
+      }
+
+      .signature-group-section {
+        margin-top: 25px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+      }
+
+      .group-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .encoding-group-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .group-encoding-item {
+        background: #f8f9fa;
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        font-size: 0.9rem;
+      }
+
+      .group-encoding-item:hover {
+        background: #e9ecef;
+        transform: translateY(-1px);
+      }
+
+      .group-encoding-item.current {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-color: #667eea;
+      }
+
+      .group-encoding-more {
+        grid-column: span 2;
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+        padding: 8px;
+      }
+
+      .encoding-string {
+        margin-top: 20px;
+        padding: 15px;
+        background: #2c3e50;
+        color: white;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        word-break: break-all;
+        line-height: 1.6;
+      }
+
+      .encoding-string .label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-bottom: 8px;
+      }
+
+      .encoding-bits {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+      }
+
+      .encoding-bit {
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .encoding-bit.bit-1 {
+        background: #4caf50;
+        color: white;
+      }
+
+      .encoding-bit.bit-0 {
+        background: #6c757d;
+        color: white;
+      }
+
       .payout-list {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -358,16 +581,78 @@
         gap: 8px;
       }
 
-      .legend-symbol {
-        width: 30px;
-        height: 30px;
-        border-radius: 4px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-      }
-    </style>
+             .legend-symbol {
+         width: 30px;
+         height: 30px;
+         border-radius: 4px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 16px;
+       }
+
+       /* 符号显示样式 */
+       .symbol-display {
+         background: #d1ecf1;
+         border: 2px solid #17a2b8;
+         border-radius: 12px;
+         padding: 20px;
+         margin: 20px 0;
+       }
+
+       .symbol-grid-title {
+         font-size: 1.2rem;
+         font-weight: bold;
+         color: #0c5460;
+         text-align: center;
+         margin-bottom: 15px;
+       }
+
+       .grid-cell.symbol {
+         font-size: 1.5rem;
+         font-weight: bold;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border: 2px solid #17a2b8;
+         background: white;
+       }
+
+       .symbol-legend {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+         gap: 10px;
+         margin-top: 15px;
+       }
+
+       .legend-item {
+         background: white;
+         padding: 10px;
+         border-radius: 6px;
+         border: 1px solid #dee2e6;
+         display: flex;
+         align-items: center;
+         gap: 10px;
+       }
+
+       .legend-symbol {
+         font-size: 1.2rem;
+         font-weight: bold;
+       }
+
+       .legend-info {
+         font-size: 0.9rem;
+       }
+
+       .legend-component {
+         color: #6c757d;
+       }
+
+       .legend-payout {
+         color: #28a745;
+         font-weight: bold;
+       }
+     </style>
   </head>
   <body>
     <div class="container">
@@ -421,53 +706,109 @@
 
         <!-- 结果区域 -->
         <div class="results-section" id="resultsSection" style="display: none">
-          <!-- 编码列表 -->
-          <div class="encoding-list">
-            <h4>📋 匹配的编码序号</h4>
-            <div id="encodingResults" class="encoding-results-container"></div>
-          </div>
-
           <!-- 可视化区域 -->
           <div
             class="visualization-section"
             id="visualizationSection"
             style="display: none"
           >
-            <h4>🎨 连接编码可视化</h4>
-            <div style="text-align: center">
-              <div id="gridVisualization"></div>
-            </div>
-
-            <!-- 赔率选择器 -->
-            <div
-              class="payout-selector"
-              id="payoutSelector"
-              style="display: none"
-            >
-              <h4>💰 选择赔率查看符号分配</h4>
-              <button class="btn" onclick="calculatePossiblePayouts()">
-                计算可能赔率
-              </button>
-              <div class="payout-list" id="payoutList"></div>
-            </div>
-
-            <!-- 符号图例 -->
-            <div class="legend" id="symbolLegend" style="display: none">
-              <div class="legend-title">符号图例</div>
-              <div class="legend-items" id="legendItems"></div>
-            </div>
-
-            <!-- 详细信息 -->
-            <div class="info-section" id="infoSection">
-              <div class="info-card">
-                <h4>编码信息</h4>
-                <div id="encodingInfo">请选择一个编码序号</div>
+            <div class="visualization-container">
+              <div class="encoding-info">
+                <div class="info-card">
+                  <div class="label">编码序号</div>
+                  <div class="value" id="encodingIdDisplay">-</div>
+                </div>
+                <div
+                  class="info-card signature-card"
+                  id="signatureCard"
+                  style="display: none"
+                >
+                  <div class="label">Signature</div>
+                  <div class="value signature-value" id="signatureDisplay">
+                    -
+                  </div>
+                </div>
               </div>
-              <div class="info-card">
-                <h4>Signature信息</h4>
-                <div id="signatureInfo">-</div>
+
+              <!-- 赔率选择器 -->
+              <div class="payout-selector-section" id="payoutSelectorSection">
+                <div class="section-title">📊 可能赔率选择</div>
+                <div class="payout-controls">
+                  <button
+                    class="btn secondary"
+                    id="calculatePayoutsBtn"
+                    onclick="calculatePossiblePayouts()"
+                  >
+                    🎲 计算所有可能赔率
+                  </button>
+                  <div
+                    class="payout-list"
+                    id="payoutList"
+                    style="display: none"
+                  ></div>
+                </div>
               </div>
+
+              <div class="grid-container">
+                <div class="grid-title">3×5 连接网格</div>
+                <div class="encoding-grid" id="visualGrid">
+                  <!-- 3x5网格会在这里生成 -->
+                </div>
+              </div>
+
+              <!-- 连通域图例 -->
+              <div
+                class="grid-container"
+                id="componentLegend"
+                style="margin-top: 15px; display: none"
+              >
+                <div class="grid-title">🎨 连通域图例</div>
+                <div
+                  id="legendContent"
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 15px;
+                    justify-content: center;
+                    padding: 20px;
+                  "
+                ></div>
+              </div>
+
+              <!-- 同组连接编码 -->
+              <div
+                class="signature-group-section"
+                id="signatureGroupSection"
+                style="display: none"
+              >
+                <div class="group-title">🔗 同组连接编码</div>
+                <div class="encoding-group-list" id="encodingGroupList"></div>
+              </div>
+
+              <!-- 36位二进制编码 -->
+              <div
+                class="encoding-string"
+                id="encodingString"
+                style="display: none"
+              >
+                <div class="label">36位二进制编码:</div>
+                <div class="encoding-bits" id="encodingBits"></div>
+              </div>
+
+              <!-- 符号图例 -->
+              <div class="legend" id="symbolLegend" style="display: none">
+                <div class="legend-title">符号图例</div>
+                <div class="legend-items" id="legendItems"></div>
+              </div>
+
+              <!-- 符号显示区域 -->
+              <div id="symbolSection" style="display: none"></div>
             </div>
+
+          <!-- 编码列表 -->
+          <div class="encoding-list">
+            <h4>📋 匹配的编码序号</h4>
+            <div id="encodingResults" class="encoding-results-container"></div>
           </div>
         </div>
       </div>
@@ -481,12 +822,12 @@
 
       // 显示可视化加载状态
       function showVisualizationLoading() {
-        const gridContainer = document.getElementById("gridContainer");
-        if (gridContainer) {
-          gridContainer.innerHTML =
+        const visualGrid = document.getElementById("visualGrid");
+        if (visualGrid) {
+          visualGrid.innerHTML =
             '<div class="loading">🔄 正在生成可视化...</div>';
         } else {
-          console.warn("gridContainer未找到，跳过加载状态显示");
+          console.warn("visualGrid未找到，跳过加载状态显示");
         }
       }
       let currentSearchResults = null;
@@ -638,35 +979,74 @@
           console.warn("无法找到encodingResults元素，重新创建整个结构");
 
           resultsSection.innerHTML = `
+            <!-- 可视化区域 -->
+            <div class="visualization-section" id="visualizationSection" style="display: none">
+              <div class="visualization-container">
+                <div class="encoding-info">
+                  <div class="info-card">
+                    <div class="label">编码序号</div>
+                    <div class="value" id="encodingIdDisplay">-</div>
+                  </div>
+                  <div class="info-card signature-card" id="signatureCard" style="display: none;">
+                    <div class="label">Signature</div>
+                    <div class="value signature-value" id="signatureDisplay">-</div>
+                  </div>
+                </div>
+
+                <!-- 赔率选择器 -->
+                <div class="payout-selector-section" id="payoutSelectorSection">
+                  <div class="section-title">📊 可能赔率选择</div>
+                  <div class="payout-controls">
+                    <button class="btn secondary" id="calculatePayoutsBtn" onclick="calculatePossiblePayouts()">
+                      🎲 计算所有可能赔率
+                    </button>
+                    <div class="payout-list" id="payoutList" style="display: none;"></div>
+                  </div>
+                </div>
+
+                <div class="grid-container">
+                  <div class="grid-title">3×5 连接网格</div>
+                  <div class="encoding-grid" id="visualGrid">
+                    <!-- 3x5网格会在这里生成 -->
+                  </div>
+                </div>
+                
+                <!-- 连通域图例 -->
+                <div class="grid-container" id="componentLegend" style="margin-top: 15px; display: none;">
+                  <div class="grid-title">🎨 连通域图例</div>
+                  <div id="legendContent" style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 20px;">
+                  </div>
+                </div>
+
+                <!-- 同组连接编码 -->
+                <div class="signature-group-section" id="signatureGroupSection" style="display: none;">
+                  <div class="group-title">🔗 同组连接编码</div>
+                  <div class="encoding-group-list" id="encodingGroupList">
+                  </div>
+                </div>
+
+                <!-- 36位二进制编码 -->
+                <div class="encoding-string" id="encodingString" style="display: none;">
+                  <div class="label">36位二进制编码:</div>
+                  <div class="encoding-bits" id="encodingBits">
+                  </div>
+                </div>
+
+                                 <!-- 符号图例 -->
+                 <div class="legend" id="symbolLegend" style="display: none">
+                   <div class="legend-title">符号图例</div>
+                   <div class="legend-items" id="legendItems"></div>
+                 </div>
+
+                 <!-- 符号显示区域 -->
+                 <div id="symbolSection" style="display: none"></div>
+               </div>
+            </div>
+
             <!-- 编码列表 -->
             <div class="encoding-list">
               <h4>📋 匹配的编码序号</h4>
               <div id="encodingResults" class="encoding-results-container"></div>
-            </div>
-
-            <!-- 可视化区域 -->
-            <div class="visualization-section" id="visualizationSection" style="display: none">
-              <div class="grid-container" id="gridContainer">
-                <!-- 3x5网格会在这里生成 -->
-              </div>
-              <div class="info-panel">
-                <div class="signature-info">
-                  <h4>🔍 Signature信息</h4>
-                  <div id="signatureDisplay"></div>
-                </div>
-                <div class="payout-selection">
-                  <h4>💰 可用赔率</h4>
-                  <div id="payoutList"></div>
-                </div>
-              </div>
-              
-              <!-- 赔率选择器 -->
-              <div class="payout-selector" id="payoutSelector" style="display: none">
-                <h4>💰 选择赔率查看符号分配</h4>
-                <button class="btn" onclick="calculatePossiblePayouts()">
-                  计算可能赔率
-                </button>
-              </div>
             </div>
           `;
 
@@ -773,14 +1153,19 @@
             return;
           }
 
-          // 确保网格容器存在
-          let gridContainer = document.getElementById("gridContainer");
-          if (!gridContainer) {
-            console.warn("网格容器不存在，正在创建");
-            gridContainer = document.createElement("div");
-            gridContainer.className = "grid-container";
-            gridContainer.id = "gridContainer";
-            visualizationSection.appendChild(gridContainer);
+          // 确保可视化网格存在
+          let visualGrid = document.getElementById("visualGrid");
+          if (!visualGrid) {
+            console.warn("可视化网格不存在，正在创建");
+            visualGrid = document.createElement("div");
+            visualGrid.className = "encoding-grid";
+            visualGrid.id = "visualGrid";
+
+            // 找到网格容器并添加网格
+            const gridContainer = document.querySelector(".grid-container");
+            if (gridContainer) {
+              gridContainer.appendChild(visualGrid);
+            }
           }
 
           showVisualizationLoading();
@@ -818,34 +1203,81 @@
           console.log("当前编码ID:", currentEncodingId);
           console.log("当前signature:", currentSignature);
 
+          // 更新编码信息显示
+          const encodingIdDisplay =
+            document.getElementById("encodingIdDisplay");
+          if (encodingIdDisplay) {
+            encodingIdDisplay.textContent = data.encodingId;
+          }
+
+          // 更新Signature信息
+          if (data.signatureInfo) {
+            const signatureCard = document.getElementById("signatureCard");
+            const signatureDisplay =
+              document.getElementById("signatureDisplay");
+            if (signatureCard && signatureDisplay) {
+              signatureCard.style.display = "block";
+              signatureDisplay.textContent = JSON.stringify(
+                data.signatureInfo.signature
+              );
+            }
+          }
+
           // 生成网格HTML
-          const gridHTML = generateGridHTML(data.visualization);
-          console.log("生成的网格HTML长度:", gridHTML.length);
+          const visualGrid = document.getElementById("visualGrid");
+          if (visualGrid) {
+            visualGrid.innerHTML = generateGridHTML(
+              data.visualization.grid,
+              data.visualization.connectedComponents
+            );
+          }
 
-          const gridContainer = document.getElementById("gridContainer");
-          console.log("网格容器:", gridContainer);
+          // 显示连通域图例
+          if (
+            data.visualization.connectedComponents &&
+            data.visualization.connectedComponents.componentCount > 0
+          ) {
+            const componentLegend = document.getElementById("componentLegend");
+            const legendContent = document.getElementById("legendContent");
+            if (componentLegend && legendContent) {
+              componentLegend.style.display = "block";
+              legendContent.innerHTML = generateComponentLegend(
+                data.visualization.connectedComponents
+              );
+            }
+          }
 
-          if (gridContainer) {
-            gridContainer.innerHTML = gridHTML;
-          } else {
-            console.warn("网格容器未找到");
+          // 显示同组连接编码
+          if (data.signatureInfo && data.signatureInfo.allEncodingIds) {
+            const signatureGroupSection = document.getElementById(
+              "signatureGroupSection"
+            );
+            const encodingGroupList =
+              document.getElementById("encodingGroupList");
+            if (signatureGroupSection && encodingGroupList) {
+              signatureGroupSection.style.display = "block";
+              encodingGroupList.innerHTML = generateEncodingGroupList(
+                data.signatureInfo.allEncodingIds,
+                data.encodingId
+              );
+            }
+          }
+
+          // 显示36位二进制编码
+          if (data.visualization.encoding) {
+            const encodingString = document.getElementById("encodingString");
+            const encodingBits = document.getElementById("encodingBits");
+            if (encodingString && encodingBits) {
+              encodingString.style.display = "block";
+              encodingBits.innerHTML = generateEncodingBitsHTML(
+                data.visualization.encoding
+              );
+            }
           }
         } catch (error) {
           console.error("displayVisualization错误:", error);
           showError("显示可视化时出错: " + error.message);
           return;
-        }
-
-        // 更新signature信息
-        if (data.signatureInfo) {
-          const signatureDisplay = document.getElementById("signatureDisplay");
-          if (signatureDisplay) {
-            signatureDisplay.innerHTML = `
-                      <strong>Signature:</strong> ${data.signatureInfo.signatureString}<br>
-                      <strong>编码总数:</strong> ${data.signatureInfo.totalCount}<br>
-                      <strong>数组索引:</strong> ${data.signatureInfo.arrayIndex}
-                  `;
-          }
         }
 
         // 获取可能的赔率
@@ -912,126 +1344,140 @@
         payoutList.innerHTML = html;
       }
 
-      // 选择赔率并显示符号
-      async function selectPayout(targetPayout) {
-        if (!currentEncodingId) {
-          showError("缺少编码ID信息");
-          return;
-        }
-
-        // 更新选中状态
-        document.querySelectorAll(".payout-item").forEach((item) => {
-          item.classList.remove("selected");
-        });
-        const targetItem = document.querySelector(
-          `[data-payout="${targetPayout}"]`
-        );
-        if (targetItem) {
-          targetItem.classList.add("selected");
-        }
-
-        // 获取符号分配
-        try {
-          const response = await fetch("/api/symbol-allocation", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              encodingId: currentEncodingId,
-              targetPayout: targetPayout,
-            }),
-          });
-
-          const data = await response.json();
-
-          if (!response.ok) {
-            throw new Error(data.error || "符号分配失败");
-          }
-
-          if (data.success) {
-            updateGridWithSymbols(data.data);
-          } else {
-            showError(data.error || "符号分配失败");
-          }
-        } catch (error) {
-          console.error("符号分配失败:", error);
-          showError("符号分配失败: " + error.message);
-        }
-      }
-
-      // 更新网格显示符号
-      function updateGridWithSymbols(symbolData) {
-        const gridContainer = document.getElementById("gridContainer");
-        if (!gridContainer || !symbolData.symbolGrid) {
-          console.warn("无法更新网格符号");
-          return;
-        }
-
-        // 更新网格中的符号
-        const cells = gridContainer.querySelectorAll(".grid-cell");
-        symbolData.symbolGrid.forEach((row, rowIndex) => {
-          row.forEach((symbol, colIndex) => {
-            const cellIndex = rowIndex * 5 + colIndex; // 3x5网格
-            if (cells[cellIndex]) {
-              cells[cellIndex].textContent = symbol;
-              cells[
-                cellIndex
-              ].title = `位置: (${rowIndex}, ${colIndex}), 符号: ${symbol}`;
-            }
-          });
-        });
-      }
+      // 选择赔率并显示符号 (已移除重复函数)
 
       // 生成网格HTML
-      function generateGridHTML(visualization) {
-        if (!visualization || !visualization.grid) {
+      function generateGridHTML(grid, connectedComponents) {
+        if (!grid) {
           return '<div class="error-message">可视化数据无效</div>';
         }
 
-        let html = '<div class="grid-container">';
+        let html = "";
+        for (let row = 0; row < grid.length; row++) {
+          for (let col = 0; col < grid[row].length; col++) {
+            const isActive = grid[row][col];
+            const cellClass = isActive ? "active" : "inactive";
 
-        for (let row = 0; row < visualization.gridHeight; row++) {
-          html += '<div class="grid-row">';
-          for (let col = 0; col < visualization.gridWidth; col++) {
-            // 处理不同的数据格式
-            let isActive = false;
-
-            if (visualization.grid[row]) {
-              if (Array.isArray(visualization.grid[row])) {
-                // 如果是数组格式 (例如: [[true, false, ...], ...])
-                isActive = visualization.grid[row][col] === true;
-              } else if (typeof visualization.grid[row] === "string") {
-                // 如果是字符串格式 (例如: "True False True ...")
-                isActive = visualization.grid[row].split(" ")[col] === "True";
-              }
-            }
-
-            const cellClass = isActive ? "grid-cell" : "grid-cell inactive";
-            const position = `${row},${col}`;
-
-            // 获取连通域颜色
-            let style = "";
+            // 获取连通域颜色信息
+            let backgroundColor = "";
+            let componentInfo = "";
             if (
               isActive &&
-              visualization.connectedComponents &&
-              visualization.connectedComponents.componentColors
+              connectedComponents &&
+              connectedComponents.positionToComponent
             ) {
-              const colors = visualization.connectedComponents.componentColors;
-              if (colors[position]) {
-                style = `background-color: ${colors[position]};`;
+              const pos = `${row},${col}`;
+              const component = connectedComponents.positionToComponent[pos];
+              if (component) {
+                backgroundColor = `background-color: ${component.color}; border-color: ${component.color};`;
+                componentInfo = ` | 连通域: ${component.componentId}`;
+              } else if (isActive) {
+                // 如果是激活状态但没有连通域信息，使用默认颜色
+                backgroundColor = `background-color: #6c757d; border-color: #6c757d;`;
               }
+            } else if (isActive) {
+              // 如果是激活状态但没有连通域数据，使用默认颜色
+              backgroundColor = `background-color: #6c757d; border-color: #6c757d;`;
             }
 
-            html += `<div class="${cellClass}" style="${style}">`;
-            html += isActive ? "●" : "○";
-            html += "</div>";
+            html += `
+              <div class="grid-cell ${cellClass}" 
+                   style="${backgroundColor}"
+                   title="位置 (行${row},列${col}) - ${
+              isActive ? "有连接" : "无连接"
+            }${componentInfo}"
+                   data-row="${row}" data-col="${col}">
+                   ${row},${col}
+              </div>
+            `;
           }
-          html += "</div>";
+        }
+        return html;
+      }
+
+      // 生成连通域图例
+      function generateComponentLegend(connectedComponents) {
+        if (!connectedComponents || !connectedComponents.componentColors) {
+          return "";
         }
 
-        html += "</div>";
+        const components = Object.entries(connectedComponents.componentColors);
+
+        return components
+          .map(([componentId, color], index) => {
+            // 计算该连通域包含的位置数量
+            const positions = Object.entries(
+              connectedComponents.positionToComponent
+            ).filter(([pos, comp]) => comp.componentId === componentId);
+
+            return `
+              <div style="display: flex; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="width: 20px; height: 20px; background-color: ${color}; border-radius: 4px; margin-right: 10px; border: 2px solid ${color};"></div>
+                <div style="font-size: 0.9rem;">
+                  <div style="font-weight: 600; color: #2c3e50;">连通域 ${
+                    index + 1
+                  }</div>
+                  <div style="font-size: 0.8rem; color: #6c757d;">${
+                    positions.length
+                  } 个位置</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 生成同组连接编码列表
+      function generateEncodingGroupList(allEncodingIds, currentId) {
+        if (!allEncodingIds || allEncodingIds.length === 0) {
+          return '<div style="text-align: center; color: #6c757d;">暂无同组编码</div>';
+        }
+
+        let html = "";
+        allEncodingIds.slice(0, 20).forEach((id) => {
+          html += `
+            <div class="group-encoding-item ${
+              id === currentId ? "current" : ""
+            }" 
+                 onclick="loadEncodingId(${id})" 
+                 title="点击查看编码 ${id}">
+              ${id}
+            </div>
+          `;
+        });
+
+        if (allEncodingIds.length > 20) {
+          html += `
+            <div class="group-encoding-more">
+              还有 ${allEncodingIds.length - 20} 个...
+            </div>
+          `;
+        }
+
         return html;
+      }
+
+      // 生成36位二进制编码显示
+      function generateEncodingBitsHTML(encoding) {
+        return encoding
+          .split("")
+          .map(
+            (bit, index) => `
+              <div class="encoding-bit bit-${bit}" title="位${index}: ${bit}">
+                ${bit}
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      // 加载指定编码ID的可视化
+      function loadEncodingId(encodingId) {
+        // 更新当前编码ID
+        currentEncodingId = encodingId;
+
+        // 重新获取可视化数据
+        visualizeEncoding(encodingId);
       }
 
       // 计算可能赔率
@@ -1041,24 +1487,13 @@
           return;
         }
 
-        // 调试信息
-        console.log("正在查找按钮元素...");
-        const payoutSelector = document.getElementById("payoutSelector");
-        console.log("payoutSelector元素:", payoutSelector);
-
-        const btn = document.querySelector("#payoutSelector .btn");
-        console.log("按钮元素:", btn);
-
+        const btn = document.getElementById("calculatePayoutsBtn");
         if (!btn) {
-          // 尝试备用查找方式
-          const alternativeBtn = document.querySelector(".btn");
-          console.log("备用按钮:", alternativeBtn);
           showError("未找到计算按钮，请刷新页面重试");
           return;
         }
 
         const originalText = btn.textContent;
-
         btn.disabled = true;
         btn.textContent = "🔄 计算中...";
 
@@ -1078,6 +1513,12 @@
           if (result.success && result.data) {
             possiblePayouts = result.data.possiblePayouts || [];
             displayPayoutList(result.data);
+
+            // 显示赔率列表
+            const payoutList = document.getElementById("payoutList");
+            if (payoutList) {
+              payoutList.style.display = "block";
+            }
           } else {
             showError("计算赔率失败: " + (result.error || "未知错误"));
           }
@@ -1102,13 +1543,25 @@
           return;
         }
 
-        let html = "";
+        let html = `
+          <div style="margin-bottom: 15px; padding: 10px; background: #e8f5e8; border-radius: 6px; color: #2e7d32; font-weight: 600;">
+            找到 ${
+              payoutData.payoutCount || payoutData.possiblePayouts.length
+            } 种可能赔率
+            ${
+              payoutData.minPayout && payoutData.maxPayout
+                ? `(范围: ${payoutData.minPayout} - ${payoutData.maxPayout})`
+                : ""
+            }
+          </div>
+        `;
+
         payoutData.possiblePayouts.forEach((payout) => {
           html += `
-                    <div class="payout-item" onclick="selectPayout(${payout})">
-                        💰 ${payout}
-                    </div>
-                `;
+            <div class="payout-item" onclick="selectPayout(${payout})" data-payout="${payout}">
+              💰 ${payout}
+            </div>
+          `;
         });
 
         payoutList.innerHTML = html;
@@ -1116,6 +1569,10 @@
 
       // 选择赔率
       async function selectPayout(targetPayout) {
+        console.log("🎯 selectPayout 开始执行");
+        console.log("📊 目标赔率:", targetPayout);
+        console.log("🔍 当前编码ID:", currentEncodingId);
+        
         // 高亮选中的赔率
         document.querySelectorAll(".payout-item").forEach((item) => {
           item.classList.remove("selected");
@@ -1135,44 +1592,103 @@
           });
 
           const result = await response.json();
+          console.log("📡 后端返回结果:", result);
 
           if (result.success && result.data) {
+            console.log("✅ 符号分配数据:", result.data);
+            console.log("🎯 symbolAllocation:", result.data.symbolAllocation);
+            console.log("🔍 visualization:", result.data.visualization);
+            if (result.data.visualization && result.data.visualization.connectedComponents) {
+              console.log("🎨 connectedComponents:", result.data.visualization.connectedComponents);
+              console.log("📍 positionToComponent:", result.data.visualization.connectedComponents.positionToComponent);
+            }
             updateGridWithSymbols(result.data);
           } else {
+            console.error("❌ 获取符号分配失败:", result.error);
             showError("获取符号分配失败: " + (result.error || "未知错误"));
           }
         } catch (error) {
+          console.error("❌ 网络错误:", error);
           showError("网络错误: " + error.message);
         }
       }
 
-      // 用符号更新网格
-      function updateGridWithSymbols(allocationData) {
-        // 更新网格显示符号
-        const symbolEmojis = ["🍎", "🍊", "🍋", "🍇", "🍓", "🔔", "💎", "🌟"];
-        const allocation = allocationData.symbolAllocation;
+             // 用符号更新网格
+       function updateGridWithSymbols(allocationData) {
+         console.log("🔍 updateGridWithSymbols 开始执行");
+         console.log("📊 allocationData:", allocationData);
+         
+         // 更新网格显示符号
+         const allocation = allocationData.symbolAllocation;
+         console.log("🎯 symbolAllocation:", allocation);
 
-        // 重新生成网格，但这次显示符号
-        const gridContainer = document.querySelector(".grid-container");
-        if (!gridContainer) return;
+         // 更新网格中的符号
+         const visualGrid = document.getElementById("visualGrid");
+         if (!visualGrid) {
+           console.error("❌ visualGrid 未找到");
+           return;
+         }
 
-        const cells = gridContainer.querySelectorAll(
-          ".grid-cell:not(.inactive)"
-        );
-        cells.forEach((cell) => {
-          // 假设所有活跃单元格属于组件0 (简化处理)
-          const symbolId = allocation["0"]; // 获取组件0的符号
-          if (symbolId && cell) {
-            const symbolIndex = parseInt(symbolId.replace("symbol", "")) - 1;
-            if (symbolIndex >= 0 && symbolIndex < symbolEmojis.length) {
-              cell.textContent = symbolEmojis[symbolIndex];
-            }
-          }
-        });
+         const cells = visualGrid.querySelectorAll(".grid-cell.active");
+         console.log(`🔍 找到 ${cells.length} 个活跃单元格`);
 
-        // 显示符号图例
-        displaySymbolLegend(allocation);
-      }
+         cells.forEach((cell, index) => {
+           // 获取单元格的行列信息
+           const row = parseInt(cell.getAttribute("data-row"));
+           const col = parseInt(cell.getAttribute("data-col"));
+           console.log(`📍 处理单元格 ${index}: 位置(${row}, ${col})`);
+
+           // 根据连通域分配符号
+           if (
+             allocationData.visualization &&
+             allocationData.visualization.connectedComponents
+           ) {
+             const pos = `${row},${col}`;
+             console.log(`🔍 查找位置 ${pos} 的连通域信息`);
+             
+             const component =
+               allocationData.visualization.connectedComponents
+                 .positionToComponent[pos];
+             
+             console.log(`🎯 位置 ${pos} 的连通域信息:`, component);
+             
+             if (component) {
+               console.log(`✅ 找到连通域: componentId=${component.componentId}, 类型=${typeof component.componentId}`);
+               console.log(`🔍 在 allocation 中查找 key=${component.componentId}:`, allocation[component.componentId]);
+               
+               if (allocation[component.componentId]) {
+                 const symbolId = allocation[component.componentId];
+                 // 将 Symbol1 转换为 S1 格式
+                 const symbolDisplay = symbolId.replace("Symbol", "S");
+                 console.log(`✅ 分配符号: ${symbolId} -> ${symbolDisplay}`);
+                 cell.textContent = symbolDisplay;
+                 cell.title = `位置: (${row}, ${col}), 符号: ${symbolDisplay}`;
+               } else {
+                 // 连通域存在但没有分配符号，显示连通域ID
+                 console.log(`⚠️ 连通域 ${component.componentId} 存在但没有分配符号`);
+                 cell.textContent = `C${component.componentId}`;
+                 cell.title = `位置: (${row}, ${col}), 连通域: ${component.componentId} (未分配符号)`;
+               }
+             } else {
+               // 活跃单元格但找不到连通域信息，显示错误标识
+               console.log(`❌ 位置 ${pos} 找不到连通域信息`);
+               cell.textContent = "ERR";
+               cell.title = `位置: (${row}, ${col}), 错误: 找不到连通域信息`;
+             }
+           } else {
+             // 缺少连通域数据，显示错误标识
+             console.log(`❌ 缺少连通域数据:`, allocationData.visualization);
+             cell.textContent = "ERR";
+             cell.title = `位置: (${row}, ${col}), 错误: 缺少连通域数据`;
+           }
+         });
+
+         // 显示符号图例
+         displaySymbolLegend(allocation);
+
+         // 显示符号可视化区域
+         displaySymbolVisualization(allocationData);
+       }
 
       // 显示符号图例
       function displaySymbolLegend(allocation) {
@@ -1185,32 +1701,19 @@
           return;
         }
 
-        const symbolEmojis = ["🍎", "🍊", "🍋", "🍇", "🍓", "🔔", "💎", "🌟"];
-        const symbolNames = [
-          "苹果",
-          "橘子",
-          "柠檬",
-          "葡萄",
-          "草莓",
-          "铃铛",
-          "钻石",
-          "星星",
-        ];
-
         let html = "";
 
         Object.entries(allocation).forEach(([componentId, symbolId]) => {
-          const symbolIndex = parseInt(symbolId.replace("symbol", "")) - 1;
-          if (symbolIndex >= 0 && symbolIndex < symbolEmojis.length) {
-            html += `
-                        <div class="legend-item">
-                            <div class="legend-symbol" style="background: #f0f8ff;">
-                                ${symbolEmojis[symbolIndex]}
-                            </div>
-                            <span>连通域 ${componentId}: ${symbolNames[symbolIndex]}</span>
-                        </div>
-                    `;
-          }
+          // 将 Symbol1 转换为 S1 格式
+          const symbolDisplay = symbolId.replace("Symbol", "S");
+          html += `
+            <div class="legend-item">
+              <div class="legend-symbol" style="background: #f0f8ff;">
+                ${symbolDisplay}
+              </div>
+              <span>连通域 ${componentId}: ${symbolDisplay}</span>
+            </div>
+          `;
         });
 
         if (html) {
@@ -1268,8 +1771,130 @@
           if (successDiv.parentNode) {
             successDiv.remove();
           }
-        }, 3000);
-      }
-    </script>
-  </body>
-</html>
+                 }, 3000);
+       }
+
+       // 显示符号可视化
+       function displaySymbolVisualization(allocationData) {
+         const visualGrid = document.getElementById("visualGrid");
+         const container = visualGrid.parentElement;
+
+         // 添加符号显示区域
+         let symbolSection = document.getElementById("symbolSection");
+         if (!symbolSection) {
+           symbolSection = document.createElement("div");
+           symbolSection.id = "symbolSection";
+           container.parentElement.appendChild(symbolSection);
+         }
+
+         // 创建符号网格HTML
+         const symbolGridHTML = generateSymbolGridHTML(allocationData);
+         const legendHTML = generateSymbolLegendHTML(allocationData);
+
+         symbolSection.innerHTML = `
+           <div class="symbol-display">
+             <div class="symbol-grid-title">🎰 符号显示 (目标赔率: ${allocationData.targetPayout || 'N/A'}, 实际赔率: ${allocationData.actualPayout || 'N/A'})</div>
+             <div class="encoding-grid" id="symbolGrid">
+               ${symbolGridHTML}
+             </div>
+             <div class="symbol-legend">
+               ${legendHTML}
+             </div>
+           </div>
+         `;
+
+         symbolSection.style.display = "block";
+       }
+
+               // 生成符号网格HTML
+        function generateSymbolGridHTML(allocationData) {
+          console.log("🔍 generateSymbolGridHTML 开始执行");
+          console.log("📊 allocationData:", allocationData);
+          
+          // 重新解析当前编码以获得网格状态
+          let html = "";
+          for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 5; col++) {
+              // 从现有的可视化网格中获取连通域信息
+              const existingCell = document.querySelector(
+                `[data-row="${row}"][data-col="${col}"]`
+              );
+
+              let symbol = "";
+              let cellClass = "grid-cell symbol";
+
+              if (existingCell && existingCell.classList.contains("active")) {
+                console.log(`📍 处理活跃单元格 (${row}, ${col})`);
+                
+                // 根据连通域ID获取对应的符号
+                if (allocationData.visualization && allocationData.visualization.connectedComponents) {
+                  const pos = `${row},${col}`;
+                  console.log(`🔍 查找位置 ${pos} 的连通域信息`);
+                  
+                  const component = allocationData.visualization.connectedComponents.positionToComponent[pos];
+                  console.log(`🎯 位置 ${pos} 的连通域信息:`, component);
+                  
+                  if (component) {
+                    console.log(`✅ 找到连通域: componentId=${component.componentId}, 类型=${typeof component.componentId}`);
+                    console.log(`🔍 在 symbolAllocation 中查找 key=${component.componentId}:`, allocationData.symbolAllocation[component.componentId]);
+                    
+                    if (allocationData.symbolAllocation && allocationData.symbolAllocation[component.componentId]) {
+                      const symbolId = allocationData.symbolAllocation[component.componentId];
+                      // 将 Symbol1 转换为 S1 格式
+                      symbol = symbolId.replace("Symbol", "S");
+                      console.log(`✅ 分配符号: ${symbolId} -> ${symbol}`);
+                    } else {
+                      // 如果连通域存在但没有分配符号，显示连通域ID
+                      console.log(`⚠️ 连通域 ${component.componentId} 存在但没有分配符号`);
+                      symbol = `C${component.componentId}`;
+                    }
+                  } else {
+                    // 活跃单元格但找不到连通域信息，显示错误标识
+                    console.log(`❌ 位置 ${pos} 找不到连通域信息`);
+                    symbol = "ERR";
+                  }
+                } else {
+                  // 活跃单元格但缺少连通域数据，显示错误标识
+                  console.log(`❌ 缺少连通域数据:`, allocationData.visualization);
+                  symbol = "ERR";
+                }
+              } else {
+                cellClass += " inactive";
+                symbol = "";
+              }
+
+              html += `
+                <div class="${cellClass}" 
+                     data-row="${row}" data-col="${col}">
+                 ${symbol}
+                </div>
+              `;
+            }
+          }
+          return html;
+        }
+
+       // 生成符号图例HTML
+       function generateSymbolLegendHTML(allocationData) {
+         let html = "";
+         if (allocationData.symbolAllocation) {
+           Object.entries(allocationData.symbolAllocation).forEach(([componentId, symbolId]) => {
+             // 将 Symbol1 转换为 S1 格式
+             const symbolDisplay = symbolId.replace("Symbol", "S");
+             html += `
+               <div class="legend-item">
+                 <div class="legend-symbol">${symbolDisplay}</div>
+                 <div class="legend-info">
+                   <div class="legend-component">连通域 ${componentId}</div>
+                   <div class="legend-payout">符号: ${symbolDisplay}</div>
+                 </div>
+               </div>
+             `;
+           });
+         }
+
+         return html;
+       }
+     </script>
+   </body>
+ </html>

@@ -735,10 +735,17 @@ export class MultiplierSearchEngine {
       }
     });
 
-    // 为每个连通域分配颜色
+    // 为每个连通域分配颜色和数字ID
     const componentRoots = new Set();
     Object.keys(parent).forEach((pos) => {
       componentRoots.add(find(pos));
+    });
+
+    // 创建位置字符串到数字ID的映射
+    const rootToNumericId = {};
+    let numericId = 0;
+    componentRoots.forEach((root) => {
+      rootToNumericId[root] = numericId++;
     });
 
     const colors = [
@@ -758,19 +765,21 @@ export class MultiplierSearchEngine {
 
     let colorIndex = 0;
     componentRoots.forEach((root) => {
-      componentColors[root] = colors[colorIndex % colors.length];
+      const numericId = rootToNumericId[root];
+      componentColors[numericId] = colors[colorIndex % colors.length];
       colorIndex++;
     });
 
-    // 为每个位置分配颜色
+    // 为每个位置分配颜色和数字ID
     for (let row = 0; row < gridHeight; row++) {
       for (let col = 0; col < gridWidth; col++) {
         if (grid[row][col]) {
           const pos = `${row},${col}`;
           const root = find(pos);
+          const numericId = rootToNumericId[root];
           positionToComponent[pos] = {
-            componentId: root,
-            color: componentColors[root],
+            componentId: numericId, // 使用数字ID而不是位置字符串
+            color: componentColors[numericId],
           };
         }
       }
@@ -1012,11 +1021,15 @@ export class MultiplierSearchEngine {
   // 根据目标赔率获取符号分配方案
   async getSymbolAllocationForPayout(encodingId, targetPayout) {
     try {
+      console.log(`🎯 getSymbolAllocationForPayout 开始执行`);
+      console.log(`📊 编码ID: ${encodingId}, 目标赔率: ${targetPayout}`);
+
       // 构建测试案例
       const testCase = await this.buildTestCaseFromEncodingId(encodingId);
       if (!testCase) {
         throw new Error(`无法构建编码ID ${encodingId} 的测试案例`);
       }
+      console.log(`✅ 测试案例构建成功:`, testCase);
 
       // 运行连线检测
       const detectionResult = this.coloringTest.testSingleCase(
@@ -1025,6 +1038,7 @@ export class MultiplierSearchEngine {
         0,
         false
       );
+      console.log(`🔍 连线检测结果:`, detectionResult);
 
       if (!detectionResult.valid || !detectionResult.matchResult) {
         throw new Error(`编码ID ${encodingId} 的连线检测失败`);
@@ -1034,6 +1048,7 @@ export class MultiplierSearchEngine {
       const allocations = this.generateAllSymbolAllocations(
         detectionResult.matchResult
       );
+      console.log(`🎲 生成的符号分配:`, allocations);
 
       // 找到最接近目标赔率的分配
       let bestAllocation = null;
@@ -1051,15 +1066,31 @@ export class MultiplierSearchEngine {
         throw new Error(`未找到赔率 ${targetPayout} 的符号分配方案`);
       }
 
-      return {
+      console.log(`🎯 最佳分配方案:`, bestAllocation);
+      console.log(`🎨 符号分配:`, bestAllocation.symbols);
+
+      // 生成可视化数据
+      const visualization = await this.generateEncodingVisualization(
+        encodingId
+      );
+      console.log(`🔍 可视化数据:`, visualization);
+
+      const result = {
         encodingId,
         targetPayout,
         actualPayout: bestAllocation.totalPayout,
         symbolAllocation: bestAllocation.symbols,
         componentDetails: bestAllocation.details,
         deviation: minDiff,
+        visualization: visualization.success
+          ? visualization.visualization
+          : null,
       };
+
+      console.log(`📤 返回结果:`, result);
+      return result;
     } catch (error) {
+      console.error(`❌ getSymbolAllocationForPayout 失败:`, error);
       throw new Error(`获取符号分配失败: ${error.message}`);
     }
   }
