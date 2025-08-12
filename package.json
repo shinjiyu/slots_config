@@ -14,7 +14,10 @@
     "debug-paylines": "tsx src/debugPaylineConnections.ts",
     "analyze-compatibility": "tsx src/analyzeCompatibility.ts",
     "debug-shared-column": "tsx src/debugSharedColumn.ts",
-    "fix-interface-logic": "tsx src/fixInterfaceLogic.ts"
+    "fix-interface-logic": "tsx src/fixInterfaceLogic.ts",
+    "multiplier-server": "node multiplier-search-server.js",
+    "calc-property-symbols": "node src/utils/calcPropertySymbols.js",
+    "demo-multiplier-search": "node demo-multiplier-search.js"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",
@@ -23,6 +26,8 @@
     "vite": "^5.1.4"
   },
   "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
     "sqlite3": "^5.1.7"
   }
 }

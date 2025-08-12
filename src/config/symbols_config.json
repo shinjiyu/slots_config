@@ -1,6 +1,6 @@
 [
   {
-    "id": "symbol1",
+    "id": "S1",
     "name": "Symbol 1",
     "weight": 100,
     "payouts": {
@@ -11,7 +11,7 @@
     }
   },
   {
-    "id": "symbol2",
+    "id": "S2",
     "name": "Symbol 2",
     "weight": 100,
     "payouts": {
@@ -22,7 +22,7 @@
     }
   },
   {
-    "id": "symbol3",
+    "id": "S3",
     "name": "Symbol 3",
     "weight": 100,
     "payouts": {
@@ -33,7 +33,7 @@
     }
   },
   {
-    "id": "symbol4",
+    "id": "S4",
     "name": "Symbol 4",
     "weight": 100,
     "payouts": {
@@ -44,7 +44,7 @@
     }
   },
   {
-    "id": "symbol5",
+    "id": "S5",
     "name": "Symbol 5",
     "weight": 100,
     "payouts": {
@@ -52,39 +52,6 @@
       "three": 20,
       "four": 100,
       "five": 300
-    }
-  },
-  {
-    "id": "symbol6",
-    "name": "Symbol 6",
-    "weight": 100,
-    "payouts": {
-      "two": 0,
-      "three": 40,
-      "four": 120,
-      "five": 1000
-    }
-  },
-  {
-    "id": "symbol7",
-    "name": "Symbol 7",
-    "weight": 100,
-    "payouts": {
-      "two": 0,
-      "three": 120,
-      "four": 500,
-      "five": 3000
-    }
-  },
-  {
-    "id": "symbol8",
-    "name": "Symbol 8",
-    "weight": 100,
-    "payouts": {
-      "two": 0,
-      "three": 400,
-      "four": 1500,
-      "five": 9000
     }
   }
 ]

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>倍率查找器 - Signature Search</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        max-width: 800px;
+        width: 100%;
+        backdrop-filter: blur(10px);
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .header h1 {
+        color: #333;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      .search-section {
+        margin-bottom: 30px;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .input-wrapper {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      label {
+        display: block;
+        color: #555;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95em;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      input[type="number"]:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        color: #667eea;
+        font-weight: 600;
+        margin: 20px 0;
+      }
+
+      .loading::after {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #e3e3e3;
+        border-radius: 50%;
+        border-top: 3px solid #667eea;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .results {
+        margin-top: 30px;
+      }
+
+      .results h3 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .result-count {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+      }
+
+      .signatures-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .signature-card {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .signature-card:hover {
+        border-color: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .signature-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .signature-id {
+        font-weight: 600;
+        color: #333;
+        font-size: 0.9em;
+      }
+
+      .copy-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .copy-btn:hover {
+        background: #218838;
+      }
+
+      .matrix-display {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.4;
+        border: 1px solid #dee2e6;
+        overflow-x: auto;
+      }
+
+      .matrix-row {
+        white-space: nowrap;
+      }
+
+      .no-results {
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 2px dashed #dee2e6;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border: 1px solid #f5c6cb;
+      }
+
+      .info-box {
+        background: #d1ecf1;
+        color: #0c5460;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #bee5eb;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px;
+          margin: 10px;
+        }
+
+        .header h1 {
+          font-size: 2em;
+        }
+
+        .input-group {
+          flex-direction: column;
+        }
+
+        .signatures-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎰 倍率查找器</h1>
+        <p>输入倍率值，查找所有对应的matrix signatures</p>
+      </div>
+
+      <div class="info-box">
+        <strong>说明：</strong
+        >该工具基于slot组合数据，计算不同symbol组合下的倍率。输入目标倍率即可找到所有可能的matrix
+        signatures。
+      </div>
+
+      <div class="search-section">
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label for="multiplier">目标倍率值</label>
+            <input
+              type="number"
+              id="multiplier"
+              placeholder="例如: 184"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <button class="btn" onclick="searchSignatures()">
+            🔍 查找 Signatures
+          </button>
+          <button
+            class="btn"
+            onclick="showBatchSearch()"
+            style="background: linear-gradient(135deg, #28a745, #20c997)"
+          >
+            📊 批量搜索
+          </button>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">正在计算，请稍候...</div>
+
+      <!-- 批量搜索模态框 -->
+      <div
+        id="batchModal"
+        style="
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 1000;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+          "
+        >
+          <h3 style="margin-bottom: 20px; color: #333">批量搜索倍率</h3>
+          <label
+            for="batchMultipliers"
+            style="display: block; margin-bottom: 10px; color: #555"
+            >输入倍率值（用逗号分隔）:</label
+          >
+          <textarea
+            id="batchMultipliers"
+            placeholder="例如: 184, 200, 250, 300"
+            style="
+              width: 100%;
+              height: 100px;
+              padding: 10px;
+              border: 2px solid #e1e5e9;
+              border-radius: 8px;
+              font-size: 14px;
+              margin-bottom: 20px;
+            "
+          ></textarea>
+          <div style="display: flex; gap: 10px; justify-content: flex-end">
+            <button
+              onclick="closeBatchSearch()"
+              style="
+                padding: 10px 20px;
+                background: #6c757d;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+              "
+            >
+              取消
+            </button>
+            <button
+              onclick="executeBatchSearch()"
+              style="
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #28a745, #20c997);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+              "
+            >
+              开始搜索
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results" id="results" style="display: none">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <h3 style="margin: 0">
+            搜索结果
+            <span class="result-count" id="resultCount">0 个</span>
+          </h3>
+          <div style="display: flex; gap: 10px">
+            <button
+              onclick="exportResults()"
+              style="
+                padding: 8px 16px;
+                background: #17a2b8;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 14px;
+                cursor: pointer;
+              "
+            >
+              📥 导出结果
+            </button>
+            <button
+              onclick="getMultiplierRange()"
+              style="
+                padding: 8px 16px;
+                background: #6f42c1;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 14px;
+                cursor: pointer;
+              "
+            >
+              📈 获取范围
+            </button>
+          </div>
+        </div>
+        <div class="signatures-grid" id="signaturesGrid"></div>
+      </div>
+
+      <div class="no-results" id="noResults" style="display: none">
+        <h4>😕 未找到匹配的signatures</h4>
+        <p>请尝试其他倍率值</p>
+      </div>
+
+      <div class="error" id="error" style="display: none"></div>
+    </div>
+
+    <script>
+      // API客户端类  
+      class MultiplierSearchAPI {
+        constructor(baseURL = "") {
+          this.baseURL = baseURL;
+        }
+
+        async checkHealth() {
+          try {
+            const response = await fetch(`${this.baseURL}/api/health`);
+            return await response.json();
+          } catch (error) {
+            throw new Error("无法连接到服务器: " + error.message);
+          }
+        }
+
+        async searchByMultiplier(targetMultiplier) {
+          try {
+            const response = await fetch(`${this.baseURL}/api/search`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ multiplier: targetMultiplier }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || `HTTP ${response.status}`);
+            }
+
+            return data.results || [];
+          } catch (error) {
+            throw new Error("搜索请求失败: " + error.message);
+          }
+        }
+
+        async getMultiplierRange() {
+          try {
+            const response = await fetch(
+              `${this.baseURL}/api/multiplier-range`
+            );
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || `HTTP ${response.status}`);
+            }
+
+            return data.range;
+          } catch (error) {
+            throw new Error("获取倍率范围失败: " + error.message);
+          }
+        }
+
+        async exportResults(results, filename = null) {
+          try {
+            const response = await fetch(`${this.baseURL}/api/export`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ results, filename }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || `HTTP ${response.status}`);
+            }
+
+            return data;
+          } catch (error) {
+            throw new Error("导出失败: " + error.message);
+          }
+        }
+      }
+
+      // 全局API客户端实例
+      const apiClient = new MultiplierSearchAPI();
+
+      // 检查服务器状态
+      async function checkServerStatus() {
+        try {
+          const health = await apiClient.checkHealth();
+          if (!health.initialized) {
+            showError("服务器正在初始化中，请稍后再试...");
+            return false;
+          }
+          return true;
+        } catch (error) {
+          showError(
+            "服务器连接失败: " +
+              error.message +
+              "\n请确保服务器正在运行 (node multiplier-search-server.js)"
+          );
+          return false;
+        }
+      }
+
+      // 搜索函数
+      async function searchSignatures() {
+        const multiplierInput = document.getElementById("multiplier");
+        const loading = document.getElementById("loading");
+        const results = document.getElementById("results");
+        const noResults = document.getElementById("noResults");
+        const error = document.getElementById("error");
+        const resultCount = document.getElementById("resultCount");
+        const signaturesGrid = document.getElementById("signaturesGrid");
+
+        // 重置显示状态
+        loading.style.display = "none";
+        results.style.display = "none";
+        noResults.style.display = "none";
+        error.style.display = "none";
+
+        const targetMultiplier = parseFloat(multiplierInput.value);
+
+        if (isNaN(targetMultiplier)) {
+          showError("请输入有效的数值");
+          return;
+        }
+
+        // 检查服务器状态
+        const serverOk = await checkServerStatus();
+        if (!serverOk) {
+          return;
+        }
+
+        try {
+          loading.style.display = "block";
+
+          const matchingSignatures = await apiClient.searchByMultiplier(
+            targetMultiplier
+          );
+
+          loading.style.display = "none";
+
+          if (matchingSignatures.length === 0) {
+            noResults.style.display = "block";
+          } else {
+            displayResults(matchingSignatures, targetMultiplier);
+          }
+        } catch (err) {
+          loading.style.display = "none";
+          showError("搜索过程中出现错误: " + err.message);
+        }
+      }
+
+      function displayResults(matchingSignatures, targetMultiplier) {
+        const results = document.getElementById("results");
+        const resultCount = document.getElementById("resultCount");
+        const signaturesGrid = document.getElementById("signaturesGrid");
+
+        resultCount.textContent = `${matchingSignatures.length} 个`;
+        signaturesGrid.innerHTML = "";
+
+        matchingSignatures.forEach((item, index) => {
+          const card = createSignatureCard(item, index, targetMultiplier);
+          signaturesGrid.appendChild(card);
+        });
+
+        // 保存当前结果以便导出（单次搜索）
+        window.currentSearchResults = {};
+        window.currentSearchResults[targetMultiplier] = matchingSignatures;
+        window.currentMultipliers = [targetMultiplier];
+
+        results.style.display = "block";
+      }
+
+      function createSignatureCard(item, index, targetMultiplier) {
+        const card = document.createElement("div");
+        card.className = "signature-card";
+
+        const matrixDisplay = formatMatrix(item.matrix);
+
+        card.innerHTML = `
+                <div class="signature-header">
+                    <div class="signature-id">Signature #${index + 1}</div>
+                    <button class="copy-btn" onclick="copySignature('${item.signature.replace(
+                      /'/g,
+                      "\\'"
+                    )}')" title="复制signature">
+                        📋 复制
+                    </button>
+                </div>
+                <div class="matrix-display">
+                    ${matrixDisplay}
+                </div>
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #dee2e6;">
+                    <small style="color: #6c757d;">
+                        <strong>匹配数量:</strong> ${
+                          item.solutionCount
+                        } 个组合<br>
+                        <strong>目标倍率:</strong> ${targetMultiplier}
+                    </small>
+                </div>
+            `;
+
+        return card;
+      }
+
+      function formatMatrix(matrix) {
+        return matrix
+          .map(
+            (row) =>
+              '<div class="matrix-row">[' +
+              row.map((val) => val.toString().padStart(3)).join(", ") +
+              "]</div>"
+          )
+          .join("");
+      }
+
+      function copySignature(signature) {
+        navigator.clipboard
+          .writeText(signature)
+          .then(() => {
+            // 可以添加复制成功的提示
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = "✅ 已复制";
+            btn.style.background = "#28a745";
+            setTimeout(() => {
+              btn.textContent = originalText;
+              btn.style.background = "#28a745";
+            }, 1500);
+          })
+          .catch((err) => {
+            console.error("复制失败:", err);
+            alert("复制失败，请手动复制");
+          });
+      }
+
+      function showError(message) {
+        const error = document.getElementById("error");
+        error.textContent = message;
+        error.style.display = "block";
+      }
+
+      // 支持回车键搜索
+      document
+        .getElementById("multiplier")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            searchSignatures();
+          }
+        });
+
+      // 批量搜索功能
+      function showBatchSearch() {
+        document.getElementById("batchModal").style.display = "block";
+      }
+
+      function closeBatchSearch() {
+        document.getElementById("batchModal").style.display = "none";
+      }
+
+      async function executeBatchSearch() {
+        const batchInput = document.getElementById("batchMultipliers");
+        const batchModal = document.getElementById("batchModal");
+        const loading = document.getElementById("loading");
+
+        const multiplierText = batchInput.value.trim();
+        if (!multiplierText) {
+          showError("请输入要搜索的倍率值");
+          return;
+        }
+
+        // 解析倍率数组
+        let multipliers;
+        try {
+          multipliers = multiplierText.split(",").map((m) => {
+            const num = parseFloat(m.trim());
+            if (isNaN(num)) {
+              throw new Error(`无效的倍率值: ${m.trim()}`);
+            }
+            return num;
+          });
+        } catch (error) {
+          showError(error.message);
+          return;
+        }
+
+        if (multipliers.length === 0) {
+          showError("请至少输入一个倍率值");
+          return;
+        }
+
+        // 检查服务器状态
+        const serverOk = await checkServerStatus();
+        if (!serverOk) {
+          return;
+        }
+
+        try {
+          batchModal.style.display = "none";
+          loading.style.display = "block";
+
+          const response = await fetch("/api/batch-search", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ multipliers }),
+          });
+
+          const data = await response.json();
+          loading.style.display = "none";
+
+          if (!response.ok) {
+            throw new Error(data.error || `HTTP ${response.status}`);
+          }
+
+          displayBatchResults(data.results, multipliers);
+        } catch (error) {
+          loading.style.display = "none";
+          showError("批量搜索失败: " + error.message);
+        }
+      }
+
+      function displayBatchResults(batchResults, multipliers) {
+        const results = document.getElementById("results");
+        const resultCount = document.getElementById("resultCount");
+        const signaturesGrid = document.getElementById("signaturesGrid");
+
+        // 计算总结果数
+        let totalCount = 0;
+        for (const multiplier of multipliers) {
+          if (batchResults[multiplier]) {
+            totalCount += batchResults[multiplier].length;
+          }
+        }
+
+        resultCount.textContent = `${totalCount} 个 (${multipliers.length} 个倍率)`;
+        signaturesGrid.innerHTML = "";
+
+        // 为每个倍率创建结果组
+        multipliers.forEach((multiplier) => {
+          const multiplierResults = batchResults[multiplier] || [];
+
+          // 创建倍率分组头部
+          const groupHeader = document.createElement("div");
+          groupHeader.style.cssText =
+            "grid-column: 1 / -1; background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea; margin-bottom: 10px;";
+          groupHeader.innerHTML = `
+                    <h4 style="margin: 0; color: #333;">倍率 ${multiplier} - ${multiplierResults.length} 个结果</h4>
+                `;
+          signaturesGrid.appendChild(groupHeader);
+
+          // 添加该倍率的所有结果
+          multiplierResults.forEach((item, index) => {
+            const card = createSignatureCard(item, index, multiplier);
+            signaturesGrid.appendChild(card);
+          });
+
+          if (multiplierResults.length === 0) {
+            const noResultCard = document.createElement("div");
+            noResultCard.style.cssText =
+              "grid-column: 1 / -1; text-align: center; color: #6c757d; font-style: italic; padding: 20px; background: #f8f9fa; border-radius: 8px; border: 2px dashed #dee2e6; margin-bottom: 20px;";
+            noResultCard.textContent = `倍率 ${multiplier} 没有找到匹配的signatures`;
+            signaturesGrid.appendChild(noResultCard);
+          }
+        });
+
+        // 保存当前结果以便导出
+        window.currentSearchResults = batchResults;
+        window.currentMultipliers = multipliers;
+
+        results.style.display = "block";
+      }
+
+      // 导出结果功能
+      async function exportResults() {
+        if (!window.currentSearchResults) {
+          showError("没有可导出的结果");
+          return;
+        }
+
+        try {
+          const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+          const filename = `multiplier-search-results-${timestamp}.json`;
+
+          const exportData = {
+            timestamp: new Date().toISOString(),
+            multipliers: window.currentMultipliers || [
+              parseFloat(document.getElementById("multiplier").value),
+            ],
+            results: window.currentSearchResults,
+            totalSignatures: Object.values(window.currentSearchResults).reduce(
+              (sum, arr) => sum + arr.length,
+              0
+            ),
+          };
+
+          const response = await apiClient.exportResults(exportData, filename);
+
+          // 创建成功提示
+          const successMsg = document.createElement("div");
+          successMsg.style.cssText =
+            "position: fixed; top: 20px; right: 20px; background: #28a745; color: white; padding: 15px; border-radius: 8px; z-index: 1001; box-shadow: 0 4px 12px rgba(0,0,0,0.15);";
+          successMsg.innerHTML = `✅ 结果已导出到: ${response.filePath}`;
+          document.body.appendChild(successMsg);
+
+          setTimeout(() => {
+            document.body.removeChild(successMsg);
+          }, 3000);
+        } catch (error) {
+          showError("导出失败: " + error.message);
+        }
+      }
+
+      // 获取倍率范围功能
+      async function getMultiplierRange() {
+        try {
+          const range = await apiClient.getMultiplierRange();
+
+          const rangeInfo = `
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 12px; border: 1px solid #bbdefb; margin: 20px 0;">
+                        <h4 style="margin: 0 0 15px 0; color: #1976d2;">📊 倍率范围信息</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                            <div>
+                                <strong>最小值:</strong><br>
+                                <span style="font-size: 1.2em; color: #1976d2;">${
+                                  range.min
+                                }</span>
+                            </div>
+                            <div>
+                                <strong>最大值:</strong><br>
+                                <span style="font-size: 1.2em; color: #1976d2;">${
+                                  range.max
+                                }</span>
+                            </div>
+                            <div>
+                                <strong>不同值数量:</strong><br>
+                                <span style="font-size: 1.2em; color: #1976d2;">${
+                                  range.count
+                                }</span>
+                            </div>
+                            <div>
+                                <strong>数据类型:</strong><br>
+                                <span style="font-size: 1.2em; color: #1976d2;">${
+                                  range.estimated ? "估算" : "精确"
+                                }</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <strong>示例值:</strong> ${range.sample
+                              .slice(0, 10)
+                              .join(", ")}${
+            range.sample.length > 10 ? "..." : ""
+          }
+                        </div>
+                        <button onclick="this.parentElement.remove()" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 18px; cursor: pointer; color: #666;">×</button>
+                    </div>
+                `;
+
+          // 插入到搜索区域下方
+          const searchSection = document.querySelector(".search-section");
+          const rangeDiv = document.createElement("div");
+          rangeDiv.innerHTML = rangeInfo;
+          rangeDiv.style.position = "relative";
+          searchSection.parentNode.insertBefore(
+            rangeDiv,
+            searchSection.nextSibling
+          );
+        } catch (error) {
+          showError("获取倍率范围失败: " + error.message);
+        }
+      }
+
+      // 暴露全局函数
+      window.searchSignatures = searchSignatures;
+      window.copySignature = copySignature;
+      window.showBatchSearch = showBatchSearch;
+      window.closeBatchSearch = closeBatchSearch;
+      window.executeBatchSearch = executeBatchSearch;
+      window.exportResults = exportResults;
+      window.getMultiplierRange = getMultiplierRange;
+    </script>
+  </body>
+</html>

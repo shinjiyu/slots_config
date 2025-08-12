@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>连接编码可视化工具</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Microsoft YaHei", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .input-section {
+        padding: 30px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .input-group label {
+        font-weight: 600;
+        color: #495057;
+        font-size: 1.1rem;
+      }
+
+      .input-group input {
+        padding: 12px 20px;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        font-size: 1rem;
+        width: 200px;
+        transition: all 0.3s ease;
+      }
+
+      .input-group input:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+      }
+
+      .btn {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+      }
+
+      .btn:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .result-section {
+        padding: 30px;
+        min-height: 400px;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 50px;
+        color: #6c757d;
+        font-size: 1.1rem;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #f5c6cb;
+        margin: 20px 0;
+      }
+
+      .success {
+        background: #d4edda;
+        color: #155724;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #c3e6cb;
+        margin: 20px 0;
+      }
+
+      .visualization-container {
+        background: #f8f9fa;
+        border: 2px solid #4caf50;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 20px 0;
+      }
+
+      .encoding-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .info-card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #4caf50;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .info-card .label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .info-card .value {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .signature-card {
+        grid-column: span 2;
+      }
+
+      .signature-value {
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 1rem !important;
+        background: #f8f9fa;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #e9ecef;
+        word-break: break-all;
+      }
+
+      .signature-group-section {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .group-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .encoding-group-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .group-encoding-item {
+        background: #f8f9fa;
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        font-size: 0.9rem;
+      }
+
+      .group-encoding-item:hover {
+        background: #e9ecef;
+        transform: translateY(-1px);
+      }
+
+      .group-encoding-item.current {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-color: #667eea;
+      }
+
+      .group-encoding-more {
+        grid-column: span 2;
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+        padding: 8px;
+      }
+
+      .grid-container {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 20px 0;
+      }
+
+      .grid-title {
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .encoding-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 60px);
+        grid-template-rows: repeat(3, 60px);
+        gap: 3px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .grid-cell {
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .grid-cell.active {
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transform: scale(1.05);
+      }
+
+      .grid-cell.inactive {
+        background: #f8f9fa;
+        color: #6c757d;
+        border-color: #dee2e6;
+      }
+
+      .grid-cell:hover {
+        transform: scale(1.1);
+        z-index: 10;
+      }
+
+      .connections-section {
+        margin-top: 25px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+      }
+
+      .connections-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .connections-list {
+        max-height: 300px;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 10px;
+      }
+
+      .connection-item {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 6px;
+        border-left: 4px solid #4caf50;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .connection-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .connection-path {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .connection-meta {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-top: 5px;
+      }
+
+      .encoding-string {
+        margin-top: 20px;
+        padding: 15px;
+        background: #2c3e50;
+        color: white;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        word-break: break-all;
+        line-height: 1.6;
+      }
+
+      .encoding-string .label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-bottom: 8px;
+      }
+
+      .encoding-bits {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+      }
+
+      .encoding-bit {
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .encoding-bit.bit-1 {
+        background: #4caf50;
+        color: white;
+      }
+
+      .encoding-bit.bit-0 {
+        background: #6c757d;
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .input-group {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .input-group input {
+          width: 100%;
+        }
+
+        .encoding-grid {
+          grid-template-columns: repeat(5, 50px);
+          grid-template-rows: repeat(3, 50px);
+        }
+
+        .connections-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* 赔率选择器样式 */
+      .payout-selector-section {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #856404;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .payout-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .btn.secondary {
+        background: #6c757d;
+        border: 2px solid #6c757d;
+      }
+
+      .btn.secondary:hover {
+        background: #5a6268;
+        border-color: #5a6268;
+      }
+
+      .payout-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+        max-height: 300px;
+        overflow-y: auto;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+      }
+
+      .payout-item {
+        background: #ffffff;
+        border: 2px solid #007bff;
+        border-radius: 8px;
+        padding: 12px 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: bold;
+        color: #007bff;
+      }
+
+      .payout-item:hover {
+        background: #007bff;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+      }
+
+      .payout-item.selected {
+        background: #28a745;
+        border-color: #28a745;
+        color: white;
+      }
+
+      .payout-stats {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      /* 符号显示样式 */
+      .symbol-display {
+        background: #d1ecf1;
+        border: 2px solid #17a2b8;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .symbol-grid-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #0c5460;
+        text-align: center;
+        margin-bottom: 15px;
+      }
+
+      .grid-cell.symbol {
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #17a2b8;
+        background: white;
+      }
+
+      .symbol-legend {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .legend-item {
+        background: white;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .legend-symbol {
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .legend-info {
+        font-size: 0.9rem;
+      }
+
+      .legend-component {
+        color: #6c757d;
+      }
+
+      .legend-payout {
+        color: #28a745;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎰 连接编码可视化工具</h1>
+        <p>输入连接编码序号，生成3×5网格可视化图样</p>
+      </div>
+
+      <div class="input-section">
+        <div class="input-group">
+          <label for="encodingId">连接编码序号:</label>
+          <input
+            type="number"
+            id="encodingId"
+            placeholder="请输入编码序号 (如: 1097)"
+            min="0"
+          />
+          <button class="btn" onclick="visualizeEncoding()" id="visualizeBtn">
+            🎨 生成可视化
+          </button>
+        </div>
+      </div>
+
+      <div class="result-section" id="resultSection"></div>
+    </div>
+
+    <script>
+      let isLoading = false;
+
+      // 回车键触发
+      document
+        .getElementById("encodingId")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            visualizeEncoding();
+          }
+        });
+
+      async function visualizeEncoding() {
+        const encodingId = document.getElementById("encodingId").value;
+        const resultSection = document.getElementById("resultSection");
+        const visualizeBtn = document.getElementById("visualizeBtn");
+
+        if (!encodingId || encodingId.trim() === "") {
+          showError("请输入有效的连接编码序号");
+          return;
+        }
+
+        if (isLoading) {
+          return;
+        }
+
+        isLoading = true;
+        visualizeBtn.disabled = true;
+        visualizeBtn.textContent = "🔄 生成中...";
+
+        // 显示加载状态
+        resultSection.innerHTML = `
+          <div class="loading">
+            <p>🔄 正在生成可视化...</p>
+          </div>
+        `;
+
+        try {
+          const response = await fetch("/api/encoding-visualization", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ encodingId: parseInt(encodingId) }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "请求失败");
+          }
+
+          if (data.success) {
+            displayVisualization(data);
+          } else {
+            showError(data.error || "生成可视化失败");
+          }
+        } catch (error) {
+          console.error("可视化生成失败:", error);
+          showError("生成可视化失败: " + error.message);
+        } finally {
+          isLoading = false;
+          visualizeBtn.disabled = false;
+          visualizeBtn.textContent = "🎨 生成可视化";
+        }
+      }
+
+      function displayVisualization(data) {
+        const resultSection = document.getElementById("resultSection");
+
+        const html = `
+                <div class="success">
+                    ✅ 成功生成编码 ${data.encodingId} 的可视化图样
+                </div>
+
+                <div class="visualization-container">
+                    <div class="encoding-info">
+                        <div class="info-card">
+                            <div class="label">编码序号</div>
+                            <div class="value">${data.encodingId}</div>
+                        </div>
+                        ${
+                          data.signatureInfo
+                            ? `
+                        <div class="info-card signature-card">
+                            <div class="label">Signature</div>
+                            <div class="value signature-value">${JSON.stringify(
+                              data.signatureInfo.signature
+                            )}</div>
+                        </div>
+                        `
+                            : ""
+                        }
+                    </div>
+
+                    <!-- 赔率选择器 -->
+                    <div class="payout-selector-section" id="payoutSelectorSection">
+                        <div class="section-title">📊 可能赔率选择</div>
+                        <div class="payout-controls">
+                            <button class="btn secondary" id="calculatePayoutsBtn" onclick="calculatePossiblePayouts()">
+                                🎲 计算所有可能赔率
+                            </button>
+                            <div class="payout-list" id="payoutList" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-container">
+                        <div class="grid-title">3×5 连接网格</div>
+                                                 <div class="encoding-grid" id="visualGrid">
+                             ${generateGridHTML(
+                               data.visualization.grid,
+                               data.visualization.connectedComponents
+                             )}
+                         </div>
+                        
+
+                    </div>
+                    
+                    ${
+                      data.visualization.connectedComponents &&
+                      data.visualization.connectedComponents.componentCount > 0
+                        ? `
+                        <div class="grid-container" style="margin-top: 15px;">
+                            <div class="grid-title">🎨 连通域图例</div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 20px;">
+                                ${generateComponentLegend(
+                                  data.visualization.connectedComponents
+                                )}
+                            </div>
+                        </div>
+                    `
+                        : ""
+                    }
+
+                    ${
+                      data.signatureInfo && data.signatureInfo.allEncodingIds
+                        ? `
+                        <div class="signature-group-section">
+                            <div class="group-title">🔗 同组连接编码 (${
+                              data.signatureInfo.totalCount
+                            } 个)</div>
+                            <div class="encoding-group-list">
+                                ${data.signatureInfo.allEncodingIds
+                                  .slice(0, 20)
+                                  .map(
+                                    (id) => `
+                                    <div class="group-encoding-item ${
+                                      id === data.encodingId ? "current" : ""
+                                    }" 
+                                         onclick="loadEncodingId(${id})" 
+                                         title="点击查看编码 ${id}">
+                                        ${id}
+                                    </div>
+                                `
+                                  )
+                                  .join("")}
+                                ${
+                                  data.signatureInfo.allEncodingIds.length > 20
+                                    ? `
+                                    <div class="group-encoding-more">
+                                        还有 ${
+                                          data.signatureInfo.allEncodingIds
+                                            .length - 20
+                                        } 个...
+                                    </div>
+                                `
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                    `
+                        : ""
+                    }
+
+                    ${
+                      data.visualization.encoding
+                        ? `
+                        <div class="encoding-string">
+                            <div class="label">36位二进制编码:</div>
+                            <div class="encoding-bits">
+                                ${generateEncodingBitsHTML(
+                                  data.visualization.encoding
+                                )}
+                            </div>
+                        </div>
+                    `
+                        : ""
+                    }
+                </div>
+            `;
+
+        resultSection.innerHTML = html;
+      }
+
+      function generateGridHTML(grid, connectedComponents) {
+        let html = "";
+        for (let row = 0; row < grid.length; row++) {
+          for (let col = 0; col < grid[row].length; col++) {
+            const isActive = grid[row][col];
+            const cellClass = isActive ? "active" : "inactive";
+
+            // 获取连通域颜色信息
+            let backgroundColor = "";
+            let componentInfo = "";
+            if (
+              isActive &&
+              connectedComponents &&
+              connectedComponents.positionToComponent
+            ) {
+              const pos = `${row},${col}`;
+              const component = connectedComponents.positionToComponent[pos];
+              if (component) {
+                backgroundColor = `background-color: ${component.color}; border-color: ${component.color};`;
+                componentInfo = ` | 连通域: ${component.componentId}`;
+              } else if (isActive) {
+                // 如果是激活状态但没有连通域信息，使用默认颜色
+                backgroundColor = `background-color: #6c757d; border-color: #6c757d;`;
+              }
+            } else if (isActive) {
+              // 如果是激活状态但没有连通域数据，使用默认颜色
+              backgroundColor = `background-color: #6c757d; border-color: #6c757d;`;
+            }
+
+            html += `
+                         <div class="grid-cell ${cellClass}" 
+                              style="${backgroundColor}"
+                              title="位置 (行${row},列${col}) - ${
+              isActive ? "有连接" : "无连接"
+            }${componentInfo}"
+                              data-row="${row}" data-col="${col}">
+                             ${row},${col}
+                         </div>
+                     `;
+          }
+        }
+        return html;
+      }
+
+      function generateConnectionsHTML(connections) {
+        return connections
+          .map(
+            (conn, idx) => `
+                <div class="connection-item">
+                    <div class="connection-path">
+                        连接${idx + 1}: (${conn.from.row},${
+              conn.from.col
+            }) → (${conn.to.row},${conn.to.col})
+                    </div>
+                    <div class="connection-meta">
+                        连接组${conn.groupIndex + 1} | 位索引${
+              conn.bitIndex
+            } | 类型: ${getConnectionType(conn)}
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function generateEncodingBitsHTML(encoding) {
+        return encoding
+          .split("")
+          .map(
+            (bit, index) => `
+                <div class="encoding-bit bit-${bit}" title="位${index}: ${bit}">
+                    ${bit}
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function getConnectionType(conn) {
+        if (conn.from.row === conn.to.row) {
+          return "水平连接";
+        } else if (Math.abs(conn.from.row - conn.to.row) === 1) {
+          return "对角连接";
+        } else {
+          return "跨行连接";
+        }
+      }
+
+      function generateComponentLegend(connectedComponents) {
+        if (!connectedComponents || !connectedComponents.componentColors) {
+          return "";
+        }
+
+        const components = Object.entries(connectedComponents.componentColors);
+
+        return components
+          .map(([componentId, color], index) => {
+            // 计算该连通域包含的位置数量
+            const positions = Object.entries(
+              connectedComponents.positionToComponent
+            ).filter(([pos, comp]) => comp.componentId === componentId);
+
+            return `
+             <div style="display: flex; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+               <div style="width: 20px; height: 20px; background-color: ${color}; border-radius: 4px; margin-right: 10px; border: 2px solid ${color};"></div>
+               <div style="font-size: 0.9rem;">
+                 <div style="font-weight: 600; color: #2c3e50;">连通域 ${
+                   index + 1
+                 }</div>
+                 <div style="font-size: 0.8rem; color: #6c757d;">${
+                   positions.length
+                 } 个位置</div>
+               </div>
+             </div>
+           `;
+          })
+          .join("");
+      }
+
+      function showError(message) {
+        const resultSection = document.getElementById("resultSection");
+        resultSection.innerHTML = `
+                <div class="error">
+                    ❌ ${message}
+                </div>
+                <div style="text-align: center; padding: 30px; color: #6c757d;">
+                    <p>请检查输入的编码序号是否正确</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">
+                        提示: 编码序号应该是一个正整数，例如 1097、1126 等
+                    </p>
+                </div>
+            `;
+      }
+
+      // 页面加载时显示使用说明
+      window.onload = function () {
+        const resultSection = document.getElementById("resultSection");
+        resultSection.innerHTML = `
+                <div style="text-align: center; padding: 50px; color: #6c757d;">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px;">🎯 使用说明</h3>
+                    <p style="margin-bottom: 15px;">1. 在上方输入框中输入连接编码序号</p>
+                    <p style="margin-bottom: 15px;">2. 点击"生成可视化"按钮或按回车键</p>
+                    <p style="margin-bottom: 15px;">3. 查看生成的3×5网格图样和连接详情</p>
+                    <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px; display: inline-block;">
+                        <p style="font-weight: 600; color: #4CAF50; margin-bottom: 10px;">💡 示例编码序号:</p>
+                        <p>1097, 1126, 4064, 5870, 7802</p>
+                    </div>
+                </div>
+            `;
+      };
+
+      // 检查URL参数自动填充编码ID
+      window.addEventListener("load", function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const encodingId = urlParams.get("id");
+        if (encodingId) {
+          document.getElementById("encodingInput").value = encodingId;
+          // 显示提示
+          const resultSection = document.getElementById("resultSection");
+          resultSection.innerHTML = `
+            <div style="background: #e3f2fd; color: #1976d2; padding: 15px; border-radius: 10px; border-left: 4px solid #2196f3;">
+              💡 已从URL参数自动填充编码ID: ${encodingId}<br>
+              点击"生成可视化"按钮查看详情
+            </div>
+          `;
+        }
+      });
+
+      // 加载指定编码ID的可视化
+      function loadEncodingId(encodingId) {
+        document.getElementById("encodingInput").value = encodingId;
+        visualizeEncoding();
+      }
+
+      // 全局变量
+      let currentEncodingId = null;
+      let currentSignature = null;
+      let possiblePayouts = [];
+
+      // 等待DOM加载完成后初始化事件监听器
+      document.addEventListener("DOMContentLoaded", function () {
+        // 允许回车键搜索
+        const encodingInput = document.getElementById("encodingInput");
+        if (encodingInput) {
+          encodingInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+              visualizeEncoding();
+            }
+          });
+        }
+      });
+
+      // 计算可能的赔率
+      async function calculatePossiblePayouts() {
+        if (!currentSignature) {
+          showError("请先生成可视化以获取signature信息");
+          return;
+        }
+
+        const btn = document.getElementById("calculatePayoutsBtn");
+        const originalText = btn.textContent;
+
+        btn.disabled = true;
+        btn.textContent = "🔄 计算中...";
+
+        try {
+          const response = await fetch("/api/signature-payouts", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ signature: currentSignature }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "计算赔率失败");
+          }
+
+          if (data.success) {
+            possiblePayouts = data.data.possiblePayouts;
+            displayPayoutList(data.data);
+          } else {
+            showError(data.error || "计算赔率失败");
+          }
+        } catch (error) {
+          console.error("计算赔率失败:", error);
+          showError("计算赔率失败: " + error.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      }
+
+      // 显示赔率列表
+      function displayPayoutList(payoutData) {
+        const payoutList = document.getElementById("payoutList");
+
+        let html = `
+          <div class="payout-stats">
+            找到 ${payoutData.payoutCount} 种可能赔率 
+            (范围: ${payoutData.minPayout} - ${payoutData.maxPayout})
+          </div>
+        `;
+
+        payoutData.possiblePayouts.forEach((payout) => {
+          html += `
+            <div class="payout-item" onclick="selectPayout(${payout})" data-payout="${payout}">
+              ${payout}
+            </div>
+          `;
+        });
+
+        payoutList.innerHTML = html;
+        payoutList.style.display = "block";
+      }
+
+      // 选择赔率并显示符号
+      async function selectPayout(targetPayout) {
+        if (!currentEncodingId) {
+          showError("缺少编码ID信息");
+          return;
+        }
+
+        // 更新选中状态
+        document.querySelectorAll(".payout-item").forEach((item) => {
+          item.classList.remove("selected");
+        });
+        document
+          .querySelector(`[data-payout="${targetPayout}"]`)
+          .classList.add("selected");
+
+        // 获取符号分配
+        try {
+          const response = await fetch("/api/symbol-allocation", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              encodingId: currentEncodingId,
+              targetPayout: targetPayout,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "获取符号分配失败");
+          }
+
+          if (data.success) {
+            displaySymbolVisualization(data.data);
+          } else {
+            showError(data.error || "获取符号分配失败");
+          }
+        } catch (error) {
+          console.error("获取符号分配失败:", error);
+          showError("获取符号分配失败: " + error.message);
+        }
+      }
+
+      // 显示符号可视化
+      function displaySymbolVisualization(allocationData) {
+        const visualGrid = document.getElementById("visualGrid");
+        const container = visualGrid.parentElement;
+
+        // 添加符号显示区域
+        let symbolSection = document.getElementById("symbolSection");
+        if (!symbolSection) {
+          symbolSection = document.createElement("div");
+          symbolSection.id = "symbolSection";
+          container.parentElement.appendChild(symbolSection);
+        }
+
+        // 创建符号网格HTML
+        const symbolGridHTML = generateSymbolGridHTML(allocationData);
+        const legendHTML = generateSymbolLegendHTML(allocationData);
+
+        symbolSection.innerHTML = `
+          <div class="symbol-display">
+            <div class="symbol-grid-title">🎰 符号显示 (目标赔率: ${allocationData.targetPayout}, 实际赔率: ${allocationData.actualPayout})</div>
+            <div class="encoding-grid" id="symbolGrid">
+              ${symbolGridHTML}
+            </div>
+            <div class="symbol-legend">
+              ${legendHTML}
+            </div>
+          </div>
+        `;
+      }
+
+      // 生成符号网格HTML
+      function generateSymbolGridHTML(allocationData) {
+        // 获取符号映射
+        const symbolEmojis = {
+          Symbol1: "🍎",
+          Symbol2: "🍊",
+          Symbol3: "🍋",
+          Symbol4: "🍇",
+          Symbol5: "🍓",
+          Symbol6: "🔔",
+          Symbol7: "💎",
+          Symbol8: "🌟",
+        };
+
+        // 重新解析当前编码以获得网格状态
+        let html = "";
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 5; col++) {
+            // 从现有的可视化网格中获取连通域信息
+            const existingCell = document.querySelector(
+              `[data-row="${row}"][data-col="${col}"]`
+            );
+
+            let symbol = "";
+            let cellClass = "grid-cell symbol";
+
+            if (existingCell && existingCell.classList.contains("active")) {
+              // 这里需要根据连通域ID获取对应的符号
+              // 简化处理：从componentDetails中查找
+              const componentDetail = allocationData.componentDetails.find(
+                (detail) => detail.componentId === "0" // 这里需要更精确的匹配逻辑
+              );
+
+              if (componentDetail) {
+                symbol =
+                  symbolEmojis[componentDetail.symbol] ||
+                  componentDetail.symbol;
+              } else {
+                symbol = "❓";
+              }
+            } else {
+              cellClass += " inactive";
+              symbol = "";
+            }
+
+            html += `
+              <div class="${cellClass}" 
+                   data-row="${row}" data-col="${col}">
+                ${symbol}
+              </div>
+            `;
+          }
+        }
+        return html;
+      }
+
+      // 生成符号图例HTML
+      function generateSymbolLegendHTML(allocationData) {
+        const symbolEmojis = {
+          Symbol1: "🍎",
+          Symbol2: "🍊",
+          Symbol3: "🍋",
+          Symbol4: "🍇",
+          Symbol5: "🍓",
+          Symbol6: "🔔",
+          Symbol7: "💎",
+          Symbol8: "🌟",
+        };
+
+        let html = "";
+        allocationData.componentDetails.forEach((detail) => {
+          const emoji = symbolEmojis[detail.symbol] || detail.symbol;
+          html += `
+            <div class="legend-item">
+              <div class="legend-symbol">${emoji}</div>
+              <div class="legend-info">
+                <div class="legend-component">连通域 ${detail.componentId}</div>
+                <div class="legend-payout">赔率贡献: ${detail.totalPayout}</div>
+              </div>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      // 存储原有的displayVisualization函数引用
+      let originalDisplayVisualization = null;
+
+      // 重写displayVisualization函数，添加全局变量设置
+      const setupDisplayVisualization = () => {
+        if (
+          typeof displayVisualization === "function" &&
+          !originalDisplayVisualization
+        ) {
+          originalDisplayVisualization = displayVisualization;
+
+          window.displayVisualization = function (data) {
+            // 设置全局变量
+            currentEncodingId = data.encodingId;
+            currentSignature = data.signatureInfo
+              ? JSON.stringify(data.signatureInfo.signature)
+              : null;
+
+            // 调用原函数
+            originalDisplayVisualization(data);
+          };
+        }
+      };
+
+      // 页面加载完成后执行设置
+      if (document.readyState === "loading") {
+        document.addEventListener(
+          "DOMContentLoaded",
+          setupDisplayVisualization
+        );
+      } else {
+        setupDisplayVisualization();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>倍率查找器 - Signature Search</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        max-width: 800px;
+        width: 100%;
+        backdrop-filter: blur(10px);
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .header h1 {
+        color: #333;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      .search-section {
+        margin-bottom: 30px;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .input-wrapper {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      label {
+        display: block;
+        color: #555;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95em;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      input[type="number"]:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        color: #667eea;
+        font-weight: 600;
+        margin: 20px 0;
+      }
+
+      .loading::after {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #e3e3e3;
+        border-radius: 50%;
+        border-top: 3px solid #667eea;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .results {
+        margin-top: 30px;
+      }
+
+      .results h3 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .result-count {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+      }
+
+      .signatures-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .signature-card {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .signature-card:hover {
+        border-color: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .signature-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .signature-id {
+        font-weight: 600;
+        color: #333;
+        font-size: 0.9em;
+      }
+
+      .copy-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .copy-btn:hover {
+        background: #218838;
+      }
+
+      .matrix-display {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.4;
+        border: 1px solid #dee2e6;
+        overflow-x: auto;
+      }
+
+      .matrix-row {
+        white-space: nowrap;
+      }
+
+      .no-results {
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 2px dashed #dee2e6;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border: 1px solid #f5c6cb;
+      }
+
+      .info-box {
+        background: #d1ecf1;
+        color: #0c5460;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #bee5eb;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px;
+          margin: 10px;
+        }
+
+        .header h1 {
+          font-size: 2em;
+        }
+
+        .input-group {
+          flex-direction: column;
+        }
+
+        .signatures-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎰 倍率查找器</h1>
+        <p>输入倍率值，查找所有对应的matrix signatures</p>
+      </div>
+
+      <div class="info-box">
+        <strong>说明：</strong>
+        该工具基于slot组合数据，计算不同symbol组合下的倍率。输入目标倍率即可找到所有可能的matrix
+        signatures。
+      </div>
+
+      <div class="search-section">
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label for="multiplier">目标倍率值</label>
+            <input
+              type="number"
+              id="multiplier"
+              placeholder="例如: 184"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <button class="btn" onclick="searchSignatures()">
+            🔍 查找 Signatures
+          </button>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">正在计算，请稍候...</div>
+
+      <div class="results" id="results" style="display: none">
+        <h3>
+          搜索结果
+          <span class="result-count" id="resultCount">0 个</span>
+        </h3>
+        <div class="signatures-grid" id="signaturesGrid"></div>
+      </div>
+
+      <div class="no-results" id="noResults" style="display: none">
+        <h4>😕 未找到匹配的signatures</h4>
+        <p>请尝试其他倍率值</p>
+      </div>
+
+      <div class="error" id="error" style="display: none"></div>
+    </div>
+
+    <script>
+      // 简化版API客户端
+      function apiCall(url, options = {}) {
+        return fetch(url, options).then(response => response.json());
+      }
+
+      // 检查服务器状态
+      async function checkServerStatus() {
+        try {
+          const health = await apiCall('/api/health');
+          if (!health.initialized) {
+            showError('服务器正在初始化中，请稍后再试...');
+            return false;
+          }
+          return true;
+        } catch (error) {
+          showError('服务器连接失败: ' + error.message + '\n请确保服务器正在运行 (npm run multiplier-server)');
+          return false;
+        }
+      }
+
+      // 搜索函数
+      async function searchSignatures() {
+        const multiplierInput = document.getElementById("multiplier");
+        const loading = document.getElementById("loading");
+        const results = document.getElementById("results");
+        const noResults = document.getElementById("noResults");
+        const error = document.getElementById("error");
+        const resultCount = document.getElementById("resultCount");
+        const signaturesGrid = document.getElementById("signaturesGrid");
+
+        // 重置显示状态
+        loading.style.display = "none";
+        results.style.display = "none";
+        noResults.style.display = "none";
+        error.style.display = "none";
+
+        const targetMultiplier = parseFloat(multiplierInput.value);
+
+        if (isNaN(targetMultiplier)) {
+          showError("请输入有效的数值");
+          return;
+        }
+
+        // 检查服务器状态
+        const serverOk = await checkServerStatus();
+        if (!serverOk) {
+          return;
+        }
+
+        try {
+          loading.style.display = "block";
+
+          const data = await apiCall('/api/search', {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ multiplier: targetMultiplier }),
+          });
+
+          loading.style.display = "none";
+
+          if (data.success && data.results) {
+            displayResults(data.results, targetMultiplier);
+          } else {
+            showError(data.error || '搜索失败');
+          }
+        } catch (err) {
+          loading.style.display = "none";
+          showError("搜索过程中出现错误: " + err.message);
+        }
+      }
+
+      function displayResults(matchingSignatures, targetMultiplier) {
+        const results = document.getElementById("results");
+        const resultCount = document.getElementById("resultCount");
+        const signaturesGrid = document.getElementById("signaturesGrid");
+        const noResults = document.getElementById("noResults");
+
+        if (matchingSignatures.length === 0) {
+          noResults.style.display = "block";
+          return;
+        }
+
+        resultCount.textContent = matchingSignatures.length + " 个";
+        signaturesGrid.innerHTML = "";
+
+        matchingSignatures.forEach((item, index) => {
+          const card = createSignatureCard(item, index, targetMultiplier);
+          signaturesGrid.appendChild(card);
+        });
+
+        results.style.display = "block";
+      }
+
+      function createSignatureCard(item, index, targetMultiplier) {
+        const card = document.createElement("div");
+        card.className = "signature-card";
+
+        const matrixDisplay = formatMatrix(item.matrix);
+
+        card.innerHTML = `
+          <div class="signature-header">
+            <div class="signature-id">Signature #${index + 1}</div>
+            <button class="copy-btn" onclick="copySignature('${item.signature.replace(
+              /'/g,
+              "\\'"
+            )}')" title="复制signature">
+              📋 复制
+            </button>
+          </div>
+          <div class="matrix-display">
+            ${matrixDisplay}
+          </div>
+          <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #dee2e6;">
+            <small style="color: #6c757d;">
+              <strong>匹配数量:</strong> ${item.solutionCount} 个组合<br>
+              <strong>目标倍率:</strong> ${targetMultiplier}
+            </small>
+          </div>
+        `;
+
+        return card;
+      }
+
+      function formatMatrix(matrix) {
+        return matrix
+          .map(
+            (row) =>
+              '<div class="matrix-row">[' +
+              row.map((val) => val.toString().padStart(3)).join(", ") +
+              "]</div>"
+          )
+          .join("");
+      }
+
+      function copySignature(signature) {
+        if (navigator.clipboard) {
+          navigator.clipboard
+            .writeText(signature)
+            .then(() => {
+              // 复制成功的提示
+              const btn = event.target;
+              const originalText = btn.textContent;
+              btn.textContent = "✅ 已复制";
+              btn.style.background = "#28a745";
+              setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = "#28a745";
+              }, 1500);
+            })
+            .catch((err) => {
+              console.error("复制失败:", err);
+              alert("复制失败，请手动复制");
+            });
+        } else {
+          // 降级方案
+          alert("您的浏览器不支持自动复制，请手动复制：\n" + signature);
+        }
+      }
+
+      function showError(message) {
+        const error = document.getElementById("error");
+        error.textContent = message;
+        error.style.display = "block";
+      }
+
+      // 支持回车键搜索
+      document
+        .getElementById("multiplier")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            searchSignatures();
+          }
+        });
+
+      // 页面加载完成后检查服务器状态
+      window.addEventListener('load', function() {
+        console.log('页面加载完成，检查服务器状态...');
+        checkServerStatus();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>倍率搜索器 - 详细结果展示</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+        background-color: #f5f5f5;
+      }
+      .header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .search-box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .search-box input {
+        padding: 12px;
+        font-size: 16px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        width: 200px;
+        margin-right: 10px;
+      }
+      .search-box button {
+        padding: 12px 24px;
+        font-size: 16px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .search-box button:hover {
+        transform: translateY(-2px);
+      }
+      .signature-item {
+        background: white;
+        border: 1px solid #ddd;
+        margin: 15px 0;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+      .signature-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      }
+      .signature-header {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .matrix-display {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 15px;
+        font-family: "Courier New", monospace;
+        overflow-x: auto;
+        margin: 10px 0;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin: 15px 0;
+      }
+      .stat-item {
+        background: #e3f2fd;
+        padding: 10px;
+        border-radius: 6px;
+        text-align: center;
+      }
+      .copy-btn {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .copy-btn:hover {
+        background: #0056b3;
+      }
+      .solutions-container {
+        max-height: 300px;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px;
+        margin: 10px 0;
+      }
+      .solution-item {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 10px;
+        margin: 5px 0;
+      }
+      .loading {
+        text-align: center;
+        font-size: 18px;
+        color: #667eea;
+        padding: 40px;
+      }
+      .result-summary {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 20px 0;
+        color: #155724;
+      }
+      .visualization-container {
+        background: #f8f9fa;
+        border: 2px solid #007bff;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px 0;
+        max-height: 600px;
+        overflow-y: auto;
+      }
+      .grid-container {
+        display: inline-block;
+        margin: 15px;
+        padding: 15px;
+        background: white;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .grid-title {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #495057;
+      }
+      .encoding-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 40px);
+        grid-template-rows: repeat(3, 40px);
+        gap: 2px;
+        margin-bottom: 10px;
+      }
+      .grid-cell {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #dee2e6;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+      .grid-cell.active {
+        background: #28a745;
+        color: white;
+        border-color: #1e7e34;
+        box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+      }
+      .grid-cell.inactive {
+        background: #f8f9fa;
+        color: #6c757d;
+        border-color: #dee2e6;
+      }
+      .connection-lines {
+        margin: 15px 0;
+        padding: 10px;
+        background: #e7f3ff;
+        border-radius: 6px;
+      }
+      .connection-line {
+        display: flex;
+        align-items: center;
+        margin: 5px 0;
+        padding: 8px 12px;
+        background: white;
+        border-radius: 4px;
+        border-left: 4px solid;
+      }
+      .connection-info {
+        margin-left: 10px;
+        flex: 1;
+      }
+      .connection-line.active {
+        background: #d4edda;
+        border-left-color: #28a745;
+      }
+      .connection-line.inactive {
+        background: #f8f9fa;
+        border-left-color: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🎰 倍率搜索器 - 详细结果展示</h1>
+      <p>搜索特定倍率对应的所有 Matrix Signatures</p>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="number"
+        id="multiplier"
+        placeholder="输入倍率值"
+        value="184"
+        step="0.01"
+      />
+      <button onclick="search()">🔍 搜索</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+      function search() {
+        const multiplier = document.getElementById("multiplier").value;
+        const resultDiv = document.getElementById("result");
+
+        resultDiv.innerHTML =
+          '<div class="loading">🔍 正在搜索中，请稍候...</div>';
+
+        fetch("/api/search", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ multiplier: parseFloat(multiplier) }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success) {
+              displaySearchResults(data, multiplier);
+            } else {
+              resultDiv.innerHTML = `
+                        <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 6px; border: 1px solid #f5c6cb;">
+                            <h3>❌ 搜索失败</h3>
+                            <p>错误: ${data.error || "未知错误"}</p>
+                        </div>
+                    `;
+            }
+          })
+          .catch((error) => {
+            resultDiv.innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 6px; border: 1px solid #f5c6cb;">
+                        <h3>❌ 请求失败</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+          });
+      }
+
+      function displaySearchResults(data, multiplier) {
+        const resultDiv = document.getElementById("result");
+
+        if (!data.results || data.results.length === 0) {
+          resultDiv.innerHTML = `
+                    <div class="result-summary">
+                        <h3>😕 未找到匹配结果</h3>
+                        <p>倍率 <strong>${multiplier}</strong> 没有找到对应的signatures，请尝试其他倍率值。</p>
+                    </div>
+                `;
+          return;
+        }
+
+        let html = `
+                <div class="result-summary">
+                    <h3>🎉 搜索结果 - 倍率: ${multiplier}</h3>
+                    <p>找到 <strong>${data.count}</strong> 个匹配的signatures，耗时: <strong>${data.duration}ms</strong></p>
+                </div>
+            `;
+
+        data.results.forEach((item, index) => {
+          html += `
+                    <div class="signature-item">
+                                                <div class="signature-header">
+                            <h4>📋 Signature #${index + 1}</h4>
+                            <div>
+                                <button class="copy-btn" onclick="copySignature('${item.signature.replace(
+                                  /'/g,
+                                  "\\'"
+                                )}', ${index})" style="margin-right: 10px;">
+                                    📋 复制 Signature
+                                </button>
+                                <button class="copy-btn" onclick="queryConnectionEncoding('${item.signature.replace(
+                                  /'/g,
+                                  "\\'"
+                                )}', ${index})" style="background: #28a745;">
+                                    🔗 查询编码
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 15px 0;">
+                            <strong>🎯 Matrix Signature:</strong>
+                            <div class="matrix-display">${JSON.stringify(
+                              item.matrix,
+                              null,
+                              2
+                            )}</div>
+                        </div>
+                        
+                        <div style="margin: 15px 0;">
+                            <strong>📝 Raw Signature:</strong>
+                            <div style="background: #f8f9fa; padding: 10px; border: 1px solid #dee2e6; border-radius: 6px; font-family: monospace; word-break: break-all; font-size: 12px; line-height: 1.4;">
+                                ${item.signature}
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 15px 0;">
+                            <strong>📊 统计信息:</strong>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <strong>${item.solutionCount}</strong><br>
+                                    <small>匹配组合数</small>
+                                </div>
+                                <div class="stat-item">
+                                    <strong>${item.allResults}</strong><br>
+                                    <small>总结果数</small>
+                                </div>
+                                <div class="stat-item">
+                                    <strong>${item.minResult}</strong><br>
+                                    <small>最小值</small>
+                                </div>
+                                <div class="stat-item">
+                                    <strong>${item.maxResult}</strong><br>
+                                    <small>最大值</small>
+                                </div>
+                                <div class="stat-item">
+                                    <strong>${
+                                      item.avgResult
+                                        ? item.avgResult.toFixed(2)
+                                        : "N/A"
+                                    }</strong><br>
+                                    <small>平均值</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                                                ${
+                                                  item.solutions &&
+                                                  item.solutions.length > 0
+                                                    ? `
+                        <div style="margin: 15px 0;">
+                            <strong>🔍 匹配解决方案 (显示前5个):</strong>
+                            <div class="solutions-container">
+                                ${item.solutions
+                                  .slice(0, 5)
+                                  .map(
+                                    (solution, i) => `
+                                    <div class="solution-item">
+                                        <strong>解决方案 ${i + 1}:</strong><br>
+                                        <div style="margin: 5px 0; padding: 8px; background: white; border-radius: 4px;">
+                                            <div>🎯 <strong>符号行:</strong> [${solution.symbolRows.join(
+                                              ", "
+                                            )}]</div>
+                                            <div>🔄 <strong>组合:</strong> [${solution.combination.join(
+                                              ", "
+                                            )}]</div>
+                                            <div>✅ <strong>结果:</strong> <span style="color: #28a745; font-weight: bold;">${
+                                              solution.result
+                                            }</span></div>
+                                        </div>
+                                    </div>
+                                 `
+                                  )
+                                  .join("")}
+                                ${
+                                  item.solutions.length > 5
+                                    ? `
+                                    <div style="text-align: center; color: #6c757d; margin: 15px 0; padding: 10px; background: #e9ecef; border-radius: 4px;">
+                                        📝 还有 <strong>${
+                                          item.solutions.length - 5
+                                        }</strong> 个解决方案...
+                                    </div>
+                                 `
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                         `
+                                                    : ""
+                                                }
+                         
+                         <!-- 连接编码结果容器 -->
+                         <div id="encoding-result-${index}" style="margin: 15px 0; display: none;">
+                         </div>
+                    </div>
+                `;
+        });
+
+        resultDiv.innerHTML = html;
+
+        // 添加一个返回顶部的按钮
+        if (data.results.length > 3) {
+          html += `
+                    <div style="text-align: center; margin: 20px 0;">
+                        <button onclick="window.scrollTo(0, 0)" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">
+                            ⬆️ 返回顶部
+                        </button>
+                    </div>
+                `;
+          resultDiv.innerHTML = html;
+        }
+      }
+
+      function copySignature(signature, index) {
+        if (navigator.clipboard) {
+          navigator.clipboard
+            .writeText(signature)
+            .then(() => {
+              alert(`Signature #${index + 1} 已复制到剪贴板！`);
+            })
+            .catch((err) => {
+              console.error("复制失败:", err);
+              alert("复制失败，请手动复制");
+            });
+        } else {
+          // 降级方案
+          alert("您的浏览器不支持自动复制，请手动复制：\n" + signature);
+        }
+      }
+
+      function queryConnectionEncoding(signature, index) {
+        const resultContainer = document.getElementById(
+          `encoding-result-${index}`
+        );
+
+        // 显示容器并设置加载状态
+        resultContainer.style.display = "block";
+        resultContainer.innerHTML = `
+           <div style="background: #e7f3ff; border: 1px solid #bee5eb; border-radius: 6px; padding: 15px;">
+             <h5>🔗 连接编码查询</h5>
+             <div style="text-align: center; padding: 20px;">
+               <div class="loading">🔍 正在查询连接编码...</div>
+             </div>
+           </div>
+         `;
+
+        fetch("/api/connection-encoding", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ signature: signature }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success && data.found) {
+              displayConnectionEncoding(data, resultContainer);
+            } else {
+              resultContainer.innerHTML = `
+                 <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 6px; padding: 15px;">
+                   <h5>🔗 连接编码查询结果</h5>
+                   <p>❌ ${data.message || "未找到匹配的连接编码"}</p>
+                   <button onclick="hideEncodingResult(${index})" class="copy-btn" style="background: #6c757d;">
+                     隐藏结果
+                   </button>
+                 </div>
+               `;
+            }
+          })
+          .catch((error) => {
+            resultContainer.innerHTML = `
+               <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 6px; padding: 15px;">
+                 <h5>🔗 连接编码查询</h5>
+                 <p>❌ 查询失败: ${error.message}</p>
+                 <button onclick="hideEncodingResult(${index})" class="copy-btn" style="background: #6c757d;">
+                   隐藏结果
+                 </button>
+               </div>
+             `;
+          });
+      }
+
+      function displayConnectionEncoding(data, container) {
+        const stats = data.statistics;
+        const encodings = data.encodings;
+
+        let html = `
+           <div style="background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 6px; padding: 15px;">
+             <h5>🔗 连接编码查询结果</h5>
+             <p>✅ ${data.message}</p>
+             
+             ${
+               stats
+                 ? `
+             <div style="margin: 15px 0;">
+               <strong>📊 编码统计:</strong>
+               <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 10px 0;">
+                 <div class="stat-item" style="background: #e3f2fd; padding: 8px;">
+                   <strong>${stats.count}</strong><br>
+                   <small>总数量</small>
+                 </div>
+                 <div class="stat-item" style="background: #e3f2fd; padding: 8px;">
+                   <strong>${stats.min}</strong><br>
+                   <small>最小编码</small>
+                 </div>
+                 <div class="stat-item" style="background: #e3f2fd; padding: 8px;">
+                   <strong>${stats.max}</strong><br>
+                   <small>最大编码</small>
+                 </div>
+                 <div class="stat-item" style="background: #e3f2fd; padding: 8px;">
+                   <strong>${stats.range}</strong><br>
+                   <small>编码范围</small>
+                 </div>
+               </div>
+             </div>
+             `
+                 : ""
+             }
+             
+             <div style="margin: 15px 0;">
+               <strong>🔢 编码序号:</strong>
+               <div style="max-height: 200px; overflow-y: auto; background: white; border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; margin: 10px 0;">
+                 ${
+                   encodings.length <= 50
+                     ? `<div style="font-family: monospace; word-break: break-all; line-height: 1.6;">[${encodings.join(
+                         ", "
+                       )}]</div>`
+                     : `
+                   <div style="margin-bottom: 10px;">
+                     <strong>前10个:</strong>
+                     <div style="font-family: monospace; background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">
+                       [${stats.sampleFirst.join(", ")}]
+                     </div>
+                   </div>
+                   <div style="text-align: center; color: #6c757d; margin: 10px 0;">
+                     ... 省略 ${encodings.length - 20} 个编码 ...
+                   </div>
+                   <div>
+                     <strong>后10个:</strong>
+                     <div style="font-family: monospace; background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">
+                       [${stats.sampleLast.join(", ")}]
+                     </div>
+                   </div>
+                   `
+                 }
+               </div>
+             </div>
+             
+             <div style="text-align: center; margin-top: 15px;">
+               <button onclick="copyEncodings('${encodings.join(
+                 ","
+               )}')" class="copy-btn" style="margin-right: 10px;">
+                 📋 复制所有编码
+               </button>
+               <button onclick="showEncodingVisualization([${encodings
+                 .slice(0, 5)
+                 .join(",")}], ${
+          container.id.split("-")[2]
+        })" class="copy-btn" style="background: #28a745; margin-right: 10px;">
+                 🎨 绘制图样
+               </button>
+               <button onclick="hideEncodingResult(${
+                 container.id.split("-")[2]
+               })" class="copy-btn" style="background: #6c757d;">
+                 隐藏结果
+               </button>
+             </div>
+           </div>
+         `;
+
+        container.innerHTML = html;
+      }
+
+      function hideEncodingResult(index) {
+        const resultContainer = document.getElementById(
+          `encoding-result-${index}`
+        );
+        resultContainer.style.display = "none";
+      }
+
+      function copyEncodings(encodings) {
+        const encodingList = `[${encodings}]`;
+        if (navigator.clipboard) {
+          navigator.clipboard
+            .writeText(encodingList)
+            .then(() => {
+              alert("连接编码已复制到剪贴板！");
+            })
+            .catch((err) => {
+              console.error("复制失败:", err);
+              alert("复制失败，请手动复制");
+            });
+        } else {
+          alert("您的浏览器不支持自动复制，请手动复制：\n" + encodingList);
+        }
+      }
+
+      // 显示连接编码可视化
+      function showEncodingVisualization(encodings, signatureIndex) {
+        const resultContainer = document.getElementById(
+          `encoding-result-${signatureIndex}`
+        );
+
+        // 创建可视化容器
+        const visualizationContainer = document.createElement("div");
+        visualizationContainer.className = "visualization-container";
+        visualizationContainer.innerHTML = `
+           <h5>🎨 连接编码可视化</h5>
+           <div style="text-align: center; margin: 20px 0;">
+             <div class="loading">🔍 正在生成图样...</div>
+           </div>
+         `;
+
+        resultContainer.appendChild(visualizationContainer);
+
+        // 滚动到可视化区域
+        visualizationContainer.scrollIntoView({ behavior: "smooth" });
+
+        // 为前5个编码生成可视化
+        const encodingsToVisualize = encodings.slice(0, 5);
+        Promise.all(
+          encodingsToVisualize.map((encodingId) =>
+            generateSingleVisualization(encodingId)
+          )
+        )
+          .then((results) => {
+            displayVisualizationResults(results, visualizationContainer);
+          })
+          .catch((error) => {
+            visualizationContainer.innerHTML = `
+               <h5>🎨 连接编码可视化</h5>
+               <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 6px;">
+                 <p>❌ 生成可视化失败: ${error.message}</p>
+                 <button onclick="this.parentElement.parentElement.parentElement.removeChild(this.parentElement.parentElement)" class="copy-btn" style="background: #6c757d;">
+                   关闭
+                 </button>
+               </div>
+             `;
+          });
+      }
+
+      // 生成单个编码的可视化
+      async function generateSingleVisualization(encodingId) {
+        const response = await fetch("/api/encoding-visualization", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ encodingId: parseInt(encodingId) }),
+        });
+
+        const data = await response.json();
+        return { encodingId, data };
+      }
+
+      // 显示可视化结果
+      function displayVisualizationResults(results, container) {
+        let html = `
+           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+             <h5>🎨 连接编码可视化</h5>
+             <button onclick="this.parentElement.parentElement.parentElement.removeChild(this.parentElement.parentElement)" class="copy-btn" style="background: #6c757d;">
+               ✕ 关闭
+             </button>
+           </div>
+           <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+         `;
+
+        results.forEach((result) => {
+          if (result.data.success && result.data.visualization) {
+            html += renderVisualizationGrid(
+              result.encodingId,
+              result.data.visualization
+            );
+          } else {
+            html += `
+               <div class="grid-container">
+                 <div class="grid-title">编码 ${result.encodingId}</div>
+                 <div style="color: #dc3545; text-align: center; padding: 20px;">
+                   ❌ ${result.data.error || "无法生成可视化"}
+                 </div>
+               </div>
+             `;
+          }
+        });
+
+        html += "</div>";
+        container.innerHTML = html;
+      }
+
+      // 渲染可视化网格
+      function renderVisualizationGrid(encodingId, visualization) {
+        const { grid, connections, encoding, groups, metadata } = visualization;
+
+        let html = `
+           <div class="grid-container">
+             <div class="grid-title">编码 ${encodingId}</div>
+             <div class="encoding-grid">
+         `;
+
+        // 渲染3x5网格
+        for (let row = 0; row < grid.length; row++) {
+          for (let col = 0; col < grid[row].length; col++) {
+            const cellIndex = row * 5 + col;
+            const isActive = grid[row][col];
+            const cellClass = isActive ? "active" : "inactive";
+            html += `
+                <div class="grid-cell ${cellClass}" 
+                     title="位置 (行${row},列${col}) - ${
+              isActive ? "有连接" : "无连接"
+            }"
+                     data-row="${row}" data-col="${col}">
+                  ${row},${col}
+                </div>
+              `;
+          }
+        }
+
+        // 显示连接信息
+        if (grid.connections && grid.connections.length > 0) {
+          html += `
+            <div style="margin-top: 15px; font-size: 12px;">
+              <strong>连接详情 (${grid.connections.length} 个连接):</strong>
+              <div style="max-height: 120px; overflow-y: auto; margin-top: 5px;">
+          `;
+
+          grid.connections.forEach((conn, idx) => {
+            html += `
+              <div style="margin: 2px 0; padding: 2px 5px; background: #f8f9fa; border-radius: 3px;">
+                连接${idx + 1}: (${conn.from.row},${conn.from.col}) → (${
+              conn.to.row
+            },${conn.to.col}) 
+                [组${conn.groupIndex + 1}, 位${conn.bitIndex}]
+              </div>
+            `;
+          });
+
+          html += `
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+             </div>
+             <div style="text-align: center; font-size: 12px; color: #6c757d; margin-bottom: 10px;">
+               Groups: [${groups.join(", ")}]
+             </div>
+         `;
+
+        // 渲染连接线信息
+        if (connections && connections.length > 0) {
+          html += `
+             <div class="connection-lines">
+               <div style="font-weight: bold; margin-bottom: 8px; text-align: center;">连接线状态</div>
+           `;
+
+          connections.forEach((connection) => {
+            const statusClass = connection.active ? "active" : "inactive";
+            const statusText = connection.active ? "✅ 激活" : "⭕ 未激活";
+            html += `
+               <div class="connection-line ${statusClass}" style="border-left-color: ${connection.color};">
+                 <div style="width: 16px; height: 16px; background: ${connection.color}; border-radius: 50%; flex-shrink: 0;"></div>
+                 <div class="connection-info">
+                   <div style="font-weight: bold;">${connection.lineName}</div>
+                   <div style="font-size: 12px; color: #6c757d;">${statusText} - ${connection.path.length} 节点</div>
+                 </div>
+               </div>
+             `;
+          });
+
+          html += "</div>";
+        }
+
+        html += "</div>";
+        return html;
+      }
+
+      // 测试服务器连接
+      fetch("/api/health")
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("服务器状态:", data);
+          document.body.insertAdjacentHTML(
+            "afterbegin",
+            `<div style="background: lightgreen; padding: 10px; margin: 10px 0;">
+                        服务器状态: ${data.status}, 初始化: ${data.initialized}
+                    </div>`
+          );
+        })
+        .catch((error) => {
+          console.error("服务器连接失败:", error);
+          document.body.insertAdjacentHTML(
+            "afterbegin",
+            `<div style="background: lightcoral; padding: 10px; margin: 10px 0;">
+                        服务器连接失败: ${error.message}
+                    </div>`
+          );
+        });
+    </script>
+  </body>
+</html>
