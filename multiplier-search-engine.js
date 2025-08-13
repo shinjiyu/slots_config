@@ -696,7 +696,6 @@ export class MultiplierSearchEngine {
     // 创建位置到组件ID的映射
     const positionToComponent = {};
     const componentColors = {};
-    let componentId = 0;
 
     // 使用Union-Find算法来找连通域
     const parent = {};
@@ -741,11 +740,13 @@ export class MultiplierSearchEngine {
       componentRoots.add(find(pos));
     });
 
-    // 创建位置字符串到数字ID的映射
+    // 将 componentRoots 转换为数组并排序，确保顺序一致
+    const sortedComponentRoots = Array.from(componentRoots).sort();
+
+    // 创建位置字符串到数字ID的映射，使用与 coloring-test.js 一致的顺序
     const rootToNumericId = {};
-    let numericId = 0;
-    componentRoots.forEach((root) => {
-      rootToNumericId[root] = numericId++;
+    sortedComponentRoots.forEach((root, index) => {
+      rootToNumericId[root] = index; // 使用数组索引，从0开始
     });
 
     const colors = [
@@ -763,13 +764,6 @@ export class MultiplierSearchEngine {
       "#F8BBD9", // 粉色
     ];
 
-    let colorIndex = 0;
-    componentRoots.forEach((root) => {
-      const numericId = rootToNumericId[root];
-      componentColors[numericId] = colors[colorIndex % colors.length];
-      colorIndex++;
-    });
-
     // 为每个位置分配颜色和数字ID
     for (let row = 0; row < gridHeight; row++) {
       for (let col = 0; col < gridWidth; col++) {
@@ -778,18 +772,23 @@ export class MultiplierSearchEngine {
           const root = find(pos);
           const numericId = rootToNumericId[root];
           positionToComponent[pos] = {
-            componentId: numericId, // 使用数字ID而不是位置字符串
-            color: componentColors[numericId],
+            componentId: numericId, // 使用与 coloring-test.js 一致的ID
+            color: colors[numericId % colors.length],
           };
         }
       }
     }
 
+    // 构建 componentColors 映射
+    sortedComponentRoots.forEach((root, index) => {
+      componentColors[index] = colors[index % colors.length];
+    });
+
     return {
       positionToComponent,
       componentColors,
-      componentCount: componentRoots.size,
-      componentRoots: Array.from(componentRoots),
+      componentCount: sortedComponentRoots.length,
+      componentRoots: sortedComponentRoots,
     };
   }
 
