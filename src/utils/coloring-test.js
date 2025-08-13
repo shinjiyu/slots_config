@@ -56,11 +56,9 @@ class ColoringTest {
           i,
           false
         );
-        if(result.valid)
-        {
+        if (result.valid) {
           results.push(result);
         }
-
       }
 
       // 汇总结果
@@ -560,7 +558,7 @@ class ColoringTest {
       // 执行染色算法
       const result = performColoring(testCase.relationEncoding);
 
-      if(result.statistics.largestComponentSize > 8){
+      if (result.statistics.largestComponentSize > 6) {
         throw new Error(`结果中存在大于8的连通域！`);
       }
 
