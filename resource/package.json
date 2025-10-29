@@ -1,0 +1,14 @@
+{
+  "name": "relation-encoding-resource",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate-data": "tsx src/generatePrecomputedData.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.3",
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.24"
+  }
+}
