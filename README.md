@@ -29,32 +29,27 @@
 ## 📁 项目结构
 
 ```
-autogame/
+slots_config/
 ├── src/
-│   ├── components/          # UI组件
-│   │   ├── PaylineEditor.ts    # 连线编辑器
-│   │   └── SymbolEditor.ts     # 符号编辑器
-│   ├── utils/              # 核心算法
-│   │   ├── RelationEncoding.ts     # 关系编码核心算法
-│   │   ├── PaylineConnectionGenerator.ts  # 连线连接组生成器
-│   │   ├── ConnectionAnalyzer.ts   # 连接分析器
-│   │   └── RelationEncodingTester.ts  # 算法测试器
-│   ├── config/             # 配置和数据
-│   │   ├── default.ts          # 默认配置
-│   │   ├── paylines.json       # 连线定义
-│   │   ├── relation-data-light.json        # 有效连接组(轻量)
-│   │   ├── precomputed-relation-data.json  # 完整预计算数据
-│   │   ├── payline-connections.json        # 连线连接组数据
-│   │   └── payline-connections-light.json  # 连线数据(轻量)
-│   └── types/              # 类型定义
-│       └── index.ts
-├── docs/                   # 文档
-│   └── relation-encoding-algorithm.md  # 算法详细文档
-└── scripts/               # 预计算脚本
-    ├── generatePrecomputedData.ts  # 生成基础数据
-    ├── generatePaylineConnections.ts  # 生成连线数据
-    ├── analyzeConnections.ts       # 连接分析
-    └── validateExamples.ts         # 验证测试
+│   ├── components/          # UI 组件
+│   ├── config/               # 配置与预计算数据（见 docs/EXPERIMENTS-REPRODUCE.md）
+│   ├── output/               # 连通域统计分块 (precompute-connected 产出)
+│   ├── utils/                # 核心算法（RelationEncoding, ConsecutiveDetector 等）
+│   ├── types/
+│   ├── generatePrecomputedData.ts   # 入口：生成有效连接组
+│   ├── generatePaylineConnections.ts
+│   ├── generatePatternForPayout.ts  # 入口：按目标赔率生成图案
+│   ├── analyzeConnections.ts / validateExamples.ts / analyzeCompatibility.ts
+│   └── main.ts
+├── scripts/
+│   └── precompute-connected-and-payline.cjs  # 连通域预计算
+├── docs/                     # 算法说明、复现步骤、文件约定
+├── research/                 # 论文与调研
+├── output/                   # 倍率/签名等衍生数据（可选）
+├── archive/                  # 已归档的旧测试与重复实现
+├── generate-combinations-json.cjs  # 生成组合分块
+├── multiplier-search-server.js / multiplier-search-engine.js
+└── package.json
 ```
 
 ## 🚀 快速开始
@@ -69,17 +64,39 @@ autogame/
 npm install
 ```
 
-### 运行预计算
+### 运行预计算与实验复现
+
+完整算法流程与**实验复现步骤**见：[docs/EXPERIMENTS-REPRODUCE.md](./docs/EXPERIMENTS-REPRODUCE.md)。推荐顺序：
+
 ```bash
-# 生成基础连接组数据
+# 1. 生成有效连接组与兼容性表
 npm run generate-data
 
-# 生成连线连接组数据
+# 2. 生成 40 条连线的连接组描述
 npm run generate-paylines
 
-# 分析连接组统计
-npm run analyze-connections
+# 3. 生成所有有效组合（分块），需确认提示时输入 y
+echo y | npm run generate-combinations
+
+# 4. 预计算连通域与连线统计
+npm run precompute-connected
 ```
+
+可选分析：`npm run analyze-connections`、`npm run validate-examples`、`npm run analyze-compatibility`。
+
+### 实用算法：按目标赔率输出图案
+
+在给定连线和目标赔率下，生成达到该赔率的 3×5 符号图案：
+
+```bash
+npx tsx src/generatePatternForPayout.ts <目标赔率>
+# 示例
+npx tsx src/generatePatternForPayout.ts 80
+```
+
+详见 [docs/TARGET-PAYOUT-PATTERN-ALGORITHM.md](./docs/TARGET-PAYOUT-PATTERN-ALGORITHM.md)。
+
+算法与数据流说明：[docs/ALGORITHM-AND-DATA-FLOW.md](./docs/ALGORITHM-AND-DATA-FLOW.md)。项目文件与过时数据整理说明：[docs/FILE-ORGANIZATION.md](./docs/FILE-ORGANIZATION.md)。
 
 ### 启动开发服务器
 ```bash

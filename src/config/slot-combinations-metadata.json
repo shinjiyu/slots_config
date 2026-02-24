@@ -4,11 +4,11 @@
     "algorithm": "Real Relation Encoding with 4D Compatibility Table",
     "generatedBy": "generate-combinations-json.cjs",
     "totalCombinations": 516676,
-    "generationTimeSeconds": 0.804,
-    "combinationsPerSecond": 642632,
+    "generationTimeSeconds": 0.472,
+    "combinationsPerSecond": 1094653,
     "zeroGroupCombinations": 37611,
     "nonZeroCombinations": 479065,
-    "generatedAt": "2025-08-07T16:01:35.165Z"
+    "generatedAt": "2026-02-24T06:55:21.910Z"
   },
   "connectionGroups": [
     null,
