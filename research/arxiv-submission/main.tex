@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% --- Title ---
+\title{Relation Encoding for Search Space Compression\\in Multi-Line Slot Machines}
+
+\author{
+  Zhenyu Yu \\
+  \textit{Independent Researcher} \\
+  \texttt{yzy.zhenyu@gmail.com}
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+\begin{abstract}
+Pattern verification and Return-to-Player (RTP) analysis in multi-line video slot machines require reasoning over an intractably large space of symbol configurations. For a standard 3-row, 5-column grid with 8 symbols, the number of distinct patterns is $8^{15} \approx 3.52 \times 10^{13}$, rendering exhaustive enumeration infeasible. We propose a \emph{relation encoding} method that abstracts each symbol matrix into the equality/inequality relations between adjacent columns, yielding a 9-bit code per column pair and a 36-bit full encoding for the grid. By enforcing two structural constraints---\emph{transitivity} (via union-find consistency checking) and \emph{interface compatibility} (via a four-dimensional lookup table)---we reduce the set of structurally distinct pattern classes to \textbf{516,676}, achieving a compression ratio of approximately $6.8 \times 10^7 : 1$. The precomputation pipeline produces 127 valid connection groups and a compatibility table of size $8 \times 8 \times 5 \times 5$; all 40 classical paylines are fully supported. Experimental evaluation shows that the complete set of valid encodings is generated in 0.47\,s (${\sim}\,1.09 \times 10^6$ sequences/s), with a storage footprint of approximately 60.7\,MB. Correctness and completeness are verified through closed-loop validation. We further demonstrate a practical application: given a target payout, our system retrieves a valid $3 \times 5$ symbol pattern in under 0.3\,s. To our knowledge, no prior work applies the combination of adjacent-column relation encoding, transitivity filtering, and interface compatibility to slot machine pattern space compression.
+\end{abstract}
+
+\noindent\textbf{Keywords:} slot machine, relation encoding, search space compression, transitivity constraint, interface compatibility, precomputation, Return-to-Player
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Video slot machines are among the most prevalent forms of electronic gaming. A typical configuration uses a grid of $R$ rows and $C$ columns (commonly $3 \times 5$) populated with symbols drawn from a finite alphabet $\Sigma$ (commonly $|\Sigma| = 8$). The game defines a set of \emph{paylines}---paths through adjacent columns---and awards payouts when a payline displays a contiguous run of identical symbols starting from the leftmost column. Both game design and regulatory compliance require analysis of all possible outcomes: computing hit frequencies, verifying payout tables, and certifying the Return-to-Player (RTP) percentage.
+
+The fundamental challenge is scale. A $3 \times 5$ grid with 8 symbols yields $8^{15} \approx 3.52 \times 10^{13}$ distinct configurations. Even with modern hardware, exhaustive enumeration at this scale is impractical for interactive analysis or iterative design.
+
+A key observation motivates our approach: many configurations are \emph{structurally equivalent}. Two patterns that differ only in symbol labels---while preserving which positions share the same symbol---produce identical payline match structures. For example, if every occurrence of symbol~A is replaced by symbol~X and every~B by~Y, all payline matches, continuation lengths, and payout structures remain unchanged. This suggests compressing the space from concrete symbol matrices to \emph{structural equivalence classes} defined by equality/inequality relations.
+
+We introduce a representation called \emph{relation encoding} that captures precisely this structural information. For each pair of adjacent columns, a 9-bit code records which of the $3 \times 3$ cross-column position pairs share the same symbol. Four such codes (for five columns) form a 36-bit \emph{full relation encoding}. Not all 36-bit vectors correspond to valid patterns: the equality relation must be \emph{transitive} (if positions~A and~B share a symbol, and~B and~C share a symbol, then~A and~C must also share a symbol), and adjacent 9-bit blocks must be \emph{interface-compatible} (they must agree on which rows are active and in what equality pattern). Enforcing these constraints via union-find and a four-dimensional compatibility table reduces the valid encodings from a theoretical $2^{36} \approx 6.9 \times 10^{10}$ to \textbf{516,676}.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item We formally define the 9-bit relation code, interface state, equality pattern, and the transitivity and compatibility rules, providing a complete and self-contained specification.
+  \item We describe a precomputation pipeline that produces 127 valid connection groups, an $8 \times 8 \times 5 \times 5$ compatibility table, and 516,676 valid four-block sequences via constrained backtracking.
+  \item We present experimental results confirming correctness (40/40 paylines compatible, closed-loop validation), efficiency (${\sim}\,10^6$ sequences/s generation, $O(1)$ compatibility check), and practical utility (target-payout pattern retrieval in $< 0.3$\,s).
+  \item We position this work relative to existing slot mathematics, RTP optimization, and constraint satisfaction literature, identifying a gap that this paper fills.
+\end{enumerate}
+
+% ============================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Slot Machine Mathematics}
+
+Barboianu~\cite{barboianu2013} provides a comprehensive mathematical treatment of slot machine configurations, formalizing paylines as paths of at least three adjacent points on a Cartesian grid and deriving probability formulas using the inclusion--exclusion principle. His work establishes that probability calculations depend primarily on payline length and count rather than geometric shape. While foundational for understanding slot mathematics, this line of work focuses on \emph{probability computation} given a fixed configuration, not on compressing or enumerating the space of configurations themselves.
+
+\subsection{RTP and Symbol Distribution Optimization}
+
+Several metaheuristic approaches have been applied to the problem of adjusting reel strips or symbol distributions to achieve a target RTP. Balabanov et al.~\cite{balabanov2015} use Discrete Differential Evolution (DDE) to optimize symbol placement while equalizing win frequencies across symbols. Kamanas et al.~\cite{kamanas2021} introduce a Variable Neighborhood Search (VNS) framework with two local search operators controlling symbol distribution. Chen et al.~\cite{chen2017} propose an embedding symbol algorithm for rapid hit-rate convergence. These methods operate on \emph{reel-strip configurations}---the physical or virtual arrangement of symbols on each reel---which is a fundamentally different representation from our relation encoding. Our method is complementary: it provides a compact structural catalog of ${\sim}\,516$k valid pattern classes that could serve as the candidate space for such optimizers.
+
+\subsection{Constraint Satisfaction and Symmetry Breaking}
+
+The idea of reducing search spaces through equivalence and symmetry has a long history in constraint satisfaction (CSP). Crawford et al.~\cite{crawford1996} introduce symmetry-breaking predicates (SBPs) that restrict search to one representative per equivalence class, often achieving orders-of-magnitude speedups on symmetric problems. In heuristic search planning, Ball and Holte~\cite{ball2008} show that symbolic pattern databases (using algebraic decision diagrams) compress state spaces by one or more orders of magnitude compared to explicit lookup tables. While our work shares the high-level principle of \emph{compression via structural equivalence}, the specific encoding (adjacent-column relations), the constraint types (transitivity + interface compatibility), and the application domain (multi-line slot patterns) are novel and domain-specific.
+
+To our knowledge, \textbf{no prior work} combines adjacent-column relation encoding, union-find transitivity filtering, and a four-dimensional interface compatibility table for multi-line slot pattern space compression.
+
+% ============================================================
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{Grid, Symbols, and Paylines}
+
+Let the grid $\mathcal{G}$ have $R = 3$ rows and $C = 5$ columns. Each cell $(r, c)$ with $r \in \{0, 1, 2\}$ and $c \in \{0, 1, 2, 3, 4\}$ is assigned a symbol from alphabet $\Sigma = \{s_1, s_2, \ldots, s_8\}$. A \emph{pattern} is a mapping $\pi : \mathcal{G} \to \Sigma$, and the set of all patterns has cardinality $|\Sigma|^{R \times C} = 8^{15}$.
+
+A \emph{payline} $L = \langle (r_0, 0),\, (r_1, 1),\, (r_2, 2),\, (r_3, 3),\, (r_4, 4) \rangle$ is a sequence of five cells, one per column, where $r_j \in \{0, 1, 2\}$. A payline has a \emph{match of length}~$\ell$ ($2 \le \ell \le 5$) if $\pi(r_0, 0) = \pi(r_1, 1) = \cdots = \pi(r_{\ell-1}, \ell{-}1)$ and either $\ell = 5$ or $\pi(r_{\ell-1}, \ell{-}1) \ne \pi(r_\ell, \ell)$. The payout is determined by a table $P(s, \ell)$ indexed by symbol~$s$ and length~$\ell$.
+
+\subsection{Structural Equivalence}
+
+\begin{quote}
+\textbf{Definition 1} (Structural Equivalence). Two patterns $\pi_1$ and $\pi_2$ are \emph{structurally equivalent}, written $\pi_1 \sim \pi_2$, if for every pair of cells $(r_a, c_a)$ and $(r_b, c_b)$ with $|c_a - c_b| = 1$:
+\[
+\pi_1(r_a, c_a) = \pi_1(r_b, c_b) \;\Longleftrightarrow\; \pi_2(r_a, c_a) = \pi_2(r_b, c_b).
+\]
+\end{quote}
+
+Structurally equivalent patterns have identical payline match structures: the same paylines match at the same lengths. They differ only in the symbol labels assigned to each connected component, which affects the payout amounts but not the combinatorial structure. The total payout of a pattern can be decomposed as:
+\begin{equation}
+\label{eq:payout}
+\mathrm{Payout}(\pi) = \sum_{s \in \Sigma} \sum_{\ell=2}^{5} f_{s,\ell}(\pi) \cdot P(s, \ell),
+\end{equation}
+where $f_{s,\ell}(\pi) \in \{0, 1\}$ indicates whether symbol~$s$ appears as a match of length~$\ell$ on some payline. The structural equivalence class determines the set of possible $(f_{s,\ell})$ vectors; within a class, only the symbol-to-component assignment varies.
+
+\paragraph{Goal.} Enumerate all equivalence classes under $\sim$, i.e., all structurally distinct patterns, without instantiating the full $8^{15}$ space.
+
+% ============================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Adjacent-Column Relation Code}
+
+For adjacent columns $c$ and $c{+}1$, define the \emph{9-bit relation code} $\mathbf{b}^{(c)} \in \{0,1\}^9$ as:
+\begin{equation}
+\label{eq:relcode}
+b^{(c)}_{i \cdot 3 + j} = \begin{cases} 1 & \text{if } \pi(i, c) = \pi(j, c{+}1), \\ 0 & \text{otherwise,} \end{cases}
+\quad \text{for } i, j \in \{0, 1, 2\}.
+\end{equation}
+Each bit records whether the symbol at row~$i$ of column~$c$ equals the symbol at row~$j$ of column~$c{+}1$. The \emph{36-bit full relation encoding} concatenates four such codes:
+\begin{equation}
+\label{eq:fullcode}
+\mathbf{B} = \mathbf{b}^{(0)} \,\|\, \mathbf{b}^{(1)} \,\|\, \mathbf{b}^{(2)} \,\|\, \mathbf{b}^{(3)},
+\end{equation}
+where $\|$ denotes concatenation and $\mathbf{b}^{(g)}$ corresponds to column pair $g \to g{+}1$. Note that $\pi_1 \sim \pi_2$ if and only if they yield the same 36-bit encoding, so the encoding faithfully represents each equivalence class.
+
+\subsection{Transitivity Constraint and Valid Connection Groups}
+
+Not every 9-bit vector is realizable. The ``equal symbol'' relation is an equivalence relation and must satisfy transitivity: if $\pi(i, c) = \pi(j, c{+}1)$ and $\pi(i, c) = \pi(k, c{+}1)$, then necessarily $\pi(j, c{+}1) = \pi(k, c{+}1)$.
+
+For a single 9-bit code, transitivity manifests as follows. The code implicitly partitions the six interface positions (3 left-column rows $+ \; 3$ right-column rows) into equivalence classes. We check consistency using a \emph{union-find} data structure (Algorithm~\ref{alg:transitivity}).
+
+\begin{algorithm}[t]
+\caption{Transitivity Validation}
+\label{alg:transitivity}
+\begin{algorithmic}[1]
+\REQUIRE 9-bit code $\mathbf{b}$
+\ENSURE \TRUE\ if valid, \FALSE\ otherwise
+\STATE Initialize union-find $U$ over 6 elements: $\{L_0, L_1, L_2, R_0, R_1, R_2\}$
+\FOR{$i \gets 0$ \TO $2$}
+  \FOR{$j \gets 0$ \TO $2$}
+    \IF{$b_{i \cdot 3 + j} = 1$}
+      \STATE $U.\text{Union}(L_i,\; R_j)$
+    \ENDIF
+  \ENDFOR
+\ENDFOR
+\FOR{$i \gets 0$ \TO $2$}
+  \FOR{$j \gets 0$ \TO $2$}
+    \IF{$U.\text{Connected}(L_i,\; R_j) \ne b_{i \cdot 3 + j}$}
+      \RETURN \FALSE
+    \ENDIF
+  \ENDFOR
+\ENDFOR
+\RETURN \TRUE
+\end{algorithmic}
+\end{algorithm}
+
+The algorithm builds a union-find from the connections declared by~$\mathbf{b}$, then verifies that the implied transitive closure matches~$\mathbf{b}$ exactly. If not, the code is inconsistent: it asserts some equalities but omits others that are logically entailed.
+
+After filtering all 511 non-zero 9-bit codes, \textbf{127 valid connection groups} remain (Table~\ref{tab:filtering}). For each valid group~$G$, we compute two additional properties:
+
+\paragraph{Interface state.} A 3-bit \emph{entry code} $e_{\mathrm{in}} \in \{0, \ldots, 7\}$ records which left-column rows participate in at least one connection; analogously, a 3-bit \emph{exit code} $e_{\mathrm{out}}$ records active right-column rows.
+
+\paragraph{Equality pattern.} Among the active rows on each side, the union-find induces an equality pattern classifying which rows must hold the same symbol. We define five canonical patterns (Table~\ref{tab:eqpatterns}).
+
+\begin{table}[t]
+\centering
+\caption{Equality pattern classification.}
+\label{tab:eqpatterns}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+ID & Name & Condition \\
+\midrule
+0 & \textsc{All\_Different} & All active rows hold distinct symbols \\
+1 & \textsc{All\_Same} & All active rows hold the same symbol \\
+2 & \textsc{First\_Two} & Rows 0, 1 same; row 2 different \\
+3 & \textsc{Last\_Two} & Rows 1, 2 same; row 0 different \\
+4 & \textsc{First\_Last} & Rows 0, 2 same; row 1 different \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Filtering statistics for 9-bit relation codes.}
+\label{tab:filtering}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Count & Percentage \\
+\midrule
+All non-zero 9-bit codes & 511 & 100\% \\
+Failed transitivity check & 384 & 75.1\% \\
+Passed (valid connection groups) & 127 & 24.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interface Compatibility and the 4-D Table}
+
+When concatenating blocks, the exit of block~$g$ and the entry of block~$g{+}1$ share the same physical column. Their interface states and equality patterns must be consistent. Specifically, two consecutive groups $G_g$ and $G_{g+1}$ are \emph{compatible} if and only if all three conditions hold:
+
+\begin{enumerate}[nosep]
+  \item \textbf{Non-empty intersection:} $e_{\mathrm{out}}(G_g) \;\mathbin{\&}\; e_{\mathrm{in}}(G_{g+1}) \ne 0$;
+  \item \textbf{Subset containment:} $e_{\mathrm{in}}(G_{g+1}) \subseteq e_{\mathrm{out}}(G_g)$, i.e., $e_{\mathrm{out}}(G_g) \mathbin{|} e_{\mathrm{in}}(G_{g+1}) = e_{\mathrm{out}}(G_g)$;
+  \item \textbf{Pattern match:} $p_{\mathrm{out}}(G_g) = p_{\mathrm{in}}(G_{g+1})$.
+\end{enumerate}
+
+We precompute a four-dimensional Boolean table:
+\begin{equation}
+\label{eq:compat}
+T[e_{\mathrm{out}}][e_{\mathrm{in}}][p_{\mathrm{out}}][p_{\mathrm{in}}] \in \{0, 1\},
+\end{equation}
+of size $8 \times 8 \times 5 \times 5 = 1{,}600$ entries. At runtime, compatibility of any two groups is answered in $O(1)$ by a single table lookup (Table~\ref{tab:compat}).
+
+\begin{table}[t]
+\centering
+\caption{Compatibility table statistics.}
+\label{tab:compat}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Metric & Value \\
+\midrule
+Table dimensions & $8 \times 8 \times 5 \times 5$ \\
+Total entries & 1,600 \\
+Compatible pairs & 95 \\
+Fraction compatible & 5.9\% \\
+Avg.\ successors per group & ${\sim}\,7.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Constrained Backtracking Enumeration}
+
+We enumerate all valid four-block sequences $(G_0, G_1, G_2, G_3)$ by backtracking (Algorithm~\ref{alg:enum}). At each level $g \in \{0,1,2,3\}$, we select a connection group and check compatibility with the previous group via the 4-D table. We also allow a special \emph{null group}~$G_\emptyset$ (all-zero encoding) at any position to represent columns where no payline continuation is active, enabling representation of patterns with matches shorter than~5.
+
+\begin{algorithm}[t]
+\caption{Valid Sequence Enumeration}
+\label{alg:enum}
+\begin{algorithmic}[1]
+\REQUIRE Valid groups $\mathcal{V}$, null group $G_\emptyset$, compatibility table $T$
+\ENSURE Set of valid sequences $\mathcal{S}$
+\STATE $\mathcal{S} \gets \emptyset$
+\STATE \textbf{procedure} \textsc{Backtrack}($\mathrm{seq}[\,]$, $g$):
+\IF{$g = 4$}
+  \STATE $\mathcal{S} \gets \mathcal{S} \cup \{\mathrm{seq}\}$; \textbf{return}
+\ENDIF
+\IF{$g = 0$}
+  \STATE $\mathcal{C} \gets \mathcal{V} \cup \{G_\emptyset\}$
+\ELSE
+  \STATE $\mathcal{C} \gets \{G \in \mathcal{V} \cup \{G_\emptyset\} \mid T[e_{\mathrm{out}}(\mathrm{seq}[g{-}1])][e_{\mathrm{in}}(G)][p_{\mathrm{out}}(\mathrm{seq}[g{-}1])][p_{\mathrm{in}}(G)] = 1\}$
+\ENDIF
+\FOR{each $G \in \mathcal{C}$}
+  \STATE $\mathrm{seq}[g] \gets G$
+  \STATE \textsc{Backtrack}($\mathrm{seq}$, $g + 1$)
+\ENDFOR
+\STATE Call \textsc{Backtrack}($[\,]$, $0$)
+\end{algorithmic}
+\end{algorithm}
+
+Each valid sequence maps to a unique 36-bit full encoding by concatenating the four 9-bit codes (Table~\ref{tab:enum}). The compression from the raw symbol space is:
+\begin{equation}
+\label{eq:ratio}
+\frac{8^{15}}{516{,}676} \approx 6.81 \times 10^7.
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Enumeration results.}
+\label{tab:enum}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Category & Count \\
+\midrule
+All four groups non-null & 479,065 \\
+At least one null group & 37,611 \\
+\textbf{Total valid sequences} & \textbf{516,676} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Payline Matching}
+
+Each payline $L = \langle (r_0, 0), \ldots, (r_4, 4) \rangle$ induces a 36-bit \emph{payline mask} $\mathbf{m}_L$ with exactly four bits set:
+\begin{equation}
+\label{eq:mask}
+m_{L,\; g \cdot 9 + r_g \cdot 3 + r_{g+1}} = 1 \quad \text{for } g \in \{0,1,2,3\}.
+\end{equation}
+A payline is \emph{matched at full length} by encoding $\mathbf{B}$ if $\mathbf{m}_L \;\mathbin{\&}\; \mathbf{B} = \mathbf{m}_L$ (bitwise AND). The \emph{continuation length}~$\ell$ is determined by testing truncated masks from length~5 down to~2: the longest prefix whose mask is fully covered by~$\mathbf{B}$ gives~$\ell$.
+
+\subsection{Connected-Component Analysis and Symbol Assignment}
+
+Given a 36-bit encoding, we construct a graph over the 15 grid cells where an edge connects $(r_a, c)$ and $(r_b, c{+}1)$ if the corresponding bit is~1. Connected components of this graph represent groups of cells that must hold the same symbol. By assigning symbols to components (rather than individual cells) and computing payouts per assignment, we can:
+
+\begin{itemize}[nosep]
+  \item Count the number of distinct symbols needed;
+  \item Enumerate all symbol assignments in $|\Sigma|^k$ time, where $k$ is the number of components;
+  \item Solve the \emph{inverse problem}: given a target payout, search for encodings and symbol assignments that achieve it.
+\end{itemize}
+
+% ============================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+
+The algorithm is implemented in TypeScript (Node.js~18+, TypeScript~5) and executed on a single machine. The test configuration uses a $3 \times 5$ grid with 8~symbols and 40~classical paylines. The payout table follows a standard descending multiplier scheme (higher symbols pay more, longer runs pay more).
+
+The precomputation pipeline consists of five stages:
+\begin{enumerate}[nosep]
+  \item Generate valid connection groups and compatibility table;
+  \item Generate payline connection-group chains for all 40 paylines;
+  \item Enumerate all valid four-block sequences (chunked storage);
+  \item Precompute connected-component statistics per chunk;
+  \item (Optional) Symbol assignment and payout search.
+\end{enumerate}
+
+\subsection{Results}
+
+Table~\ref{tab:results} summarizes the main experimental results.
+
+\begin{table}[t]
+\centering
+\caption{Summary of experimental results.}
+\label{tab:results}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Metric & Value \\
+\midrule
+Valid connection groups & 127 (from 511 non-zero codes) \\
+Compatibility table size & $8 \times 8 \times 5 \times 5 = 1{,}600$ entries \\
+Compatible group pairs & 95 (5.9\%) \\
+Paylines validated & 40\,/\,40 (100\%) \\
+Total valid encodings & 516,676 \\
+\quad --- all non-null & 479,065 \\
+\quad --- with null blocks & 37,611 \\
+Generation time & 0.47\,s \\
+Generation throughput & ${\sim}\,1.09 \times 10^6$ seq/s \\
+Storage (chunked) & 60.7\,MB (6 chunks) \\
+Raw symbol space & $8^{15} \approx 3.52 \times 10^{13}$ \\
+\textbf{Compression ratio} & $\mathbf{{\sim}\,6.8 \times 10^7 : 1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Correctness and completeness.} All 127 valid connection groups pass the union-find transitivity check (Algorithm~\ref{alg:transitivity}). All 40 paylines produce valid connection-group chains whose consecutive pairs are confirmed compatible by the 4-D table. The full set of 516,676 sequences is validated by the connected-component precomputation pipeline without contradictions, providing closed-loop verification.
+
+Table~\ref{tab:compression} shows how the search space is compressed at each stage of the pipeline.
+
+\begin{table}[t]
+\centering
+\caption{Compression at each stage.}
+\label{tab:compression}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Space size & Cumulative ratio \\
+\midrule
+Raw symbol space $8^{15}$ & $3.52 \times 10^{13}$ & $1 : 1$ \\
+All 36-bit vectors $2^{36}$ & $6.87 \times 10^{10}$ & ${\sim}\,512 : 1$ \\
+Independent valid blocks $127^4$ & $2.60 \times 10^{8}$ & ${\sim}\,1.35 \times 10^{5} : 1$ \\
+After compatibility filtering & 516,676 & ${\sim}\,6.81 \times 10^{7} : 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Practical application.} We implement a target-payout pattern generator that, given a desired total payout, searches the precomputed encodings for candidates and applies connected-component symbol assignment. In testing, a target payout of~80 is achieved in approximately 0.26\,s with at least one valid $3 \times 5$ symbol pattern returned.
+
+\subsection{Analysis}
+
+The transitivity filter eliminates 75.1\% of non-zero 9-bit codes, consistent with the theoretical expectation that most arbitrary binary relations over 6~elements are not equivalence-compatible. The compatibility table further reduces the four-block combination space from $127^4 \approx 2.6 \times 10^8$ to 516,676---a factor of ${\sim}\,503$---reflecting the stringent interface constraints.
+
+The two-stage compression architecture (transitivity $\to$ compatibility) yields a total ratio of ${\sim}\,6.8 \times 10^7$, transforming an intractable enumeration problem into one solvable in under one second. The $O(1)$ compatibility check and bitwise payline matching ensure that downstream analysis (payout computation, RTP estimation, target-payout search) operates efficiently over the compressed space.
+
+Compared to RTP optimization methods~\cite{balabanov2015,kamanas2021,chen2017} that search over reel-strip configurations, our approach provides a \emph{complementary structural layer}: the 516,676 equivalence classes can serve as a pre-filtered candidate set for metaheuristic optimizers, potentially reducing their search space by orders of magnitude.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Scope and limitations.} The current formulation targets a fixed $3 \times 5$ grid with left-to-right consecutive matching. Changes to the grid dimensions, number of symbols, or matching rules (e.g., scatter pays, cluster pays) would require regenerating the connection groups and compatibility table. However, the algorithmic framework---relation encoding, transitivity validation, compatibility table, backtracking enumeration---generalizes naturally to $R \times C$ grids; only the group size and table dimensions change.
+
+\paragraph{Scalability.} For a $4 \times 5$ grid, the single-block code grows to 16~bits ($4 \times 4$) with $2^{16} = 65{,}536$ candidates before filtering. While the valid group count and combination count would increase, the precompute-once-query-many paradigm remains viable. Parallelization of the enumeration stage and chunked storage already handle the current scale; extending to larger grids is an engineering rather than fundamental challenge.
+
+\paragraph{Relation to equivalence reduction.} Our method can be viewed as a domain-specific instance of equivalence reduction in combinatorial search. Unlike general-purpose symmetry breaking~\cite{crawford1996}, which adds predicates to a SAT/CSP formulation, we exploit the specific structure of adjacent-column relations in slot grids to design a specialized encoding and precomputation pipeline. This domain specificity is what enables the extreme compression ratio.
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a \emph{relation encoding} method for compressing the pattern space of multi-line slot machines. By representing patterns as 36-bit vectors of adjacent-column equality relations and enforcing transitivity and interface compatibility constraints, the $8^{15} \approx 3.52 \times 10^{13}$ symbol space is reduced to 516,676 structurally distinct equivalence classes---a compression ratio of approximately $6.8 \times 10^7 : 1$. The precomputation yields 127 valid connection groups and a four-dimensional compatibility table; all 40~standard paylines are fully compatible. Generation throughput exceeds $10^6$~sequences per second, and the system supports practical applications including target-payout pattern retrieval.
+
+Future work includes: (1)~extending the framework to larger grids ($4 \times 5$, $5 \times 5$) and alternative matching rules; (2)~integrating the compressed equivalence classes as a candidate space for metaheuristic RTP optimizers; and (3)~formal analysis of the theoretical bounds on the number of valid connection groups as a function of grid dimensions.
+
+% ============================================================
+\bibliographystyle{plain}
+\begin{thebibliography}{6}
+
+\bibitem{barboianu2013}
+C.~Barboianu.
+\newblock \emph{The Mathematics of Slots: Configurations, Combinations, Probabilities}.
+\newblock INFAROM Publishing, Craiova, Romania, 2013.
+
+\bibitem{balabanov2015}
+T.~Balabanov, I.~Zankinski, and B.~Shumanov.
+\newblock Slot machine {RTP} optimization and symbols wins equalization with discrete differential evolution.
+\newblock In \emph{Proc.\ Large-Scale Scientific Computing (LSSC)}, volume 9374 of \emph{Lecture Notes in Computer Science}, pages 210--217. Springer, 2015.
+
+\bibitem{kamanas2021}
+P.-A.~Kamanas, A.~Sifaleras, and N.~Samaras.
+\newblock Slot machine {RTP} optimization using variable neighborhood search.
+\newblock \emph{Mathematical Problems in Engineering}, 2021:8784065, 2021.
+
+\bibitem{chen2017}
+Y.-S.~Chen, C.-H.~Chen, and S.-T.~Cheng.
+\newblock Embedding symbol algorithm for fast hit rate convergence in slot machine games.
+\newblock In \emph{Proc.\ IEEE Int.\ Conf.\ Consumer Electronics---Taiwan (ICCE-TW)}, pages 307--308, 2017.
+
+\bibitem{crawford1996}
+J.~Crawford, M.~Ginsberg, E.~Luks, and A.~Roy.
+\newblock Symmetry-breaking predicates for search problems.
+\newblock In \emph{Proc.\ 5th Int.\ Conf.\ Principles of Knowledge Representation and Reasoning (KR)}, pages 148--159, 1996.
+
+\bibitem{ball2008}
+M.~Ball and R.~C.~Holte.
+\newblock The compression power of symbolic pattern databases.
+\newblock In \emph{Proc.\ 18th Int.\ Conf.\ Automated Planning and Scheduling (ICAPS)}, pages 2--9, 2008.
+
+\end{thebibliography}
+
+\end{document}
